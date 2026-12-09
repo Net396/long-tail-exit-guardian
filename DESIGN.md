@@ -121,6 +121,9 @@ tests/               # score 引擎离线单测（fixture 驱动）
 - Jupiter `lite-api.jup.ag/swap/v1/quote` 实测返回完整报价（含 priceImpactPct、routePlan）；旧 v6 域名无响应。
 - GeckoTerminal 公共 API **没有** `tokens/multi` 批量端点（实测 404；该端点只在带密钥的 CoinGecko Onchain API 上）→ 客户端回退模式改用逐个 `tokens/{address}` + 节流；带密钥模式仍走批量。GT 免费层突发请求会 429，客户端已做缓存 + 退避。
 - TS 核心引擎已落地并通过类型检查；评分引擎离线单测 7/7 通过（ALLOW 基线、权限扣分、nonTransferable/冻结/无池无路由 → UNEXITABLE、严重偏差硬 BLOCK、仓位压池扣分）。
+- 公共 RPC 对 `getTokenLargestAccounts` 有单独限流（实测 HTTP 429 "Too many requests for a specific RPC call"）→ 已加退避重试（3 次）；仍失败时集中度标 unknown、评分跳过该维度（fail-closed）。**这是目前唯一被公共端点实际限流的方法**；若后续频繁触发，需要用户本人注册免费 RPC Key 解决（不擅自注册）。
+- 首个真实钱包端到端实扫成功（47 个账户 / 43 非空持仓 / 4 个空 ATA 可回收 0.00595 SOL；最大仓位 Token-2022 代币 Glow 被裁 WARN：Jupiter 执行价偏离 CoinGecko 公允价 7.0%、全仓 priceImpact 7.0%，证据链完整）。样例：`samples/sample-audit-1.json`。
+- 性能注意：无密钥回退模式逐个拉价，一次全钱包扫描约 3–5 分钟；Analyst 密钥到位后批量端点会把拉价阶段压到 2–3 次请求。
 
 ## 8. 还缺什么（等用户 / 主 agent）
 
