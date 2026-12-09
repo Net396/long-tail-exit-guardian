@@ -1,0 +1,21 @@
+{
+  "name": "longtail-exit-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Long-Tail Exit & Wallet Guardian — audits the exit-ability of Solana long-tail holdings. Powered by CoinGecko API.",
+  "scripts": {
+    "scan": "tsx src/cli.ts scan",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

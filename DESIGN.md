@@ -1,0 +1,130 @@
+# DESIGN.md — Long-Tail Exit & Wallet Guardian
+
+**赛道**：Superteam Earn × CoinGecko Hackathon —「Long Tail: AI Agents with CoinGecko Data」
+**截止**：2026-12-15 23:59 UTC（北京时间 12-16 07:59）
+**参赛主体**：用户本人（真人报名/领奖），AI 为建造工具（规则明确允许）
+**方案版本**：v2（经 Gemini 咨询评审后定稿；原「新池侦察」方案降为副 Tab）
+
+---
+
+## 1. 选定方案（一句话）
+
+**Long-Tail Exit & Wallet Guardian — 一个审计 Solana 钱包「长尾持仓能不能安全退出」的 Agent**：输入任意 Solana 钱包，它逐仓体检每笔长尾 SPL / Token-2022 持仓的**可退出性**——主池深度能否吃下你的仓位、Jupiter 实际能卖出的价格与 CoinGecko 公允价差多少、链上有没有权限/扩展陷阱、钱包里有多少租金锁在空账户里——给出 ALLOW / WARN / BLOCK 的确定性裁决；用户确认后，可在浏览器用自己的钱包签名执行「安全撤退」（Jupiter 兑换）或「关闭空账户回收租金」。
+
+原方案（新池风险侦察）降为**副 Tab**：对 trending / new pools 的代币点开做同深度体检，复用同一套取证与评分引擎。
+
+### 为什么换方案（评审视角）
+- 「新币侦察/风险评分」是本赛道最拥挤的模板，撞车率高，且纯只读集成偏薄。
+- 「持仓退出审计」直击长尾持有者最痛的真实问题（买得进、卖不出/卖出即归零），CoinGecko 数据、Solana 深度读取、Jupiter 比价与模拟、真实签名写操作四层集成缺一不可，**集成深度本身就是护城河**。
+- 演示确定性强：内置已验证的真实公开钱包一键扫描，评委不连钱包也能看完整流程；连钱包后还能走到真实签名。
+
+## 2. 技术栈决策：TypeScript 单仓（Next.js），不用 Python
+
+**决定：TypeScript 单仓。** 核心理由是本方案的定义性功能只在 JS 生态里成立：
+
+1. **钱包签名在浏览器端**——「安全撤退」与「关空账户」两类写操作必须由用户钱包（Phantom 等）在浏览器签名，Solana Wallet Adapter + web3.js 是唯一成熟路径。Python 方案最终也得为签名路径手写 JS，等于双栈双倍风险。
+2. **Token-2022 扩展解析**——`@solana/spl-token` 提供官方审计过的 Mint TLV 扩展解析（transferFee / permanentDelegate / nonTransferable / transferHook / defaultAccountState）。Python 侧需手写 TLV 解析，5 天内出错概率高，而这恰是核心卖点。
+3. **Jupiter 交易流**——Quote → 构建未签名 VersionedTransaction → 钱包签名 → simulate/send 的官方文档与类型都在 web3.js 生态。
+4. **单仓共享**——确定性审计引擎写成框架无关的 TS 模块，Day1 先由 CLI 驱动验证，Day3 起 Next.js 面板直接 import 同一引擎，零重写。
+5. 本机环境已验证：Node v24 / npm 10 可用。
+
+代价（接受）：v1 的 Python 探针代码（CoinGecko/Solana 客户端）按 TS 重写；其已验证的接口结论（见 §7）全部沿用，不浪费。
+
+加分项（有余力才做）：核心审计函数再包一层 MCP server 接口，供其他 Agent 调用。
+
+## 3. 产品设计
+
+### 3.1 主流程：钱包退出审计（Home）
+输入钱包地址（或连接钱包）→ 输出逐仓审计表 + 钱包级汇总：
+
+**逐仓指标（全部确定性计算，每条带溯源：来源端点/RPC 方法 + 时间戳）**
+
+| 维度 | 指标 | 数据来源 |
+|---|---|---|
+| 仓位规模 | 持仓数量（BigInt 原始值 + decimals 换算）、按 CoinGecko 价估值 | Solana RPC + CoinGecko |
+| 池子承载力 | 仓位 USD / 主池 reserve_in_usd 比率 | CoinGecko Onchain `tokens/{addr}/pools` |
+| 可成交价 | Jupiter 全仓报价 → 实际执行价、priceImpactPct、有无路由 | Jupiter Quote API |
+| 公允价偏差 | \|Jupiter 执行价 − CoinGecko 价\| / CoinGecko 价 → ALLOW/WARN/BLOCK | CoinGecko × Jupiter 交叉校验 |
+| 权限陷阱 | mintAuthority / freezeAuthority 是否放弃 | Solana RPC `getAccountInfo` (jsonParsed) |
+| Token-2022 扩展 | transferFee（含费率）、permanentDelegate、nonTransferable、transferHook、defaultAccountState | Solana RPC + spl-token 扩展解析 |
+| 集中度 | Top-1 / Top-10 持有人份额（标注：含池/曲线账户，为上限估计） | Solana RPC `getTokenLargestAccounts` |
+| 账户状态 | 该 ATA 是否被冻结 | Solana RPC |
+
+**裁决（Fail-Closed）**
+- `UNEXITABLE`：无池且无 Jupiter 路由 / nonTransferable / 账户被冻结 —— 明说退不出，不假装能卖。
+- `BLOCK`：偏差 >10%、priceImpact >15%、permanentDelegate 存在等高危组合 —— 默认拦下，理由逐条列明。
+- `WARN`：偏差 2–10%、仓位/池深比 >5%、权限未放弃等 —— 可退出但要知道代价。
+- `ALLOW`：各项指标健康。
+- 同时输出 **Exit Safety Score 0–100**（规则扣分制，每条扣分出证据，规则表见代码 `score.ts` 与 README）。
+
+**租金回收**：扫描双 Token 程序下 amount=0 的空 ATA，统计数量与可回收租金（每账户 ≈ 0.00203928 SOL，以链上 `getMinimumBalanceForRentExemption` 实时值为准），一键构建「批量关闭账户」未签名交易，用户钱包签名后租金回钱包。
+
+**安全撤退**：对 WARN/ALLOW 仓位，构建 Jupiter 兑换未签名交易 → 先 `simulateTransaction` 预演（防蜜罐/异常）→ 用户钱包签名发送。**服务端只构建、永不接触私钥。**
+
+### 3.2 副 Tab：长尾侦察（Scout）
+CoinGecko `networks/solana/trending_pools` + `new_pools` 列表，点开任意代币 → 跳转同一审计引擎做单币深挖（权限/扩展/集中度/池深/可成交价）。复用 v1 已验证的发现层。
+
+### 3.3 演示钱包（评委免连钱包）
+内置 2–3 个**真实公开钱包地址**一键扫描，覆盖：正常主流币持仓、低流动性长尾币、含空 ATA。地址须经本项目 CLI 实扫验证性状后再写进代码（见 `src/core/demoWallets.ts`，每个地址附验证日期与性状备注）。**绝不凭记忆编地址。**
+
+### 3.4 LLM 的角色边界
+数值全部由确定性代码计算；LLM 只做编排与自然语言解释，且只能引用报告 JSON 中已有的数字（每条带溯源）。零编造是硬约束。
+
+## 4. 关键实现要点
+
+- **CoinGeckoClient 双模式自动切换**（配错域名是最常见翻车点）：
+  - Demo Key → `https://api.coingecko.com/api/v3` + header `x-cg-demo-api-key`
+  - Analyst/Pro Key → `https://pro-api.coingecko.com/api/v3` + header `x-cg-pro-api-key`（黑客松 Analyst 钥匙属 Pro 体系）
+  - Onchain 路径统一拼 `/onchain/...`；批量优先：`onchain/networks/solana/token_price/multi`、`tokens/multi`、`tokens/{addr}/pools`、`pools/{addr}/ohlcv`、`pools/{addr}/trades`、`tokens/{addr}/info`
+  - 服务端缓存 30–60s、429 指数退避、请求节流
+  - 开发期无密钥回退：GeckoTerminal 公共 API（CoinGecko 旗下、同一数据集）保证 Day1 不阻塞；**提交版以 CoinGecko API + Analyst 密钥为准**
+  - 署名：页面与回复中规范标注 **"Powered by CoinGecko API"**
+- **Solana 四步集成**：①深度读（双 Token 程序扫持仓 + Mint 权限/扩展解析 + 最大账户）→ ②Jupiter Quote 与 CoinGecko 价交叉校验 → ③`simulateTransaction` 预演 → ④两类写操作（用户浏览器钱包签名，服务端只构建未签名交易）
+- **Jupiter 端点**：`https://lite-api.jup.ag/swap/v1`（quote/swap/simulate 辅助）。已实测 quote 可用；旧 `quote-api.jup.ag/v6` 已停服，不用。
+- **金额计算**：全程 BigInt + 链上 decimals，禁止浮点做钱；展示层才格式化。
+- **脏数据 Fail-Closed**：RPC/接口缺字段 → 该指标标 `unknown` 并保守裁决，不崩、不猜。
+- **密钥纪律**：只从 `.env` 读；`.env` 进 `.gitignore`；日志不打印密钥。
+
+## 5. 架构（TS 单仓）
+
+```
+src/core/            # 框架无关的确定性引擎（CLI 与 Web 共用）
+  config.ts          # .env 加载与校验
+  coingecko.ts       # 双模式客户端：批量端点、缓存、退避、署名常量
+  solana.ts          # RPC 深度读：双程序持仓、Mint/扩展解析、最大账户、租金
+  jupiter.ts         # Quote 交叉校验、swap 交易构建、模拟
+  score.ts           # 纯函数裁决引擎（ALLOW/WARN/BLOCK/UNEXITABLE + 扣分证据）
+  audit.ts           # 编排：scan wallet -> AuditReport JSON（全程溯源）
+  demoWallets.ts     # 已验证的演示钱包
+src/cli.ts           # Day1 验证入口：scan <wallet> -> JSON
+app/                 # Day3 起 Next.js 面板（钱包连接、审计表、副Tab、签名流）
+samples/             # 真实扫描样例报告（离线可看）
+tests/               # score 引擎离线单测（fixture 驱动）
+```
+
+## 6. 里程碑（截止 12-15 23:59 UTC）
+
+| 日 | 目标 |
+|---|---|
+| **Day1（12-09）** | ✅ 方案定稿；核心引擎跑通 scan → 批量拉取 → 确定性评分 JSON（CLI 先行）；真实钱包实扫样例落盘 |
+| **Day2（12-10）** | Jupiter 比价 + simulateTransaction 打通；一笔真实小额主网成交验证（由用户钱包执行，金额由用户定） |
+| **Day3（12-11）** | Agent 工具调用层 + Next.js 面板（审计表、裁决卡、租金回收与安全撤退签名流） |
+| **Day4（12-12）** | 演示钱包定稿 + 副 Tab 侦察 + 部署；Analyst 密钥切换实测（领取截止 12-13 07:59 CST） |
+| **Day5（12-13）** | README 全文 + 按 README 从零复现验证 + 录屏排练 |
+| **Day6（12-14）** | 只修 bug；录 3 分钟视频；**提前提交**（12-15 缓冲，只兜底） |
+
+## 7. 已验证的接口事实（v1 探针，2026-12-09 实测）
+
+- CoinGecko Onchain 无密钥调用 → 401（必须带 Demo/Pro 密钥）；`/api/v3/ping` 正常。
+- GeckoTerminal 公共 API 的 Solana `trending_pools` / `new_pools`（include=base_token）无密钥可调、字段完整 —— 开发期回退通道。
+- Solana 公共主网 RPC 可用但慢（单调用数秒至数十秒）→ 客户端必须超时/重试/缓存；端点走 `.env` 可替换。**若限流成为实际阻塞：停下汇报，由用户本人注册免费 RPC Key（不擅自注册 Helius/QuickNode 等第三方账号）。**
+- Jupiter `lite-api.jup.ag/swap/v1/quote` 实测返回完整报价（含 priceImpactPct、routePlan）；旧 v6 域名无响应。
+- GeckoTerminal 公共 API **没有** `tokens/multi` 批量端点（实测 404；该端点只在带密钥的 CoinGecko Onchain API 上）→ 客户端回退模式改用逐个 `tokens/{address}` + 节流；带密钥模式仍走批量。GT 免费层突发请求会 429，客户端已做缓存 + 退避。
+- TS 核心引擎已落地并通过类型检查；评分引擎离线单测 7/7 通过（ALLOW 基线、权限扣分、nonTransferable/冻结/无池无路由 → UNEXITABLE、严重偏差硬 BLOCK、仓位压池扣分）。
+
+## 8. 还缺什么（等用户 / 主 agent）
+
+1. CoinGecko Analyst API 密钥（用户填表中，12-13 07:59 CST 截止领取）——到位前用 Demo 模式结构 + GeckoTerminal 回退开发。
+2. Superteam Earn 账号（提交入口）。
+3. 用户本人的 Solana 钱包（连接钱包演示 + Day2 小额验证 + 领奖）——产品审计任意公开地址不需要钱包。
+4. （可能）RPC 免费 Key：仅当公共 RPC 限流实际阻塞时，由用户本人注册。
