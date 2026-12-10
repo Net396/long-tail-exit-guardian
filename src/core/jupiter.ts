@@ -116,7 +116,8 @@ export class JupiterClient {
         quoteResponse: rawQuote,
         userPublicKey,
         wrapAndUnwrapSol: false,
-        dynamicComputeUnitLimit: true,
+        // NOTE: dynamicComputeUnitLimit:true makes the lite API stall
+        // (>90s, verified 2026-12-10) — the plain body answers in ~0.3s.
       }),
       signal: AbortSignal.timeout(25_000),
     });

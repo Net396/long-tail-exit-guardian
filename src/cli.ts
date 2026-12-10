@@ -28,7 +28,8 @@ async function main() {
   console.log(`Data mode:     ${report.dataMode}`);
   console.log(`Token accounts:${s.tokenAccounts}  non-empty:${s.nonEmptyHoldings}  deep-audited:${s.deepAudited}`);
   console.log(`Empty accounts:${s.emptyAccounts}  reclaimable rent: ${s.rentReclaimableSol.toFixed(5)} SOL`);
-  console.log(`Priced total:  $${(s.totalPositionUsd ?? 0).toFixed(2)}`);
+  console.log(`Paper NAV:     $${(s.paperNavUsd ?? 0).toFixed(2)}  ->  Realizable Exit Value: $${(s.realizableExitValueUsd ?? 0).toFixed(2)}  (liquidity haircut ${s.liquidityHaircutBps ?? "n/a"} bps)`);
+  console.log(`Zombies:       ${s.zombieAccounts}  Rescue txs built: ${s.rescueTransactions}`);
   console.log(`Verdicts:      ALLOW ${s.verdictCounts.ALLOW} · WARN ${s.verdictCounts.WARN} · BLOCK ${s.verdictCounts.BLOCK} · UNEXITABLE ${s.verdictCounts.UNEXITABLE}\n`);
   for (const h of report.holdings) {
     const r = h.result;
@@ -39,6 +40,34 @@ async function main() {
       `${line} ${(h.symbol ?? "?").padEnd(10)} ${h.mint.slice(0, 8)}…  pos=$${(h.positionUsd ?? 0).toFixed(2)}` +
         (r?.deductions.length ? `  — ${r.deductions.map((d) => `${d.rule}(-${d.points})`).join(", ")}` : ""),
     );
+    if (h.exitPlan) {
+      const p = h.exitPlan;
+      console.log(
+        `             ladder: maxSafe=${p.maxSafeFraction !== null ? `${p.maxSafeFraction * 100}%` : "none"}` +
+          `  strategy=${p.strategy}  tranches=[${p.tranches.map((x) => `${x * 100}%`).join(", ")}]` +
+          `  realizable=$${h.realizableUsd !== null ? h.realizableUsd.toFixed(4) : "n/a"}  haircut=${h.haircutBps ?? "n/a"}bps`,
+      );
+    }
+    if (h.zombie?.zombie) console.log(`             ZOMBIE -> rescue candidate (burn + close)`);
+    if (h.sellSimulation) {
+      console.log(
+        `             sell-sim: ${h.sellSimulation.status}` +
+          (h.sellSimulation.trapSignals.length ? `  traps: ${h.sellSimulation.trapSignals.join("; ")}` : "") +
+          (h.sellSimulation.err ? `  err=${h.sellSimulation.err}` : ""),
+      );
+    }
+  }
+  if (report.rescuePlan) {
+    const rp = report.rescuePlan;
+    console.log(
+      `\nRescue plan: ${rp.candidates.length} accounts (${rp.candidates.filter((c) => c.kind === "zombie").length} zombie + ${rp.candidates.filter((c) => c.kind === "empty").length} empty), ` +
+        `${rp.transactions.length} unsigned tx(s), total rent ${(rp.totalRentSol).toFixed(5)} SOL`,
+    );
+    for (const tx of rp.transactions) {
+      console.log(
+        `  tx#${tx.index}: ${tx.accounts.length} accounts, ${tx.byteLength}B, memo="${tx.memo}", simulation ${tx.simulation.ok ? "OK" : `FAILED err=${tx.simulation.err}`}`,
+      );
+    }
   }
 
   const target = out

@@ -148,6 +148,7 @@ const TRAP_PATTERNS: Array<{ re: RegExp; signal: string }> = [
   { re: /transfer ?hook/i, signal: "Token-2022 transfer hook executed during the simulated transfer" },
   { re: /insufficient (funds|lamports)|not enough/i, signal: "insufficient funds/lamports in simulation" },
   { re: /slippage|price impact/i, signal: "slippage / price-movement failure in simulation" },
+  { re: /0x1771|SlippageToleranceExceeded/i, signal: "Jupiter slippage tolerance exceeded in simulation (quote went stale or price moved)" },
   { re: /custom program error: 0x1\b/i, signal: "program error 0x1 (insufficient funds) in simulation" },
 ];
 
