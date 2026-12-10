@@ -132,6 +132,63 @@ export async function buildRescueTransactions(
   return out;
 }
 
+// ------------------------------------------------------------ sell ---------
+
+interface JupiterInstructionJson {
+  programId: string;
+  accounts: Array<{ pubkey: string; isSigner: boolean; isWritable: boolean }>;
+  data: string; // base64
+}
+
+function decodeJupiterInstruction(j: JupiterInstructionJson): TransactionInstruction {
+  return new TransactionInstruction({
+    programId: new PublicKey(j.programId),
+    keys: j.accounts.map((a) => ({
+      pubkey: new PublicKey(a.pubkey),
+      isSigner: a.isSigner,
+      isWritable: a.isWritable,
+    })),
+    data: Buffer.from(j.data, "base64"),
+  });
+}
+
+/**
+ * Compose a sell transaction from Jupiter swap-instructions with our SPL
+ * Memo audit-evidence instruction FIRST. Unsigned; simulate or hand to the
+ * user's wallet (Day 3) from here.
+ */
+export async function composeSellTransaction(
+  connection: Connection,
+  ownerAddress: string,
+  memo: string,
+  swapInstructions: any,
+): Promise<{ txBase64: string; byteLength: number }> {
+  const owner = new PublicKey(ownerAddress);
+  const ordered: JupiterInstructionJson[] = [
+    ...(swapInstructions.computeBudgetInstructions ?? []),
+    ...(swapInstructions.setupInstructions ?? []),
+    ...(swapInstructions.tokenLedgerInstruction ? [swapInstructions.tokenLedgerInstruction] : []),
+    swapInstructions.swapInstruction,
+    ...(swapInstructions.cleanupInstruction ? [swapInstructions.cleanupInstruction] : []),
+  ];
+  const ixs = [buildMemoInstruction(memo), ...ordered.map(decodeJupiterInstruction)];
+  const altAddresses: string[] = swapInstructions.addressLookupTableAddresses ?? [];
+  const alts = [];
+  for (const addr of altAddresses) {
+    const res = await connection.getAddressLookupTable(new PublicKey(addr));
+    if (res.value) alts.push(res.value);
+  }
+  const { blockhash } = await connection.getLatestBlockhash("confirmed");
+  const msg = new TransactionMessage({
+    payerKey: owner,
+    recentBlockhash: blockhash,
+    instructions: ixs,
+  }).compileToV0Message(alts);
+  const tx = new VersionedTransaction(msg);
+  const bytes = tx.serialize();
+  return { txBase64: Buffer.from(bytes).toString("base64"), byteLength: bytes.length };
+}
+
 // ---------------------------------------------------------- simulation -----
 
 export interface SimulationOutcome {

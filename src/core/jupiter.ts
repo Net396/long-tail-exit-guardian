@@ -131,4 +131,34 @@ export class JupiterClient {
       source,
     };
   }
+
+  /**
+   * Fetch the swap as raw instructions (POST /swap-instructions) instead of
+   * a pre-built transaction, so we can compose the sell transaction
+   * ourselves — DESIGN v4 requires every sell transaction to carry our SPL
+   * Memo audit-evidence instruction, which the pre-built /swap response
+   * leaves no room for.
+   */
+  async buildSwapInstructions(
+    rawQuote: any,
+    userPublicKey: string,
+  ): Promise<{ instructions: any; source: string }> {
+    const source = "jupiter:POST /swap/v1/swap-instructions";
+    const resp = await fetch(`${this.cfg.jupiterBase}/swap-instructions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        quoteResponse: rawQuote,
+        userPublicKey,
+        wrapAndUnwrapSol: false,
+      }),
+      signal: AbortSignal.timeout(25_000),
+    });
+    if (!resp.ok) throw new Error(`Jupiter swap-instructions -> HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (data?.error || !data?.swapInstruction) {
+      throw new Error(`Jupiter swap-instructions returned no swap instruction (${data?.error ?? "empty"})`);
+    }
+    return { instructions: data, source };
+  }
 }

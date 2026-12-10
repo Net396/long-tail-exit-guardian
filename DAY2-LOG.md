@@ -54,6 +54,7 @@
 - **全量实扫**（demo 钱包 1，limit 12，约 11.7 分钟）：Paper NAV $212.68 → Realizable Exit Value $204.09（钱包级 haircut 404 bps）；12 个深审仓位全部产出阶梯（策略 single / no-safe-exit 均有实例）；识别 **5 个僵尸币**（含 2 个带 permanentDelegate+transferHook 的 Token-2022 xStocks 类代币）；救援交易 1 笔打包 6 户（5 僵尸 Burn+Close + 1 空户 Close，778 字节，Memo `LTG1|h=08a549d0c2d1df27|cg=…|hc=10000|v=RESCUE`），**simulateTransaction 通过**。报告：`samples/sample-audit-day2.json`。
 - **卖出模拟**：第一轮 3 笔全 `build-failed`——定位到 Jupiter lite-api 的 `/swap` 在请求体带 `dynamicComputeUnitLimit:true` 时挂起 >90s，去掉后 0.3s 返回（已写入 jupiter.ts 注释）。另发现阶梯报价在慢速回退模式下会陈旧数分钟、模拟必挂滑点——改为模拟前**重新拉新鲜全仓报价**再构建。第二轮（limit 3）：Glow / Rocky / CINU 三笔卖出全部 **simulated-ok**（日志含 Jupiter Route 完整执行）。中途还真实抓到过一次陈旧报价的 Glow 模拟失败（custom error 0x1788），正是卖出侧模拟要抓的「报价有数、真卖出错」场景，证据留存在会话记录。
 - 钱包状态在两轮之间有漂移（账户 32→33、价格变动）：该钱包是活跃交易钱包，属正常；demoWallets.ts 的 verifiedTraits 是 12-09 的快照，Day 4 定稿时需重验。
+- **卖出交易带 Memo（补验）**：初版卖出模拟用 Jupiter 预构建的 /swap 交易，塞不进 Memo——改为走 `/swap-instructions` 自行组装（Memo 指令排第一位）。实测 Glow 全仓卖出：组装 795 字节，解码确认首条指令为 Memo 程序、载荷 `LTG1|h=6e6e715a4b0c4840|cg=…|hc=452|v=ALLOW`，**simulateTransaction 通过**（161,236 CU）。instructions 端点失败时自动回退预构建交易（报告 source 字段会注明 memo 未嵌入）。
 
 ## 遗留问题 / 给后续会话的提醒
 

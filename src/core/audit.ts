@@ -27,6 +27,7 @@ import {
 } from "./exit.js";
 import {
   buildRescueTransactions,
+  composeSellTransaction,
   simulateTxBase64,
   type RescueAccount,
   type SimulationOutcome,
@@ -42,6 +43,8 @@ export interface SellSimulation {
   err: string | null;
   trapSignals: string[];
   logTail: string[];
+  /** SPL Memo evidence payload embedded in the composed sell transaction. */
+  memo: string | null;
   source: string;
 }
 
@@ -341,14 +344,43 @@ export async function auditWallet(
       if (!fresh.hasRoute || !fresh.raw) {
         throw new Error("fresh Jupiter quote lost the route before simulation");
       }
-      const built = await jup.buildSwapTransaction(fresh.raw, wallet);
-      const sim = await simulateTxBase64(sol.connection, built.txBase64);
+      // DESIGN v4: every sell transaction carries the SPL Memo evidence
+      // payload. Compose from swap-instructions so the memo fits; fall back
+      // to Jupiter's pre-built /swap transaction (no memo) if the
+      // instructions endpoint fails.
+      const memo = buildAuditMemo({
+        auditHash: computeAuditHash({
+          wallet,
+          mint: a.mint,
+          ata: a.ata,
+          amountRaw: a.amountRaw,
+          verdict: a.result?.verdict ?? "UNKNOWN",
+          score: a.result?.score ?? null,
+        }),
+        cgTimestamp: priceFetchedAt,
+        haircutBps: a.haircutBps,
+        verdict: a.result?.verdict ?? "UNKNOWN",
+      });
+      let txBase64: string;
+      let buildSource: string;
+      try {
+        const { instructions, source } = await jup.buildSwapInstructions(fresh.raw, wallet);
+        const composed = await composeSellTransaction(sol.connection, wallet, memo, instructions);
+        txBase64 = composed.txBase64;
+        buildSource = source;
+      } catch {
+        const built = await jup.buildSwapTransaction(fresh.raw, wallet);
+        txBase64 = built.txBase64;
+        buildSource = `${built.source} (fallback: instructions path failed, memo not embedded)`;
+      }
+      const sim = await simulateTxBase64(sol.connection, txBase64);
       a.sellSimulation = {
         status: sim.ok ? "simulated-ok" : "simulated-failed",
         err: sim.err,
         trapSignals: sim.trapSignals,
         logTail: sim.logTail,
-        source: `${built.source} + solana-rpc:simulateTransaction`,
+        memo,
+        source: `${buildSource} + solana-rpc:simulateTransaction`,
       };
     } catch (e) {
       a.sellSimulation = {
@@ -356,6 +388,7 @@ export async function auditWallet(
         err: e instanceof Error ? e.message : String(e),
         trapSignals: [],
         logTail: [],
+        memo: null,
         source: "jupiter:POST /swap/v1/swap (failed)",
       };
     }
