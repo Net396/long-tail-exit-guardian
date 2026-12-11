@@ -36,15 +36,18 @@ Every holding gets an **Exit Safety Score (0–100)** and a verdict —
 number traces back to its source endpoint / RPC method and timestamp**.
 No pool and no route? The verdict is `UNEXITABLE`, not a guess (**fail-closed**).
 
-From the web app (Day 3), two actions can follow the audit — both are built
+From the web app, two actions can follow the audit — both are built
 server-side as *unsigned* transactions and **signed in your browser by your own
 wallet** (the server never sees a private key):
 
 1. **Safe Exit** — Jupiter swap for a holding, always preceded by `simulateTransaction`.
 2. **Reclaim Rent** — close your empty token accounts and recover the SOL.
 
-A **Scout tab** lists CoinGecko trending / new Solana pools; opening any token runs
-the same deep audit on it.
+An **agent planning layer** turns a plain-language strategy ("slippage cap 3%,
+don't touch JUP, rescue the zombies") into an ordered Exit Plan with a reasoning
+chain — deterministically, numbers copied only from the audit report. The same
+engine is exposed as three MCP tools (`audit_wallet_exit`, `simulate_exit_route`,
+`build_rescue_plan`) via `npm run mcp`.
 
 ## Quickstart (CLI — available now)
 
@@ -80,8 +83,8 @@ Onchain endpoints (network = `solana`):
 | `GET /onchain/networks/solana/tokens/multi` | Batch token info + USD fair price for every holding |
 | `GET /onchain/networks/solana/tokens/{address}` | Per-token info (keyless fallback path) |
 | `GET /onchain/networks/solana/tokens/{address}/pools` | Main pool selection + reserve depth → pool-capacity ratio |
-| `GET /onchain/networks/solana/trending_pools` | Scout tab |
-| `GET /onchain/networks/solana/new_pools` | Scout tab |
+| `GET /onchain/networks/solana/pools/{address}/ohlcv` | Trapped-position exit-cost backtest (Day 4) |
+| `GET /onchain/networks/solana/pools/{address}/trades` | Buy/sell imbalance on trapped positions (Day 4) |
 
 Solana JSON-RPC (read-only in the audit): `getParsedTokenAccountsByOwner`
 (both token programs), `getAccountInfo` (mint + extensions, via `@solana/spl-token`),
@@ -108,7 +111,10 @@ or no pool **and** no route.
 src/core/   framework-free deterministic engine (shared by CLI + web app)
   config.ts · coingecko.ts · solana.ts · jupiter.ts · score.ts · audit.ts · demoWallets.ts
 src/cli.ts  Day-1 CLI entry (scan -> JSON report)
-app/        Next.js panel (Day 3): wallet connect, audit table, signing flows
+src/agent/  planning layer (strategy -> Exit Plan), 3-tool layer, unsigned-tx flows
+src/mcp.ts  MCP stdio server (hand-rolled JSON-RPC, zero extra deps)
+app/        Next.js panel: NAV->realizable waterfall, audit table, verdict cards,
+            agent plan, Phantom signing flows (unsigned txs only)
 tests/      offline scoring tests (fixtures, no network)
 samples/    real captured audit reports
 ```
@@ -118,10 +124,17 @@ display ratios. All secrets come from `.env` (git-ignored), never from code.
 
 ## Status
 
-Day 1 (2026-12-09): design locked (`DESIGN.md`), core engine + CLI running
-end-to-end on real wallets, scoring tests green. Next: Jupiter simulation +
-swap-transaction building (Day 2), web panel + signing flows (Day 3),
-deployment + Scout tab polish (Day 4), demo video (Day 5–6).
+Day 1 (2026-12-09): design locked, core engine + CLI end-to-end on real wallets.
+Day 2 (2026-12-10): Jupiter ladder + sell simulation + zombie burn/close rescue
++ SPL Memo evidence, live-verified (25/25 tests).
+Day 3 (2026-12-11): agent planning layer + 3-tool MCP server + Next.js panel
+(waterfall, audit table, verdict cards, signing flows), 38/38 tests, production
+build verified, sell/rescue assembly simulate-verified live. Next: second-order
+CoinGecko data + demo-wallet finalisation + deployment + Analyst key switch
+(Day 4), README/submission kit + rehearsal (Day 5), video + early submit (Day 6).
+
+Run the panel: `npm run build && npm run start` — the demo wallet audit loads
+instantly; any wallet can be scanned live.
 
 Known limitation: the public Solana RPC rate-limits `getTokenLargestAccounts`
 (HTTP 429) — the client retries with backoff and treats concentration as

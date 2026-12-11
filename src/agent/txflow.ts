@@ -99,6 +99,9 @@ export async function buildSellTx(req: SellTxRequest): Promise<UnsignedTxResult>
 }
 
 export interface RescueTxResult {
+  /** Candidates dropped because the account no longer exists on-chain
+   *  (stale report — e.g. the owner already closed it). */
+  droppedAccounts: string[];
   transactions: Array<{
     index: number;
     accounts: string[];
@@ -123,7 +126,18 @@ export async function buildRescueTxs(
   if (candidates.length > 24) throw new Error("Rescue candidate cap is 24 accounts per run.");
   const cfg = loadConfig();
   const sol = new SolanaReader(cfg);
-  const built = await buildRescueTransactions(sol.connection, wallet, candidates, (group, index) =>
+  // A report can go stale (active wallets close accounts themselves);
+  // drop candidates whose account is gone instead of building a
+  // transaction simulation would reject. Verified live 2026-12-11:
+  // demo wallet's captured empty ATA had already been closed.
+  const { PublicKey } = await import("@solana/web3.js");
+  const infos = await sol.connection.getMultipleAccountsInfo(
+    candidates.map((c) => new PublicKey(c.ata)),
+  );
+  const live = candidates.filter((_, i) => infos[i] !== null);
+  const droppedAccounts = candidates.filter((_, i) => infos[i] === null).map((c) => c.ata);
+  if (!live.length) throw new Error("All rescue candidates are already closed on-chain — nothing to build.");
+  const built = await buildRescueTransactions(sol.connection, wallet, live, (group, index) =>
     buildAuditMemo({
       auditHash: computeAuditHash({
         wallet,
@@ -149,5 +163,9 @@ export async function buildRescueTxs(
       simulation: await simulateTxBase64(sol.connection, tx.txBase64),
     });
   }
-  return { transactions, source: "txbuild:buildRescueTransactions + solana-rpc:simulateTransaction" };
+  return {
+    droppedAccounts,
+    transactions,
+    source: "txbuild:buildRescueTransactions + solana-rpc:simulateTransaction",
+  };
 }

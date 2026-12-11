@@ -87,7 +87,7 @@ const fakeDeps: ToolDeps = {
   sellTx: async () => {
     throw new Error("should not be called in this test");
   },
-  rescueTxs: async () => ({ transactions: [], source: "fake" }),
+  rescueTxs: async () => ({ droppedAccounts: [], transactions: [], source: "fake" }),
 };
 
 test("tools: definitions are the three guardian tools with schemas", () => {
