@@ -21,6 +21,11 @@ export interface CgTokenInfo {
   priceUsd: number | null;
   fdvUsd: number | null;
   totalSupply: number | null;
+  /** CoinGecko main-site coin id when listed there (CEX/off-ramp escape
+   *  route exists); null = DEX-only long tail. Verified 2026-12-12:
+   *  WSOL -> "wrapped-solana", Glow -> null, matching
+   *  GET /coins/solana/contract/{addr} 200 vs 404. */
+  coingeckoCoinId: string | null;
 }
 
 export interface CgPool {
@@ -108,6 +113,7 @@ export class CoinGeckoClient {
         priceUsd: f(a.price_usd),
         fdvUsd: f(a.fdv_usd),
         totalSupply: f(a.total_supply),
+        coingeckoCoinId: typeof a.coingecko_coin_id === "string" ? a.coingecko_coin_id : null,
       });
     };
     if (this.mode === "geckoterminal-fallback") {
@@ -126,8 +132,10 @@ export class CoinGeckoClient {
     const source = `coingecko:GET /onchain/networks/${network}/tokens/multi`;
     for (let i = 0; i < addresses.length; i += 20) {
       const chunk = addresses.slice(i, i + 20);
+      // Path form verified live on Analyst/Pro 2026-12-12; the
+      // ?addresses= query form returns HTTP 404 there.
       const raw = await this.get(
-        `/networks/${network}/tokens/multi?addresses=${chunk.join(",")}&include=top_pools`,
+        `/networks/${network}/tokens/multi/${chunk.join(",")}?include=top_pools`,
       );
       for (const item of raw?.data ?? []) parse(item?.attributes);
     }
@@ -148,6 +156,33 @@ export class CoinGeckoClient {
     }));
     pools.sort((a, b) => (b.reserveUsd ?? 0) - (a.reserveUsd ?? 0));
     return { pools, source };
+  }
+
+  /** Daily OHLCV for a pool. Endpoint: GET /networks/{n}/pools/{addr}/ohlcv/day
+   *  Verified live on Analyst/Pro 2026-12-12 (200, ohlcv_list rows are
+   *  [ts, open, high, low, close, volume_usd], newest first). */
+  async poolOhlcvDaily(network: string, poolAddress: string, limit = 30): Promise<{ candles: import("./secondOrder.js").OhlcvCandle[]; source: string }> {
+    const source = `coingecko:GET /onchain/networks/${network}/pools/{address}/ohlcv/day`;
+    const raw = await this.get(`/networks/${network}/pools/${poolAddress}/ohlcv/day?aggregate=1&limit=${limit}`);
+    const rows: unknown[] = raw?.data?.attributes?.ohlcv_list ?? [];
+    const candles = rows
+      .filter((r): r is number[] => Array.isArray(r) && r.length >= 6)
+      .map((r) => ({ ts: r[0], open: r[1], high: r[2], low: r[3], close: r[4], volumeUsd: r[5] }));
+    return { candles, source };
+  }
+
+  /** Recent trades for a pool. Endpoint: GET /networks/{n}/pools/{addr}/trades
+   *  Verified live on Analyst/Pro 2026-12-12 (200, up to 300 trades with
+   *  kind buy/sell + volume_in_usd). */
+  async poolTrades(network: string, poolAddress: string): Promise<{ trades: import("./secondOrder.js").PoolTrade[]; source: string }> {
+    const source = `coingecko:GET /onchain/networks/${network}/pools/{address}/trades`;
+    const raw = await this.get(`/networks/${network}/pools/${poolAddress}/trades`);
+    const trades = (raw?.data ?? []).map((t: any) => ({
+      kind: t?.attributes?.kind ?? "unknown",
+      volumeUsd: f(t?.attributes?.volume_in_usd),
+      blockTimestamp: t?.attributes?.block_timestamp ?? null,
+    }));
+    return { trades, source };
   }
 
   /** Scout tab: trending pools. Endpoint: GET /networks/{n}/trending_pools */

@@ -1,0 +1,2691 @@
+{
+  "product": "Long-Tail Exit & Wallet Guardian",
+  "attribution": "Powered by CoinGecko API",
+  "wallet": "HuAThhGVYLiPX8bNqvnC2crW9S5xkBW9DQQ9xxWC4Zrr",
+  "generatedAt": "2026-12-12T02:43:37.943Z",
+  "dataMode": "pro",
+  "summary": {
+    "tokenAccounts": 102,
+    "nonEmptyHoldings": 17,
+    "deepAudited": 12,
+    "emptyAccounts": 85,
+    "rentReclaimableLamports": 64130375,
+    "rentReclaimableSol": 0.064130375,
+    "totalPositionUsd": 67.1593716345661,
+    "paperNavUsd": 67.1593716345661,
+    "realizableExitValueUsd": 66.19578572868669,
+    "liquidityHaircutBps": 143,
+    "zombieAccounts": 0,
+    "rescueTransactions": 4,
+    "verdictCounts": {
+      "ALLOW": 9,
+      "WARN": 0,
+      "BLOCK": 3,
+      "UNEXITABLE": 0
+    },
+    "trappedUsd": 1.4205769613999708,
+    "listedOnCoinGecko": 2,
+    "secondOrderHoldings": 3
+  },
+  "holdings": [
+    {
+      "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+      "symbol": "CALYPSO",
+      "name": "Claudeligula",
+      "program": "token-2022",
+      "ata": "bGZuiVtkrYWW4L8qXr8DkGhuHc7A9Vm5TjuQZ1gWZF8",
+      "amountRaw": "25601418917",
+      "decimals": 6,
+      "uiAmount": 25601.418917,
+      "positionUsd": 43.21869080083776,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.001688136542,
+        "mainPool": {
+          "address": "5enUU5Q6FZhMa643KRhX2UrXyfs4dtCrvj9S4uSEEGCh",
+          "reserveUsd": 131097.3225
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.0016735789582173963,
+          "priceImpactPct": 0.0036979463221524247
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.008623463458327147,
+        "positionPoolRatio": 0.00032966875277592154,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "6400354729",
+            "hasRoute": true,
+            "outUsd": 10.716517,
+            "executablePriceUsd": 0.0016743629773274087,
+            "priceImpactPct": 0.003231210142426482,
+            "deviationVsCg": 0.008159034728478358,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "12800709458",
+            "hasRoute": true,
+            "outUsd": 21.429749,
+            "executablePriceUsd": 0.001674106350926288,
+            "priceImpactPct": 0.0033839829824584685,
+            "deviationVsCg": 0.008311052290290343,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "25601418917",
+            "hasRoute": true,
+            "outUsd": 42.845996,
+            "executablePriceUsd": 0.0016735789582173963,
+            "priceImpactPct": 0.0036979463221524247,
+            "deviationVsCg": 0.008623463458327147,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 42.845996,
+      "haircutBps": 86,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $42.8460, paper $43.2187) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo consumed 39615 of 1302386 compute units",
+          "Program LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1260888 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 114980 of 1375143 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 SBeXAgAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=020776ec9f6f6964|cg=2026-12-12T02:42:53.362Z|hc=86|v=ALLOW",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.3726948008377633,
+      "secondOrder": {
+        "candleDays": 2,
+        "latestCloseUsd": 0.0017105477276197583,
+        "peakCloseUsd": 0.0017105477276197583,
+        "peakAt": "2026-12-12T00:00:00.000Z",
+        "drawdownFromPeakPct": 0,
+        "missedExitUsd": 0,
+        "missedExitSentence": "CALYPSO is at its 2-day peak close — no missed-exit cost in this window.",
+        "trades": {
+          "sampled": 300,
+          "buys": 155,
+          "sells": 145,
+          "buyVolumeUsd": 11504.992222226132,
+          "sellVolumeUsd": 12581.572590118787,
+          "imbalance": -0.04469630170512661,
+          "windowFrom": "2026-12-12T02:36:12Z",
+          "windowTo": "2026-12-12T02:43:24Z"
+        }
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:42:53.425Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:42:55.413Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:42:55.677Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:42:56.457Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:42:56.457Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:43:32.106Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:43:37.421Z"
+        }
+      }
+    },
+    {
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "symbol": "CATE",
+      "name": "Catecoin",
+      "program": "token-2022",
+      "ata": "9tfxqx6aEQ2LAVaCvpvm81wjxFnA9hZ61QmxUEMULvxg",
+      "amountRaw": "307308687",
+      "decimals": 6,
+      "uiAmount": 307.308687,
+      "positionUsd": 5.836870598109762,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.01899350993,
+        "mainPool": {
+          "address": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+          "reserveUsd": 1228810.7148
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.018955477818952772,
+          "priceImpactPct": 0.0006452161869811324
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.0020023740313082467,
+        "positionPoolRatio": 0.00000475001603404782,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "76827171",
+            "hasRoute": true,
+            "outUsd": 1.456272,
+            "executablePriceUsd": 0.018955168868576455,
+            "priceImpactPct": 0.0006615044092818183,
+            "deviationVsCg": 0.0020186401336482257,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "153654343",
+            "hasRoute": true,
+            "outUsd": 2.912612,
+            "executablePriceUsd": 0.018955611296974536,
+            "priceImpactPct": 0.0006381790708051833,
+            "deviationVsCg": 0.001995346471775762,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "307308687",
+            "hasRoute": true,
+            "outUsd": 5.825183,
+            "executablePriceUsd": 0.018955477818952772,
+            "priceImpactPct": 0.0006452161869811324,
+            "deviationVsCg": 0.0020023740313082467,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 5.825183,
+      "haircutBps": 20,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $5.8252, paper $5.8369) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2 consumed 75894 of 1228966 compute units",
+          "Program REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1151176 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 211279 of 1361730 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 Wu9YAAAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=3e6a0a2ec1e63916|cg=2026-12-12T02:42:53.362Z|hc=20|v=ALLOW",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.011687598109761943,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:42:56.836Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:42:58.742Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:42:59.020Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:42:59.419Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump -> USDC)",
+          "fetchedAt": "2026-12-12T02:42:59.419Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:43:33.000Z"
+        }
+      }
+    },
+    {
+      "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+      "symbol": "TA",
+      "name": "Trump Accounts",
+      "program": "token-2022",
+      "ata": "7rDmxE5eauWXFuCy2egfbs7vAxsquintmPwC4HQKJy23",
+      "amountRaw": "11305324888",
+      "decimals": 6,
+      "uiAmount": 11305.324888,
+      "positionUsd": 5.6513804235492975,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0004998866003,
+        "mainPool": {
+          "address": "45YzTFoNHrkgvg2UDmCGGALhYcarVXutu3C3Y4bwBkWX",
+          "reserveUsd": 53046.4534
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.0004933960815156009,
+          "priceImpactPct": 0.012004887682194793
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.01298398232819978,
+        "positionPoolRatio": 0.00010653644233168088,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "2826331222",
+            "hasRoute": true,
+            "outUsd": 1.398656,
+            "executablePriceUsd": 0.0004948662736741334,
+            "priceImpactPct": 0.009060918888733362,
+            "deviationVsCg": 0.010042930982454156,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "5652662444",
+            "hasRoute": true,
+            "outUsd": 2.794526,
+            "executablePriceUsd": 0.0004943734085813386,
+            "priceImpactPct": 0.010047850729005733,
+            "deviationVsCg": 0.011028884781774002,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "11305324888",
+            "hasRoute": true,
+            "outUsd": 5.578003,
+            "executablePriceUsd": 0.0004933960815156009,
+            "priceImpactPct": 0.012004887682194793,
+            "deviationVsCg": 0.01298398232819978,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 5.578003,
+      "haircutBps": 130,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $5.5780, paper $5.6514) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2 consumed 75887 of 1272676 compute units",
+          "Program REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1194893 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 167192 of 1361360 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 Nb9TAAAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=987754103e612bba|cg=2026-12-12T02:42:53.362Z|hc=130|v=ALLOW",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.07337742354929766,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:42:59.859Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:01.635Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:01.890Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:02.288Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:02.288Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:43:33.898Z"
+        }
+      }
+    },
+    {
+      "mint": "2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH",
+      "symbol": "METH",
+      "name": "mETH.markets",
+      "program": "spl-token",
+      "ata": "EQxsLrt7UrQXgSmcVQZsHdUWxbAZi9C9Da9nW5EDokWB",
+      "amountRaw": "32073095246",
+      "decimals": 6,
+      "uiAmount": 32073.095246,
+      "positionUsd": 4.591297209897956,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0001431510484,
+        "mainPool": {
+          "address": "AkwBEUv6J13ZL11W7ZQu3PhZT1yTz5z2BcVS2aJ8Z412",
+          "reserveUsd": 25324.9371
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00013988618702336019,
+          "priceImpactPct": 0.0017421986054864344
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.022807107688914443,
+        "positionPoolRatio": 0.00018129550299644993,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.28% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "8018273811",
+            "hasRoute": true,
+            "outUsd": 1.121937,
+            "executablePriceUsd": 0.00013992251031149028,
+            "priceImpactPct": 0.0014829878390786619,
+            "deviationVsCg": 0.02255336670317887,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "16036547623",
+            "hasRoute": true,
+            "outUsd": 2.243522,
+            "executablePriceUsd": 0.0001399005604412191,
+            "priceImpactPct": 0.0016396268161218176,
+            "deviationVsCg": 0.02270670033584527,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "32073095246",
+            "hasRoute": true,
+            "outUsd": 4.486583,
+            "executablePriceUsd": 0.00013988618702336019,
+            "priceImpactPct": 0.0017421986054864344,
+            "deviationVsCg": 0.022807107688914443,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 4.486583,
+      "haircutBps": 228,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $4.4866, paper $4.5913) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.10471420989795543,
+      "secondOrder": {
+        "candleDays": 2,
+        "latestCloseUsd": 0.00014259700094134317,
+        "peakCloseUsd": 0.00014259700094134317,
+        "peakAt": "2026-12-12T00:00:00.000Z",
+        "drawdownFromPeakPct": 0,
+        "missedExitUsd": 0,
+        "missedExitSentence": "METH is at its 2-day peak close — no missed-exit cost in this window.",
+        "trades": {
+          "sampled": 300,
+          "buys": 176,
+          "sells": 124,
+          "buyVolumeUsd": 8168.0148191979515,
+          "sellVolumeUsd": 8231.543123367917,
+          "imbalance": -0.0038737815002363556,
+          "windowFrom": "2026-12-12T02:08:39Z",
+          "windowTo": "2026-12-12T02:42:54Z"
+        }
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:02.672Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:04.596Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:04.813Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:05.209Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:05.209Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:43:37.943Z"
+        }
+      }
+    },
+    {
+      "mint": "FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2",
+      "symbol": "Pistacio",
+      "name": "Pistacio",
+      "program": "token-2022",
+      "ata": "HrxeuGAhHStKdF6EWnuPocPWs5KTvWvFoQw55fpxvwNg",
+      "amountRaw": "20643241786",
+      "decimals": 6,
+      "uiAmount": 20643.241786,
+      "positionUsd": 2.1448522138267334,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0001039009394,
+        "mainPool": {
+          "address": "22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU",
+          "reserveUsd": 35927.0045
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00010369388791695085,
+          "priceImpactPct": 0.0010880475252006382
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.00199277777703282,
+        "positionPoolRatio": 0.000059700279599617975,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "5160810446",
+            "hasRoute": true,
+            "outUsd": 0.535368,
+            "executablePriceUsd": 0.00010373719507852662,
+            "priceImpactPct": 0.0006708576387488859,
+            "deviationVsCg": 0.0015759657460169667,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "10321620893",
+            "hasRoute": true,
+            "outUsd": 1.070561,
+            "executablePriceUsd": 0.00010372024036709601,
+            "priceImpactPct": 0.0008341870715538703,
+            "deviationVsCg": 0.0017391472487879294,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "20643241786",
+            "hasRoute": true,
+            "outUsd": 2.140578,
+            "executablePriceUsd": 0.00010369388791695085,
+            "priceImpactPct": 0.0010880475252006382,
+            "deviationVsCg": 0.00199277777703282,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 2.140578,
+      "haircutBps": 20,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $2.1406, paper $2.1449) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "pistacio"
+      },
+      "trappedUsd": 0.00427421382673332,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:05.826Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:07.923Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:08.228Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:08.659Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2 -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:08.659Z"
+        }
+      }
+    },
+    {
+      "mint": "8HQ1qxgTsaAgDGPKcKn4qvhboh9nzWE81qER44y9pump",
+      "symbol": "DARIOS",
+      "name": "Darios Horse Game",
+      "program": "token-2022",
+      "ata": "EwJ6SaEhth5CaUjadsbxzySEmBr31P4mxEYZAtGkMMpe",
+      "amountRaw": "445383539545",
+      "decimals": 6,
+      "uiAmount": 445383.539545,
+      "positionUsd": 1.3883658540280306,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000003117236563,
+        "mainPool": {
+          "address": "8NJCseNB2XR3ovn79awTcwrv8TkVgPs31Az9cn2zAg1u",
+          "reserveUsd": 2493.9964
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.0000030429930153785247,
+          "priceImpactPct": 0.02504904458090393
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.02381710406669429,
+        "positionPoolRatio": 0.0005566831828738929,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.38% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "111345884886",
+            "hasRoute": true,
+            "outUsd": 0.338764,
+            "executablePriceUsd": 0.000003042447418212528,
+            "priceImpactPct": 0.025223849608577233,
+            "deviationVsCg": 0.023992129976653377,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "222691769772",
+            "hasRoute": true,
+            "outUsd": 0.677649,
+            "executablePriceUsd": 0.0000030429907701295017,
+            "priceImpactPct": 0.025049763940977722,
+            "deviationVsCg": 0.02381782433574595,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "445383539545",
+            "hasRoute": true,
+            "outUsd": 1.355299,
+            "executablePriceUsd": 0.0000030429930153785247,
+            "priceImpactPct": 0.02504904458090393,
+            "deviationVsCg": 0.02381710406669429,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 1.355299,
+      "haircutBps": 238,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $1.3553, paper $1.3884) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.03306685402803056,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:09.095Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:11.117Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:11.355Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:11.747Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (8HQ1qxgTsaAgDGPKcKn4qvhboh9nzWE81qER44y9pump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:11.747Z"
+        }
+      }
+    },
+    {
+      "mint": "258Aex5rd2F7jHpyuVJbvsVd8gFprLftDSv7gM3spump",
+      "symbol": "xQc",
+      "name": "The Prompter",
+      "program": "token-2022",
+      "ata": "BiKaysqQDW6jcECHeCVvfubBEQP6AtnSwmyKtiL3SB92",
+      "amountRaw": "14012484666",
+      "decimals": 6,
+      "uiAmount": 14012.484666,
+      "positionUsd": 0.8514345432586673,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00006076256735,
+        "mainPool": {
+          "address": "4HvgxTMc8JDdTnPY3qBEEBoVbsuuQSaxDfxp1EbyFhYK",
+          "reserveUsd": 20498.4905
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00005949979749294521,
+          "priceImpactPct": 0.006872145432917373
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.020782035916637246,
+        "positionPoolRatio": 0.00004153645085518211,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.08% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "3503121166",
+            "hasRoute": true,
+            "outUsd": 0.208283,
+            "executablePriceUsd": 0.000059456407623441025,
+            "priceImpactPct": 0.007596377948427192,
+            "deviationVsCg": 0.021496124728162525,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "7006242333",
+            "hasRoute": true,
+            "outUsd": 0.416809,
+            "executablePriceUsd": 0.000059491090971374765,
+            "priceImpactPct": 0.007017468433201855,
+            "deviationVsCg": 0.020925323502237365,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "14012484666",
+            "hasRoute": true,
+            "outUsd": 0.83374,
+            "executablePriceUsd": 0.00005949979749294521,
+            "priceImpactPct": 0.006872145432917373,
+            "deviationVsCg": 0.020782035916637246,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 0.83374,
+      "haircutBps": 208,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.8337, paper $0.8514) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.01769454325866726,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:12.554Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:14.560Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:14.826Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:15.217Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (258Aex5rd2F7jHpyuVJbvsVd8gFprLftDSv7gM3spump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:15.217Z"
+        }
+      }
+    },
+    {
+      "mint": "9S3LXmsMuF2Ms28fLxpTiyg11LLCzBV5KssKpHBFpump",
+      "symbol": "$MFRG",
+      "name": "🐸 Moon Frog",
+      "program": "token-2022",
+      "ata": "FLVotREmav7ku1HRnDR6JwTz6Lt1utHX8Dtzj6rk3M8a",
+      "amountRaw": "249195383753",
+      "decimals": 6,
+      "uiAmount": 249195.383753,
+      "positionUsd": 0.7991692184140601,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000003206998486,
+        "mainPool": {
+          "address": "4afX9rK8BZVqFnciN8WmNC1pekKf9p3WaU9YaJpAFENY",
+          "reserveUsd": 2380.5424
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": false,
+          "executablePriceUsd": null,
+          "priceImpactPct": null
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "BLOCK",
+        "priceDeviation": null,
+        "positionPoolRatio": 0.000335708878117046,
+        "deductions": [
+          {
+            "rule": "no_jupiter_route",
+            "points": 25,
+            "evidence": "No Jupiter route for the full position (direct-DEX exit only)."
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "62298845938",
+            "hasRoute": true,
+            "outUsd": 0.185431,
+            "executablePriceUsd": 0.000002976475682784582,
+            "priceImpactPct": 0.07071322042433262,
+            "deviationVsCg": 0.07188116995432166,
+            "safe": false
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "124597691876",
+            "hasRoute": true,
+            "outUsd": 0.370836,
+            "executablePriceUsd": 0.000002976267011182335,
+            "priceImpactPct": 0.07077836987687552,
+            "deviationVsCg": 0.07194623752549699,
+            "safe": false
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "249195383753",
+            "hasRoute": false,
+            "outUsd": null,
+            "executablePriceUsd": null,
+            "priceImpactPct": null,
+            "deviationVsCg": null,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": null,
+        "tranches": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "strategy": "no-safe-exit",
+        "notes": [
+          "No ladder rung sits inside the safety envelope (impact <= 5%, deviation <= 10%); do not force a market exit — re-check later or accept the smallest tested clip only with eyes open."
+        ]
+      },
+      "realizableUsd": 0,
+      "haircutBps": 10000,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.0000, paper $0.7992) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.7991692184140601,
+      "secondOrder": {
+        "candleDays": 1,
+        "latestCloseUsd": 0.000003206998486168721,
+        "peakCloseUsd": 0.000003206998486168721,
+        "peakAt": "2026-12-10T00:00:00.000Z",
+        "drawdownFromPeakPct": 0,
+        "missedExitUsd": 0,
+        "missedExitSentence": "$MFRG is at its 1-day peak close — no missed-exit cost in this window.",
+        "trades": null
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:15.810Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:17.954Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:18.163Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:18.555Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (9S3LXmsMuF2Ms28fLxpTiyg11LLCzBV5KssKpHBFpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:18.555Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:43:36.252Z"
+        }
+      }
+    },
+    {
+      "mint": "83kRRHgFyRJi6qDyamu6X8HzvT3V28sugvezo2rfpump",
+      "symbol": "🔪",
+      "name": "🔪",
+      "program": "token-2022",
+      "ata": "2Wxd28RGYgNTETpZqcWyu9LezAUy4NakQfXPuGWWi7pM",
+      "amountRaw": "218237144218",
+      "decimals": 6,
+      "uiAmount": 218237.144218,
+      "positionUsd": 0.7345859083750832,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000003365998538,
+        "mainPool": {
+          "address": "GKEGKdnZdCcXfCREhKSf6dbPM2ForAcU1EVHyEVjc3jX",
+          "reserveUsd": 3250.8485
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.0000033691423274194194,
+          "priceImpactPct": 0
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.0009339841904052889,
+        "positionPoolRatio": 0.00022596743846263004,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "54559286054",
+            "hasRoute": true,
+            "outUsd": 0.183398,
+            "executablePriceUsd": 0.000003361444279503255,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.0013530185605639844,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "109118572109",
+            "hasRoute": true,
+            "outUsd": 0.367278,
+            "executablePriceUsd": 0.000003365861492699163,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.000040714604979759916,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "218237144218",
+            "hasRoute": true,
+            "outUsd": 0.735272,
+            "executablePriceUsd": 0.0000033691423274194194,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.0009339841904052889,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 0.735272,
+      "haircutBps": 0,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.7353, paper $0.7346) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:18.936Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:20.820Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:21.052Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:21.446Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (83kRRHgFyRJi6qDyamu6X8HzvT3V28sugvezo2rfpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:21.446Z"
+        }
+      }
+    },
+    {
+      "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+      "symbol": "Punch",
+      "name": "パンチ",
+      "program": "token-2022",
+      "ata": "EdZ1ic4ypAchjehCYtxeUq919hVrcLMYqVY7kPHW7nUF",
+      "amountRaw": "4687722124",
+      "decimals": 6,
+      "uiAmount": 4687.722124,
+      "positionUsd": 0.6610840994777012,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0001410245919,
+        "mainPool": {
+          "address": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "reserveUsd": 25251.0161
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00014019303674920645,
+          "priceImpactPct": 0.020998401240186402
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.005896525844110925,
+        "positionPoolRatio": 0.00002618049494957556,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "1171930531",
+            "hasRoute": true,
+            "outUsd": 0.164305,
+            "executablePriceUsd": 0.00014020028973884632,
+            "priceImpactPct": 0.020947751874013303,
+            "deviationVsCg": 0.005845095171331415,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "2343861062",
+            "hasRoute": true,
+            "outUsd": 0.328605,
+            "executablePriceUsd": 0.00014019815650659928,
+            "priceImpactPct": 0.020962648746417154,
+            "deviationVsCg": 0.005860221839796135,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "4687722124",
+            "hasRoute": true,
+            "outUsd": 0.657186,
+            "executablePriceUsd": 0.00014019303674920645,
+            "priceImpactPct": 0.020998401240186402,
+            "deviationVsCg": 0.005896525844110925,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 0.657186,
+      "haircutBps": 59,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.6572, paper $0.6611) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.0038980994777011446,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:21.977Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:24.030Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:24.332Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:24.726Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:24.726Z"
+        }
+      }
+    },
+    {
+      "mint": "4JcJ99UUPM7s8JYENvTpPYTXkThXZg36KVirt42Jpump",
+      "symbol": "Tazer",
+      "name": "Tazer",
+      "program": "token-2022",
+      "ata": "EocCKsbJEV81tZr71eBaDAK1U9KcUDXcy3RyJajUmmom",
+      "amountRaw": "97717366959",
+      "decimals": 6,
+      "uiAmount": 97717.366959,
+      "positionUsd": 0.46301805285760894,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00000473833943,
+        "mainPool": {
+          "address": "68EEUALGVcwrfKJuP1NxW7iKgNekpdWD5TGdikjFJVEJ",
+          "reserveUsd": 4119.9743
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000009407222365965878,
+          "priceImpactPct": 0.021762367338635583
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "BLOCK",
+        "priceDeviation": 0.985341595919792,
+        "positionPoolRatio": 0.00011238372357264678,
+        "deductions": [
+          {
+            "rule": "price_deviation_severe",
+            "points": 25,
+            "evidence": "Jupiter executable price deviates 98.53% from CoinGecko price"
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "24429341739",
+            "hasRoute": true,
+            "outUsd": 0.230018,
+            "executablePriceUsd": 0.000009415644615294315,
+            "priceImpactPct": 0.062274752040778675,
+            "deviationVsCg": 0.9871190644724063,
+            "safe": false
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "48858683479",
+            "hasRoute": true,
+            "outUsd": 0.459056,
+            "executablePriceUsd": 0.00000939558676805746,
+            "priceImpactPct": 0.0642723582103187,
+            "deviationVsCg": 0.9828859681454818,
+            "safe": false
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "97717366959",
+            "hasRoute": true,
+            "outUsd": 0.919249,
+            "executablePriceUsd": 0.000009407222365965878,
+            "priceImpactPct": 0.021762367338635583,
+            "deviationVsCg": 0.985341595919792,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": null,
+        "tranches": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "strategy": "no-safe-exit",
+        "notes": [
+          "No ladder rung sits inside the safety envelope (impact <= 5%, deviation <= 10%); do not force a market exit — re-check later or accept the smallest tested clip only with eyes open."
+        ]
+      },
+      "realizableUsd": 0.919249,
+      "haircutBps": 0,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.9192, paper $0.4630) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:25.322Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:27.239Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:27.456Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:27.850Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (4JcJ99UUPM7s8JYENvTpPYTXkThXZg36KVirt42Jpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:27.850Z"
+        }
+      }
+    },
+    {
+      "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+      "symbol": "ANT",
+      "name": "Anthropic - Backpack Securities",
+      "program": "token-2022",
+      "ata": "5ZYLzQd8rUCwrP4hj4dkHDXdTzt3dt7JjpHRpF98boSH",
+      "amountRaw": "2636",
+      "decimals": 6,
+      "uiAmount": 0.002636,
+      "positionUsd": 0.3197599832467612,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 121.3050012317,
+        "mainPool": {
+          "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+          "reserveUsd": 3219213.4847
+        },
+        "mintAuthority": "3Q4WiKM1tey24y1fbxeoAjxZhNgQkKEiYW6ZqbAwzzPw",
+        "freezeAuthority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+          "nonTransferable": false,
+          "transferHookProgram": "11111111111111111111111111111111",
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 121.3330804248862,
+          "priceImpactPct": 0.00007906271255815062
+        }
+      },
+      "result": {
+        "score": 30,
+        "verdict": "BLOCK",
+        "priceDeviation": 0.00023147597296972316,
+        "positionPoolRatio": 9.932860456955988e-8,
+        "deductions": [
+          {
+            "rule": "mint_authority_active",
+            "points": 20,
+            "evidence": "mintAuthority=3Q4WiKM1tey24y1fbxeoAjxZhNgQkKEiYW6ZqbAwzzPw (supply can still be inflated)"
+          },
+          {
+            "rule": "freeze_authority_active",
+            "points": 15,
+            "evidence": "freezeAuthority=2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a (your account can be frozen)"
+          },
+          {
+            "rule": "permanent_delegate",
+            "points": 25,
+            "evidence": "permanentDelegate=2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a (delegate can move/burn your tokens)"
+          },
+          {
+            "rule": "transfer_hook",
+            "points": 10,
+            "evidence": "transferHook program=11111111111111111111111111111111 (arbitrary logic runs on every transfer)"
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "659",
+            "hasRoute": true,
+            "outUsd": 0.079956,
+            "executablePriceUsd": 121.32928679817907,
+            "priceImpactPct": 0.00011032645991732574,
+            "deviationVsCg": 0.00020020251623985725,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "1318",
+            "hasRoute": true,
+            "outUsd": 0.159912,
+            "executablePriceUsd": 121.32928679817907,
+            "priceImpactPct": 0.00011032645991732574,
+            "deviationVsCg": 0.00020020251623985725,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "2636",
+            "hasRoute": true,
+            "outUsd": 0.319834,
+            "executablePriceUsd": 121.3330804248862,
+            "priceImpactPct": 0.00007906271255815062,
+            "deviationVsCg": 0.00023147597296972316,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 0.319834,
+      "haircutBps": 0,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.3198, paper $0.3198) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:43:28.365Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:43:30.122Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:43:30.452Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:43:30.855Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe -> USDC)",
+          "fetchedAt": "2026-12-12T02:43:30.855Z"
+        }
+      }
+    },
+    {
+      "mint": "9KDhovVA2kdjngkFooqEn5FoKkuZeDMYiQtVk7Lbm9up",
+      "symbol": "Glow",
+      "name": "Glow",
+      "program": "token-2022",
+      "ata": "2YnSGP9Md4WecS2RQ3LRSnRRy45WyLkk6LjufYAw1zvM",
+      "amountRaw": "32199304470",
+      "decimals": 6,
+      "uiAmount": 32199.30447,
+      "positionUsd": 0.272785630728783,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000008471786432,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        }
+      }
+    },
+    {
+      "mint": "3149mi55v9XhXEkiauH5wDKnw37ZNqavAfJhXEhmr1SL",
+      "symbol": "JACK",
+      "name": "The Investor",
+      "program": "token-2022",
+      "ata": "B7nwDJWZ7oose44UNo8ru4ktn1uhaT4J53geuYxfJ1sm",
+      "amountRaw": "6916295319",
+      "decimals": 6,
+      "uiAmount": 6916.295319,
+      "positionUsd": 0.12372964580140547,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00001788958396,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        }
+      }
+    },
+    {
+      "mint": "J4Yzxvjmz8AKHiXTnXPMiyVRmtoHizcAe8kQZZg9pump",
+      "symbol": "COUNCIL",
+      "name": "The Anthropic Council",
+      "program": "token-2022",
+      "ata": "7ziUzvBBPmpUz9yxk11RyU8G1Vjbw4xrM2zp5W2XnawE",
+      "amountRaw": "18413838431",
+      "decimals": 6,
+      "uiAmount": 18413.838431,
+      "positionUsd": 0.1011452629108169,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000005492894015,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        }
+      }
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "program": "spl-token",
+      "ata": "2pBCFAjCqjvAc25NVzXUNRfLZ5Acq78Y1y1BujxfegBa",
+      "amountRaw": "1201",
+      "decimals": 6,
+      "uiAmount": 0.001201,
+      "positionUsd": 0.0012021892456928998,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 1.0009902129,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "usd-coin"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        }
+      }
+    },
+    {
+      "mint": "AogX4GB7dtQsw7HPu7BGezjaaQtp4qYCBN4HAxMtpump",
+      "symbol": "fone",
+      "name": "big titty on fone",
+      "program": "token-2022",
+      "ata": "8B6pL8nR2gxP7JsjZbQyUpnm6ib74upt4oqvc5jhr24v",
+      "amountRaw": "37496319609",
+      "decimals": 6,
+      "uiAmount": 37496.319609,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:42:53.362Z"
+        }
+      }
+    }
+  ],
+  "emptyAccounts": [
+    {
+      "ata": "13wQ3yp8yhQTowYzjsaLk1KbyS8ELDQb5fkkL9ht6z8V",
+      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "program": "spl-token"
+    },
+    {
+      "ata": "2LdGq9GHDdvsRP7SdLvFm93pCdhiKptLbHnjcGMdPfVb",
+      "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+      "program": "spl-token"
+    },
+    {
+      "ata": "3KHpQaSa6ixAyzjLSn2FSHhnNZyNqZdEFmKZiatbU8Qa",
+      "mint": "DYHe8XLXtdDoFHYp5zxjjqqthkN85esNettvdeSgKQhy",
+      "program": "spl-token"
+    },
+    {
+      "ata": "3SX1qfQEt5E2WYRaccz7TXU3HYYMPpKZi5pboz6MAYtj",
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "program": "spl-token"
+    },
+    {
+      "ata": "4rKr2Z8bnnYsjHHD8ryo4JdPEQTL4eRzEahP9qZFcaHL",
+      "mint": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+      "program": "spl-token"
+    },
+    {
+      "ata": "5ZJtrYtQynXDsXBzQtgbjKgEPjcZTYERUJ5r2gc7uXkz",
+      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "program": "spl-token"
+    },
+    {
+      "ata": "5iuJmG24uic5W1fyQyQkJbNRmdMSaDHxTCcnm1rQzsvs",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "program": "spl-token"
+    },
+    {
+      "ata": "6ra65WEMy731RFUTh8T6s6iZmTtnU2VvQXJKnc7mCz3k",
+      "mint": "29Dzpvrz2oBcDeFHi8RQ4N9WtVLJH71Pevgtf8Aaa2aP",
+      "program": "spl-token"
+    },
+    {
+      "ata": "7fxwaXtdQQ9cgxbRWoUdjZBMUyoGcdSJtzasgZDG2EjY",
+      "mint": "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
+      "program": "spl-token"
+    },
+    {
+      "ata": "AZwjdNsQ6snXexixrxg43Qem2wTUm6RfEPNJYekH8a1v",
+      "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+      "program": "spl-token"
+    },
+    {
+      "ata": "Ay738WTgYRK2HTLZa2oK36ovL7h8KJk4u9TEBpuvBAuG",
+      "mint": "EK5V53zfai2FY6Y9n2hUQzEFKHHBPzUnxTCgHoovBAGS",
+      "program": "spl-token"
+    },
+    {
+      "ata": "Ayt9F6seHeM9jN6YcakpCEr8GAXY3agkUdK2JmVXJSJT",
+      "mint": "BBrfbq5MpD2z6eurn9TrSsJWNEmgMEmdZYbRjZRXQRUr",
+      "program": "spl-token"
+    },
+    {
+      "ata": "BS82xZYa9XXCcwv4tmDzYKZWtFQToYiRe5BLGecEEiEF",
+      "mint": "q3ZhjidUVi9eDkqEfBSuk1c3atNJvmov6G89rperpup",
+      "program": "spl-token"
+    },
+    {
+      "ata": "CKvRZ7VWYuFkk1tUugkdmhe5JtGdFznw6t3pG72KkWrH",
+      "mint": "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK",
+      "program": "spl-token"
+    },
+    {
+      "ata": "Eo6QpB1wjYc3rZdfPPiVuHMCcAjuNps67RooPeij2kTY",
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "program": "spl-token"
+    },
+    {
+      "ata": "FCbr6UGnwBajnv9opk89FnT5kZ5F6PUREKPmHp3mGStz",
+      "mint": "2UhjFnEHsg8NEWCZogLgTn6wdwCJrvGUPu7AMuHJ3Hnn",
+      "program": "spl-token"
+    },
+    {
+      "ata": "FhjcbXXMmKsEeU7e4R54poo35inkkKVeiJ2QEvLgvWNN",
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "program": "spl-token"
+    },
+    {
+      "ata": "1v4BjXPzkQq7a9z4fp6dnERK6LSpcMkvwbMptwQobmi",
+      "mint": "FDmRzd3MfLHEvCndVNEujXnwwAFUNkp742AmzSqDpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "My49cMEFRRkNgc2xyXw5iTzNdSnixUQcSLnHyUj5Rvz",
+      "mint": "5tpoFziNggY6nUsPdhHd8RSXJKsoRYzuFNyL8gxbqWCG",
+      "program": "token-2022"
+    },
+    {
+      "ata": "UKZ2qh9SGqzE9eqiebeVAb3ZNadtPnkm7j12FEMmhPk",
+      "mint": "AnAL9QQBFE3QiAnVDUXFUSutaNXei4msP6sV1npQpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "pqEDA8ibcaXpnhx2fSSHG94ddT4r4fCJUQBAWe7Rp5q",
+      "mint": "9suLEKq2prwDxaqsZvtBTZNoZby12T988d39fGXNpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "xUiMVZQTnTmycijERmNMr98iJMiGP9vMZHs6TJGMYn3",
+      "mint": "EoNH36o4TYAYLm2NiQ1JWPjefrqMdmb8RjMvsa6PqzZm",
+      "program": "token-2022"
+    },
+    {
+      "ata": "2K4FTre9SZiWaZvqHMz8oWvs1znWpa1VcUUE99kFjCya",
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "program": "token-2022"
+    },
+    {
+      "ata": "2QMchfJdj3q8LKJPrNc6Jjh9ye9GY7An9MqyXsVvveny",
+      "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "2dcHP2pXH3zJL5EveKV18z4CXb1H92kK51hZwCWvofrW",
+      "mint": "5LXboRvHf17EqePZUaS8KVHe2SLmYd5ndUWtJ92Q36AM",
+      "program": "token-2022"
+    },
+    {
+      "ata": "2ycZr3rmF9kMWo2KR2NWzx94r6PdafTBfk36t2ZSph6x",
+      "mint": "HHDQzDnFFBrigmmNFKaKyZosgNV6B5vumkizNiZHKDMz",
+      "program": "token-2022"
+    },
+    {
+      "ata": "3C4wNvUPBgdJxewSXTQhv7YAM83mk6RscZPxtt56Bx1g",
+      "mint": "8iztcNp2egR333m7oiLNooENVMyQmys8ChmyZs2iW2Gu",
+      "program": "token-2022"
+    },
+    {
+      "ata": "3TAmdUbEo6h3JZusYt4ebBzaR257gzYdbWQCd8McArra",
+      "mint": "7LC97qZcY1xR4s5JBCvhNqWm2h7cNDDxmrRhLteNETCH",
+      "program": "token-2022"
+    },
+    {
+      "ata": "3XtGa4XPHSh2cCGszn8GXWo9aZ4tngyb9nCNmUSPrB2u",
+      "mint": "B6j2FDRDMqmFmV5Vpcmv2rm3buT5MUDnvSrHWfqSpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "3fpZUdGhuqKrQPXfXuf6ebdWQRqK3kRL3zM35dEthw9e",
+      "mint": "4Mhaxhh2xFUwrjTjZruvtUbBvG38v7CKanRbW3dSpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "48sCgqo52ZZx7AnJdaknAWHzx4K8k1BAN4vcNaBXUFNL",
+      "mint": "GJjHQAhHNVkmtZsGNhmFE6DJDrQr55EBeG4FXyjJpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "4aQwYsVd1enPgkFJjY1qYrgXx4o3BsSXsLqtYfSqKBSR",
+      "mint": "7mLBRfcHZDL4SozTZmRPnPwaer5aFq5phpvYCwFUpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "4p6rcPYPxuJg7hTW1Gta7RbPrZ7bgQeJTgpBXgzSd2Fs",
+      "mint": "piCvJtU9eHfrba44uZ6wkHTM8npa6hg2xw5GGvHpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "4qDCr26YGjiEKGD44W81NLoYLg8ESnB76AAGL7r2KChG",
+      "mint": "Axcx3tjc38ojSbB3dboakt9kwjR1xN5W412tze4bpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "55hWSzSM7ekgsYPXPMRXw4VUzCRrs2p51KvDEBSbjrYH",
+      "mint": "2iRVQXyvMZEBoRLnoniMXzrUdwZafnSqud2qDLEVNrNx",
+      "program": "token-2022"
+    },
+    {
+      "ata": "5756AFA6MPto6hbZwdZ4mvEu6MArJ2wqy8dKyFnnbB5u",
+      "mint": "ADPR5gh5cATHs7WP2gE5djcQAnHnBCqE3vzv412Qstab",
+      "program": "token-2022"
+    },
+    {
+      "ata": "5Yh6mLk7vooXVA6TJzT1XMu55452qsxTcUSkjHcDn1KD",
+      "mint": "6fXjwUhV77XCF7RTCZb9Nj6HMfWyFdkXs44zonDspump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "63YrV65zegiCr6636PXihnMJcsJ5WA4thrBLpFPQdcCS",
+      "mint": "DmBPV7YZb5kB98WESk1VeCgwvowKyqNEbsxukcZ4pump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "6CnVUz2efQjjX6EyyHyai4LkWxRiv6Q3KjxfVpVv62t6",
+      "mint": "ENugQvHZrJiVdwqDJSru1J5rKVzwqAeupaoHgymapump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "6UQ5vRCcAoLLCVUq2bvu8ctNfSg8knnm8UV1dUT9pxcC",
+      "mint": "4utr8Trc7TozjZxN4tAkEmEm25UGrGYEaRT6E3bPpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "6af8XE8dPB6Mzm6ujVwVkEGAToUhALJEVJixLzGnyLry",
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "program": "token-2022"
+    },
+    {
+      "ata": "6puQvE7zmaPSxbfj9coiaj5Buu3D1Zrm2Fkd6d4fCWoe",
+      "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "program": "token-2022"
+    },
+    {
+      "ata": "7YFVmaVSeiM2DtenD1HXuCaPYeNroxC2XgT74RePcHnT",
+      "mint": "APKSKsGrTTY8rKQrXjqsRfvWjkHkmPnKrmKnwJmdpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "7cbkN3NoyyL4A8ynQvBHJi2ouAvvrWtiVLxjBSC55m4r",
+      "mint": "12h67db62DqdorMh2KTTV5Sf9jZZXABAYiofByCubMDP",
+      "program": "token-2022"
+    },
+    {
+      "ata": "8BLzpun3voCHjdwfbiEddmFqqLa6GAmDzs7Wm8umQQHm",
+      "mint": "8ySESHxzYX5NymJ8FEqAVCNvRtLPajk9tBh8GXDupump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "8fxzcs5cQe55oedZZXw6PN3SZmHdptrEWD1G6XjBTrci",
+      "mint": "Bbuv1UK3L9Ff1Mm3nVNF5ZXp95saqz6dbiBeQUaipump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "8pFm7Xix7dhZVWqGQo9jqeACu5aocgccVcAa3gSQupoZ",
+      "mint": "789T3Vr9oFQSEv4u7jMyfZJzfkMcDkMqcZtu4xZGpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "8pu1ufnw9mbr525mtxeGqs3ECrrRCaJf1ix8o4Y9ZX2A",
+      "mint": "6RFLk2Qx43FzwgiLswGeVYB79k7ZFJ9xJmyXKDLepump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "92bQoKf66CZPrpRpjs1NSqmkCLNyFuxjaVLhhQmJGheb",
+      "mint": "GinTA2aXEET2DEL32X9MmA3rk1m8EbupZc2JTUsipump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "9SfLfPFKoWaCADUFwctodWpaXkZwUm2gaSNEWHhL52CB",
+      "mint": "kC3fNSS3KMukobRhjMeWyKYjw2GDS6MdvmrSe51pump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "9UeRms9yuubG4wmYxoZu6dWH6SBvZpU1A7qHo5TZ6KgK",
+      "mint": "28JBrVwvNV7aEKuxKisinLFG2uWN3NZKBc948xMpETCH",
+      "program": "token-2022"
+    },
+    {
+      "ata": "9dNkjnYbcPrvYdDrmWsmK7oV6VkMjynnpW7CtDwfF7Jx",
+      "mint": "CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS",
+      "program": "token-2022"
+    },
+    {
+      "ata": "9kcXg9cuZMw4W5nzJaqz9wfdBRUjvmjrxYUvjRasik3x",
+      "mint": "9CGcXbNM1sLHxbZSbNHaDL58MafBrYBySbTCmWWHMi7V",
+      "program": "token-2022"
+    },
+    {
+      "ata": "A7RZkmENBb1Dx8wW4MFB8Km1s9DbroE3wUZFuryWFNJJ",
+      "mint": "EM5Pi7ihdeEScmgHsASVDQCpMnHiooo3TmvF6g7Lpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "AKydGHYvTV1Pp6SsTZPGehAUvfBYNc3LcGzMFM4Sg4gY",
+      "mint": "A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD",
+      "program": "token-2022"
+    },
+    {
+      "ata": "AR477Ehrdjw9WptrVCM3FCghk6p2m2E4EUSVovr3qGso",
+      "mint": "Ee7bXdJtTHtbHGQbQePLGcLKyiF5dVkr3Go62Ptxpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "B4HrhjUkypwQAuwiSfkuo2SnuE9cczagderRg4sDzTV2",
+      "mint": "5PajdZAoTKNwpdxT5wuqvQ7YRurskgVSAXHZpc4btsPm",
+      "program": "token-2022"
+    },
+    {
+      "ata": "Bs2o5pwajtj53iaH28oR9dwaTH1AuRw2xFu84yfSdh4b",
+      "mint": "E2HG8s76U49pd7JJ4t9p3N2NZQWs8yKugywWgDYCpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "BxbAn2pTnVs4hRrYsgoTE9mj65y6L4ZDUxDYNEh9T7Mx",
+      "mint": "Dev11tH8vCkgvCL7yqs2T8fRSipFDLNtHF1KnQkMpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "CPL3ZbUjDxi2ggK2RsJNfwqY6SFWdHaBVkreHstAaEL7",
+      "mint": "AGrVSbU45oWjW88F4qKPzdwr7tvsDsNAiJZkH8Pb84RC",
+      "program": "token-2022"
+    },
+    {
+      "ata": "CVJnB89YJxzbPBKgJbDHHN62uFVR9E9CSgbXPPtE2w2z",
+      "mint": "3AyQ6RT1ypUBpYABdUkS9u7mv5ixibDDc5yAEcorpotc",
+      "program": "token-2022"
+    },
+    {
+      "ata": "D3SC2GSANxvrKEBsS5MpiiAt2PGHNVnATfcwmYYbcofr",
+      "mint": "GoCssjdhmaFSk4mtfxG1NYKQPe8D7RUbJVTQ9Kepump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "D5iPJ32Uq7VA9cJ1UJkPysGqyCKGjQBJEfMJ6GQ1c9X2",
+      "mint": "H3P4eYo2pvKDM4dkxy8XbyRVfA5FWhh9yLgm8Rfwpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "DDrv9bdQNaBCFAnKCfoFxtSDRvjLhjQ3ZYgUoiaXRZz8",
+      "mint": "DyMPJwQFiodCU841VmEeYN4Xj8hznfEXy6adCj15pump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "DT5Hc4zySZ4HNyTfhqJ1mQEfkkrnj5GHzHru5DE9nDmf",
+      "mint": "CDkCZXKBotDXhUPZT6U9q47m25rzTEkbAESpyZxipump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "DigexXEgmF9fcmFQobaCVCf7Tyy3Ma449GPu6t6JT8NK",
+      "mint": "HDSpk8cGAQtLDqbG5C7viruNRbrfjVTH2W8LVA2spump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "E47FmVtrVa63GRCTfeyai8z7eHw9SeJTELV3RkqUVXU1",
+      "mint": "GHQeG3cKBkySK5jocNUvMrBGFvKkEPSbg4UvY5rZpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "ErgQvSgrZYUvDjuouPkgUkCPR1xWFzHaTNDKUmAVyoW3",
+      "mint": "CmKmMRHGxsAGUr6aNzsg4QKzVYjssEG78nBu1ZhWpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "EsebLCbi6FYMtygURtxHVjGX86ZD6A8anQAF7ge4RPpD",
+      "mint": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FLoM4Xr2DUy3zCRMdgDhHH8gNVvKkUnR5Lor4RTLq5NB",
+      "mint": "3DsSrkRYtyjzupUN9XFfjFBBhAV9yb3TDKi8K3sdpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FcMs3ijCX2jWZ87TiJiJapkKxTyUXBfngPBgjxeMzRDq",
+      "mint": "465fcbi49sJT7m6WRXaTz6vq9Z2vUqsQA6z5DzDjANFz",
+      "program": "token-2022"
+    },
+    {
+      "ata": "Fmu31d9RcMs4zsCpMuKhP2KmxwJAGHQoq6wphNV2kf6C",
+      "mint": "Bizn7DieoRMU4theXEwPGH3zo7ziBXNVAs8VN26nETCH",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FoXCvtQCvepQYzeDcUCccq4b3CRh126HE4sPuWTm22cR",
+      "mint": "GdgACarjSiwUc3GpFXd79Aju9npBBwzHngsV4UdJpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FpmotNCiisFr9K4Yzy2qdfrSH6JhLmqXhGaEUssc6BtM",
+      "mint": "4kYodWJNC1ZcSP8XPLdgCwVMdLXarET7FneccR9zpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FqahJw7U5CkLpgditAtq26TQ23TgSssb1EMN7b6TKjzq",
+      "mint": "C2ThyMG89mFL9WFvmvG8EQzsYhaQTUJUwuSc3PBCpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "FtN1Zo46EmuGr353LCU4LKR2U2cnSeXwcPUoUARZ4v1t",
+      "mint": "9X8FuCxx66V9LVQ45bTR8cHC1BecrbbtqWMa9Y4Ppump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "Ftf7vZfkicEuJfKa1RurTcrAUYFuR5Cd1sN7cQ1Usy5G",
+      "mint": "5eGp2XDCY26jgbNi5L9wYsJeLpw9T4suSYvkupK2pump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "GBbKKyUn34zS5uzVrM7BVDTyA4TYoAf1J5tLtsJoVX6X",
+      "mint": "J8xJDFv4WL4JaFqWqiEwmE5NY44mYcCH7ZxjxmeJJXbU",
+      "program": "token-2022"
+    },
+    {
+      "ata": "GUdbtur8bbU8SkvpPMm7XjVq8tXbmRd5TZRAK6a16veJ",
+      "mint": "AKyKL49DgGBAc8kuCCMJ7VjEjzHa2zttrZvPjcSfpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "GYAKLr8yND9rPWCg3o6ux6CyNUFXrbF3HBSuvYNp4dqn",
+      "mint": "BXJDjfdLMiyATCZvfzUjsRTvtfpYK11k4NVVadEVpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "Gd4VDYJWd3nkgKSdG2A3QgntGDMPqfd33R7TNSF8yVSV",
+      "mint": "J8SAhxhTomU7T7hgmZcTe8swopinCZQrn58Vkbswpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "HWDJF39mBpAZVoCiNY7NtBXTShj5nKcjSyHbnGUw7uP2",
+      "mint": "H3CxEBnmexhHtTHQYV3B8bqizY5Sqesyr7yBVvehpump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "HdThHYgPd8ZV5Dr7wn8zxARuRiZMbv34XuBPMvDvCwkG",
+      "mint": "9DqfuYuvQCquz92srmQpQG9B2vxhc2VNRoTyLGkapump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "HmfuaijX1AvokhyVWxpbjdr72Cid66dHAw9HKFiqinGB",
+      "mint": "DUZ1mbz7Z3bofEjmwkjAvj7prEsDwmZTcLzFabq2pump",
+      "program": "token-2022"
+    },
+    {
+      "ata": "J5pzbgs5M6VZ1ELxSfjF9vALo5LUZpyeqHrraa8ngUrR",
+      "mint": "9vbWqhd2opsVTijqoBHWMiTqjYSYU9vp38gx52Lwq1jr",
+      "program": "token-2022"
+    }
+  ],
+  "rescuePlan": {
+    "rentThresholdUsd": 0.04352154129624229,
+    "candidates": [
+      {
+        "ata": "13wQ3yp8yhQTowYzjsaLk1KbyS8ELDQb5fkkL9ht6z8V",
+        "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "2LdGq9GHDdvsRP7SdLvFm93pCdhiKptLbHnjcGMdPfVb",
+        "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "3KHpQaSa6ixAyzjLSn2FSHhnNZyNqZdEFmKZiatbU8Qa",
+        "mint": "DYHe8XLXtdDoFHYp5zxjjqqthkN85esNettvdeSgKQhy",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "3SX1qfQEt5E2WYRaccz7TXU3HYYMPpKZi5pboz6MAYtj",
+        "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "4rKr2Z8bnnYsjHHD8ryo4JdPEQTL4eRzEahP9qZFcaHL",
+        "mint": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "5ZJtrYtQynXDsXBzQtgbjKgEPjcZTYERUJ5r2gc7uXkz",
+        "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "5iuJmG24uic5W1fyQyQkJbNRmdMSaDHxTCcnm1rQzsvs",
+        "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "6ra65WEMy731RFUTh8T6s6iZmTtnU2VvQXJKnc7mCz3k",
+        "mint": "29Dzpvrz2oBcDeFHi8RQ4N9WtVLJH71Pevgtf8Aaa2aP",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "7fxwaXtdQQ9cgxbRWoUdjZBMUyoGcdSJtzasgZDG2EjY",
+        "mint": "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "AZwjdNsQ6snXexixrxg43Qem2wTUm6RfEPNJYekH8a1v",
+        "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "Ay738WTgYRK2HTLZa2oK36ovL7h8KJk4u9TEBpuvBAuG",
+        "mint": "EK5V53zfai2FY6Y9n2hUQzEFKHHBPzUnxTCgHoovBAGS",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "Ayt9F6seHeM9jN6YcakpCEr8GAXY3agkUdK2JmVXJSJT",
+        "mint": "BBrfbq5MpD2z6eurn9TrSsJWNEmgMEmdZYbRjZRXQRUr",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "BS82xZYa9XXCcwv4tmDzYKZWtFQToYiRe5BLGecEEiEF",
+        "mint": "q3ZhjidUVi9eDkqEfBSuk1c3atNJvmov6G89rperpup",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "CKvRZ7VWYuFkk1tUugkdmhe5JtGdFznw6t3pG72KkWrH",
+        "mint": "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "Eo6QpB1wjYc3rZdfPPiVuHMCcAjuNps67RooPeij2kTY",
+        "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "FCbr6UGnwBajnv9opk89FnT5kZ5F6PUREKPmHp3mGStz",
+        "mint": "2UhjFnEHsg8NEWCZogLgTn6wdwCJrvGUPu7AMuHJ3Hnn",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "FhjcbXXMmKsEeU7e4R54poo35inkkKVeiJ2QEvLgvWNN",
+        "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "1v4BjXPzkQq7a9z4fp6dnERK6LSpcMkvwbMptwQobmi",
+        "mint": "FDmRzd3MfLHEvCndVNEujXnwwAFUNkp742AmzSqDpump",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "My49cMEFRRkNgc2xyXw5iTzNdSnixUQcSLnHyUj5Rvz",
+        "mint": "5tpoFziNggY6nUsPdhHd8RSXJKsoRYzuFNyL8gxbqWCG",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "UKZ2qh9SGqzE9eqiebeVAb3ZNadtPnkm7j12FEMmhPk",
+        "mint": "AnAL9QQBFE3QiAnVDUXFUSutaNXei4msP6sV1npQpump",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "pqEDA8ibcaXpnhx2fSSHG94ddT4r4fCJUQBAWe7Rp5q",
+        "mint": "9suLEKq2prwDxaqsZvtBTZNoZby12T988d39fGXNpump",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "xUiMVZQTnTmycijERmNMr98iJMiGP9vMZHs6TJGMYn3",
+        "mint": "EoNH36o4TYAYLm2NiQ1JWPjefrqMdmb8RjMvsa6PqzZm",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "2K4FTre9SZiWaZvqHMz8oWvs1znWpa1VcUUE99kFjCya",
+        "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      },
+      {
+        "ata": "2QMchfJdj3q8LKJPrNc6Jjh9ye9GY7An9MqyXsVvveny",
+        "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+        "program": "token-2022",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      }
+    ],
+    "transactions": [
+      {
+        "index": 0,
+        "accounts": [
+          "13wQ3yp8yhQTowYzjsaLk1KbyS8ELDQb5fkkL9ht6z8V",
+          "2LdGq9GHDdvsRP7SdLvFm93pCdhiKptLbHnjcGMdPfVb",
+          "3KHpQaSa6ixAyzjLSn2FSHhnNZyNqZdEFmKZiatbU8Qa",
+          "3SX1qfQEt5E2WYRaccz7TXU3HYYMPpKZi5pboz6MAYtj",
+          "4rKr2Z8bnnYsjHHD8ryo4JdPEQTL4eRzEahP9qZFcaHL",
+          "5ZJtrYtQynXDsXBzQtgbjKgEPjcZTYERUJ5r2gc7uXkz",
+          "5iuJmG24uic5W1fyQyQkJbNRmdMSaDHxTCcnm1rQzsvs"
+        ],
+        "memo": "LTG1|h=6c87e0f781397cd9|cg=2026-12-12T02:42:53.362Z|hc=na|v=RESCUE",
+        "txBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACCvsX48gL+UQerQwPn+kkqS6q23mqeMCHC7D3+f+31DRTAMCrQ17pHfKvI2ourkIl59C790iHbay8FGlCoGUiBy4T4rx5zDLiNMSfI2UAqxLvyzoHqvQfj/Pnn2DSn2XJQiJm2AcVNyonr/6jzLFEtt6D+TiDjY5kmqAEA8gpUg9LJEDU4BCstn81eR+BHTdEzHu5r1RVTRajI51xfM6Y5xw5NdQwNE53q6ydUQ8SG/EFtKLfO/IsevhR6oGmdR/1r0O1kQLwC5w55+QAPyZHRgOQQCN/QBXbsAGgwf7n7nrPRiq0KT44LdzmOUdqQmRphJncdXWVaFt2zn6MxW8wdTQFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpbbdtrEXnLjR4+XIJ/hxe6U0ztw6oBUG1RsFFWCxD/I8ICABCTFRHMXxoPTZjODdlMGY3ODEzOTdjZDl8Y2c9MjAyNi0xMi0xMlQwMjo0Mjo1My4zNjJafGhjPW5hfHY9UkVTQ1VFCQMBAAABCQkDAgAAAQkJAwMAAAEJCQMEAAABCQkDBQAAAQkJAwYAAAEJCQMHAAABCQA=",
+        "byteLength": 542,
+        "simulation": {
+          "ok": true,
+          "err": null,
+          "unitsConsumed": 25767,
+          "logTail": [
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374593 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374473 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374353 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+          ],
+          "trapSignals": []
+        }
+      },
+      {
+        "index": 1,
+        "accounts": [
+          "6ra65WEMy731RFUTh8T6s6iZmTtnU2VvQXJKnc7mCz3k",
+          "7fxwaXtdQQ9cgxbRWoUdjZBMUyoGcdSJtzasgZDG2EjY",
+          "AZwjdNsQ6snXexixrxg43Qem2wTUm6RfEPNJYekH8a1v",
+          "Ay738WTgYRK2HTLZa2oK36ovL7h8KJk4u9TEBpuvBAuG",
+          "Ayt9F6seHeM9jN6YcakpCEr8GAXY3agkUdK2JmVXJSJT",
+          "BS82xZYa9XXCcwv4tmDzYKZWtFQToYiRe5BLGecEEiEF",
+          "CKvRZ7VWYuFkk1tUugkdmhe5JtGdFznw6t3pG72KkWrH"
+        ],
+        "memo": "LTG1|h=4659d18f94cd8ef0|cg=2026-12-12T02:42:53.362Z|hc=na|v=RESCUE",
+        "txBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACCvsX48gL+UQerQwPn+kkqS6q23mqeMCHC7D3+f+31DRTVv1Odbd22fnTBv4IEat3yftpmV1gVayBpjzky1NHrRtjIXHrRXUz+qFrrQYpfewbZvnQ6zIhsZ6c1xMkTjrvj44pqECG+sDKy/JLNGg5Mf0eE/QbXHRrSHpVKypfavuRlBiIi50mByd6+9eUo+GE+2eVewpougsHgXSHp2md0DuUS4jDKxc2ItfEwadlb0G1MW2r73aQ+4h7UHgLj6jBAJsEV7OxijgJWZzGZjyvhBAV1MbDXxsR/+i+BTzUnmQ8qElqrdZyqMP+4BfqombV/VIJU+1JTpzp5GUFp3HNh7YFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpSIpk7ApSELd8r9o70i04iRB1Bodv+7MuWN3ibYgWIRkICABCTFRHMXxoPTQ2NTlkMThmOTRjZDhlZjB8Y2c9MjAyNi0xMi0xMlQwMjo0Mjo1My4zNjJafGhjPW5hfHY9UkVTQ1VFCQMBAAABCQkDAgAAAQkJAwMAAAEJCQMEAAABCQkDBQAAAQkJAwYAAAEJCQMHAAABCQA=",
+        "byteLength": 542,
+        "simulation": {
+          "ok": true,
+          "err": null,
+          "unitsConsumed": 25767,
+          "logTail": [
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374593 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374473 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 1374353 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+          ],
+          "trapSignals": []
+        }
+      },
+      {
+        "index": 2,
+        "accounts": [
+          "Eo6QpB1wjYc3rZdfPPiVuHMCcAjuNps67RooPeij2kTY",
+          "FCbr6UGnwBajnv9opk89FnT5kZ5F6PUREKPmHp3mGStz",
+          "FhjcbXXMmKsEeU7e4R54poo35inkkKVeiJ2QEvLgvWNN",
+          "1v4BjXPzkQq7a9z4fp6dnERK6LSpcMkvwbMptwQobmi",
+          "My49cMEFRRkNgc2xyXw5iTzNdSnixUQcSLnHyUj5Rvz",
+          "UKZ2qh9SGqzE9eqiebeVAb3ZNadtPnkm7j12FEMmhPk",
+          "pqEDA8ibcaXpnhx2fSSHG94ddT4r4fCJUQBAWe7Rp5q"
+        ],
+        "memo": "LTG1|h=79eaff379ea6f1e7|cg=2026-12-12T02:42:53.362Z|hc=na|v=RESCUE",
+        "txBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQADC/sX48gL+UQerQwPn+kkqS6q23mqeMCHC7D3+f+31DRTzPbD2BkuJkbewFUuw67mijtV3N257Bo239v2ZnpzWLfS/GgpQjrfBW+8JU4OlkLesW5mtXyeTWTKsCi79svsY9pzCGYyal1337geahSRNF8cTacuP1iB0BhYjMnpNUVDADv9SDoIqJV8znE9oeQdZZ2pLAMGTUN5liaLFXuQnIkFXv845BbHp/Bb5MREqUpTp0x4ww9hMDFpG7ZEUf+puwb/qLHoxxbcSnjgodseu2JaOogafs+5sNXWU8QHy54HDEDUTkfy4DeJFfiRbKZ9/+s3ZE2fpSO0RAP/Y7+F5LQFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpBt324e51j94YQl285GzN2rYa/E2DuQ0n/r35KNihi/xIimTsClIQt3yv2jvSLTiJEHUGh2/7sy5Y3eJtiBYhGQgIAEJMVEcxfGg9NzllYWZmMzc5ZWE2ZjFlN3xjZz0yMDI2LTEyLTEyVDAyOjQyOjUzLjM2Mlp8aGM9bmF8dj1SRVNDVUUJAwEAAAEJCQMCAAABCQkDAwAAAQkKAwQAAAEJCgMFAAABCQoDBgAAAQkKAwcAAAEJAA==",
+        "byteLength": 574,
+        "simulation": {
+          "ok": true,
+          "err": null,
+          "unitsConsumed": 31151,
+          "logTail": [
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+            "Program log: Instruction: CloseAccount",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1466 of 1371781 compute units",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+            "Program log: Instruction: CloseAccount",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1466 of 1370315 compute units",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success"
+          ],
+          "trapSignals": []
+        }
+      },
+      {
+        "index": 3,
+        "accounts": [
+          "xUiMVZQTnTmycijERmNMr98iJMiGP9vMZHs6TJGMYn3",
+          "2K4FTre9SZiWaZvqHMz8oWvs1znWpa1VcUUE99kFjCya",
+          "2QMchfJdj3q8LKJPrNc6Jjh9ye9GY7An9MqyXsVvveny"
+        ],
+        "memo": "LTG1|h=17a9d9192c74385e|cg=2026-12-12T02:42:53.362Z|hc=na|v=RESCUE",
+        "txBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBvsX48gL+UQerQwPn+kkqS6q23mqeMCHC7D3+f+31DRTDjZHmMS8LDCYG8+iMGJcOrP0VnlUMLHAeWCvT1MTGUATe9DIQr5SrXNpPYZowweKcoqq907GgwXbwsnoYVP1rRTXWwhG2LnexJ1ujiGXZ7AHKmDCAQj81VKNqOQ1L3g2BUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0G3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/EiKZOwKUhC3fK/aO9ItOIkQdQaHb/uzLljd4m2IFiEZBAQAQkxURzF8aD0xN2E5ZDkxOTJjNzQzODVlfGNnPTIwMjYtMTItMTJUMDI6NDI6NTMuMzYyWnxoYz1uYXx2PVJFU0NVRQUDAQAAAQkFAwIAAAEJBQMDAAABCQA=",
+        "byteLength": 386,
+        "simulation": {
+          "ok": true,
+          "err": null,
+          "unitsConsumed": 29541,
+          "logTail": [
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+            "Program log: Instruction: CloseAccount",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1682 of 773607 compute units",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
+            "Program log: Instruction: CloseAccount",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1466 of 771925 compute units",
+            "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success"
+          ],
+          "trapSignals": []
+        }
+      }
+    ],
+    "totalRentLamports": 18107400,
+    "totalRentSol": 0.0181074
+  },
+  "notes": [
+    "Holdings read from both token programs (solana-rpc:getParsedTokenAccountsByOwner(spl-token); solana-rpc:getParsedTokenAccountsByOwner(token-2022)).",
+    "Deep audit limited to the 12 largest priced positions; the rest are price-only rows.",
+    "Concentration shares are upper bounds (pool accounts included).",
+    "Realizable Exit Value uses the 100% Jupiter ladder rung for deep-audited holdings; price-only rows contribute their paper value (unverified upper bound).",
+    "CoinGecko main-site listing comes from coingecko_coin_id in the tokens/multi batch response (null = DEX-only, no CEX escape route).",
+    "Second-order OHLCV/trades data is fetched for the Top-3 trapped holdings only (trapped = paper - realisable).",
+    "Rescue transactions are assembled unsigned and verified with simulateTransaction only — nothing is signed or sent server-side.",
+    "Rescue plan capped at 24 accounts per audit run (85 candidates found)."
+  ]
+}

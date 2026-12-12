@@ -1,0 +1,3473 @@
+{
+  "product": "Long-Tail Exit & Wallet Guardian",
+  "attribution": "Powered by CoinGecko API",
+  "wallet": "GFA9Qgi6GWzN1aXUFoa28TLF6gqFVUrWwjLVtZRYkADF",
+  "generatedAt": "2026-12-12T02:41:41.883Z",
+  "dataMode": "pro",
+  "summary": {
+    "tokenAccounts": 55,
+    "nonEmptyHoldings": 54,
+    "deepAudited": 12,
+    "emptyAccounts": 1,
+    "rentReclaimableLamports": 754475,
+    "rentReclaimableSol": 0.000754475,
+    "totalPositionUsd": 1316.7586582183712,
+    "paperNavUsd": 1316.7586582183712,
+    "realizableExitValueUsd": 1160.263516096695,
+    "liquidityHaircutBps": 1188,
+    "zombieAccounts": 0,
+    "rescueTransactions": 1,
+    "verdictCounts": {
+      "ALLOW": 6,
+      "WARN": 3,
+      "BLOCK": 3,
+      "UNEXITABLE": 0
+    },
+    "trappedUsd": 156.49553343984732,
+    "listedOnCoinGecko": 16,
+    "secondOrderHoldings": 3
+  },
+  "holdings": [
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "program": "spl-token",
+      "ata": "FrrAsUMvVGDAcQwcDAf4kUQ9XVWpNBEMt4z41So1QsJM",
+      "amountRaw": "582826575",
+      "decimals": 6,
+      "uiAmount": 582.826575,
+      "positionUsd": 584.0333961634078,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 1.0020706351,
+        "mainPool": {
+          "address": "BY8ArQQLMm1cJgwmx9to5JNNWX9vRWpQpowbqDZxTeGa",
+          "reserveUsd": 1798152178.1927
+        },
+        "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+        "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 1,
+          "priceImpactPct": 0
+        }
+      },
+      "result": {
+        "score": 65,
+        "verdict": "WARN",
+        "priceDeviation": 0.002066356429847188,
+        "positionPoolRatio": 3.247964233763643e-7,
+        "deductions": [
+          {
+            "rule": "mint_authority_active",
+            "points": 20,
+            "evidence": "mintAuthority=BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG (supply can still be inflated)"
+          },
+          {
+            "rule": "freeze_authority_active",
+            "points": 15,
+            "evidence": "freezeAuthority=7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar (your account can be frozen)"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": null,
+      "realizableUsd": 584.0333961634078,
+      "haircutBps": 0,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $584.0334, paper $584.0334) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "usd-coin"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:40:59.684Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:01.736Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:02.009Z"
+        }
+      }
+    },
+    {
+      "mint": "9KDhovVA2kdjngkFooqEn5FoKkuZeDMYiQtVk7Lbm9up",
+      "symbol": "Glow",
+      "name": "Glow",
+      "program": "token-2022",
+      "ata": "5DdAJdMFWazVPQH4XS3gdzfWE7WoKDukSXhrz3wrLyY4",
+      "amountRaw": "41672143950368",
+      "decimals": 6,
+      "uiAmount": 41672143.950368,
+      "positionUsd": 353.03750371107856,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000008471786432,
+        "mainPool": {
+          "address": "6a8h2e4jX5BCcXYtAEFSV1n6iskGzoeXmRhNviX1U7Bx",
+          "reserveUsd": 5971.8314
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000007577237887642005,
+          "priceImpactPct": 0.0921184404744514
+        }
+      },
+      "result": {
+        "score": 55,
+        "verdict": "BLOCK",
+        "priceDeviation": 0.10559148906056788,
+        "positionPoolRatio": 0.05911712506000731,
+        "deductions": [
+          {
+            "rule": "position_notable_vs_pool",
+            "points": 10,
+            "evidence": "Position is 5.91% of main pool reserve"
+          },
+          {
+            "rule": "price_deviation_severe",
+            "points": 25,
+            "evidence": "Jupiter executable price deviates 10.56% from CoinGecko price"
+          },
+          {
+            "rule": "price_impact_high",
+            "points": 10,
+            "evidence": "Jupiter priceImpact=9.21% for the full position"
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "10418035987592",
+            "hasRoute": true,
+            "outUsd": 84.738598,
+            "executablePriceUsd": 0.000008133836176120396,
+            "priceImpactPct": 0.02542852923421344,
+            "deviationVsCg": 0.03989126243823663,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "20836071975184",
+            "hasRoute": true,
+            "outUsd": 165.429479,
+            "executablePriceUsd": 0.00000793957129717292,
+            "priceImpactPct": 0.04870475519875959,
+            "deviationVsCg": 0.06282206699838111,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "41672143950368",
+            "hasRoute": true,
+            "outUsd": 315.759748,
+            "executablePriceUsd": 0.000007577237887642005,
+            "priceImpactPct": 0.0921184404744514,
+            "deviationVsCg": 0.10559148906056788,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": 0.5,
+        "tranches": [
+          0.5,
+          0.5
+        ],
+        "strategy": "tranche",
+        "notes": [
+          "Sell in 2 clips of 50% — the largest clip whose price impact and CoinGecko deviation stay inside the safety envelope."
+        ]
+      },
+      "realizableUsd": 315.759748,
+      "haircutBps": 1056,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $315.7597, paper $353.0375) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 37.277755711078555,
+      "secondOrder": {
+        "candleDays": 30,
+        "latestCloseUsd": 0.00000847178643152798,
+        "peakCloseUsd": 0.000011430043988573501,
+        "peakAt": "2026-12-03T00:00:00.000Z",
+        "drawdownFromPeakPct": -0.25881418829208896,
+        "missedExitUsd": 123.27693475946495,
+        "missedExitSentence": "Glow peaked at $0.00001143 on 2026-12-03 and is now 25.9% below that peak — exiting this position at the peak would have realised $123.28 more than exiting at the latest close.",
+        "trades": {
+          "sampled": 300,
+          "buys": 184,
+          "sells": 116,
+          "buyVolumeUsd": 1627.5000567938819,
+          "sellVolumeUsd": 2409.1295426918045,
+          "imbalance": -0.19363418580627545,
+          "windowFrom": "2026-12-11T18:37:48Z",
+          "windowTo": "2026-12-12T02:33:50Z"
+        }
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:02.613Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:04.536Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:04.834Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:05.395Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (9KDhovVA2kdjngkFooqEn5FoKkuZeDMYiQtVk7Lbm9up -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:05.395Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:41:40.784Z"
+        }
+      }
+    },
+    {
+      "mint": "83kRRHgFyRJi6qDyamu6X8HzvT3V28sugvezo2rfpump",
+      "symbol": "🔪",
+      "name": "🔪",
+      "program": "token-2022",
+      "ata": "CTpexkXr29Ui81voky5kjtD93dkAgiJt8aZty93TW4ew",
+      "amountRaw": "45759618714831",
+      "decimals": 6,
+      "uiAmount": 45759618.714831,
+      "positionUsd": 154.0268096935586,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000003365998538,
+        "mainPool": {
+          "address": "GKEGKdnZdCcXfCREhKSf6dbPM2ForAcU1EVHyEVjc3jX",
+          "reserveUsd": 3250.8485
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00000318221156752787,
+          "priceImpactPct": 0.05305642625393735
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "WARN",
+        "priceDeviation": 0.05460102504421528,
+        "positionPoolRatio": 0.04738049456735944,
+        "deductions": [
+          {
+            "rule": "price_deviation_high",
+            "points": 15,
+            "evidence": "Jupiter executable price deviates 5.46% from CoinGecko price"
+          },
+          {
+            "rule": "price_impact_high",
+            "points": 10,
+            "evidence": "Jupiter priceImpact=5.31% for the full position"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "11439904678707",
+            "hasRoute": true,
+            "outUsd": 38.012233,
+            "executablePriceUsd": 0.000003322775326157381,
+            "priceImpactPct": 0.011228299772952654,
+            "deviationVsCg": 0.01284112614864687,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "22879809357415",
+            "hasRoute": true,
+            "outUsd": 74.921422,
+            "executablePriceUsd": 0.000003274564959419957,
+            "priceImpactPct": 0.025574453698038836,
+            "deviationVsCg": 0.027163879469291444,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "45759618714831",
+            "hasRoute": true,
+            "outUsd": 145.616788,
+            "executablePriceUsd": 0.00000318221156752787,
+            "priceImpactPct": 0.05305642625393735,
+            "deviationVsCg": 0.05460102504421528,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": 0.5,
+        "tranches": [
+          0.5,
+          0.5
+        ],
+        "strategy": "tranche",
+        "notes": [
+          "Sell in 2 clips of 50% — the largest clip whose price impact and CoinGecko deviation stay inside the safety envelope."
+        ]
+      },
+      "realizableUsd": 145.616788,
+      "haircutBps": 546,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $145.6168, paper $154.0268) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi consumed 55349 of 1243546 compute units",
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1186323 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 158361 of 1343959 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 ZTyuCAAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=55fe68fc89c7fdc0|cg=2026-12-12T02:40:59.566Z|hc=546|v=WARN",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 8.410021693558576,
+      "secondOrder": {
+        "candleDays": 2,
+        "latestCloseUsd": 0.00000336599853792841,
+        "peakCloseUsd": 0.00000339865553293428,
+        "peakAt": "2026-12-11T00:00:00.000Z",
+        "drawdownFromPeakPct": -0.009608798152508006,
+        "missedExitUsd": 1.4943716398407525,
+        "missedExitSentence": "🔪 peaked at $0.000003399 on 2026-12-11 and is now 1.0% below that peak — exiting this position at the peak would have realised $1.49 more than exiting at the latest close.",
+        "trades": {
+          "sampled": 300,
+          "buys": 131,
+          "sells": 169,
+          "buyVolumeUsd": 1234.368606321369,
+          "sellVolumeUsd": 3068.0626343714302,
+          "imbalance": -0.4261994963932975,
+          "windowFrom": "2026-12-11T08:25:24Z",
+          "windowTo": "2026-12-12T01:13:28Z"
+        }
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:06.178Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:08.109Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:08.337Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:08.599Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (83kRRHgFyRJi6qDyamu6X8HzvT3V28sugvezo2rfpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:08.599Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:41:36.788Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:41:41.883Z"
+        }
+      }
+    },
+    {
+      "mint": "TcnKFgDZc6RhAz83JHHbWeZ5wLc2at8iHK6FhsxkTLh",
+      "symbol": "Lucia",
+      "name": "Lucia",
+      "program": "token-2022",
+      "ata": "FYrQGRenGkfhiuwt6Eb4kRTAX8D5DXZyE7mRs91ecwFc",
+      "amountRaw": "37738087391084",
+      "decimals": 6,
+      "uiAmount": 37738087.391084,
+      "positionUsd": 102.99164143054362,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000002729116618,
+        "mainPool": {
+          "address": "B9kHgEhQrnVs2Skr6vVK6BYfGVdafchhhx3C1r2av75L",
+          "reserveUsd": 8833.8913
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": false,
+          "executablePriceUsd": null,
+          "priceImpactPct": null
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "BLOCK",
+        "priceDeviation": null,
+        "positionPoolRatio": 0.011658694671796973,
+        "deductions": [
+          {
+            "rule": "no_jupiter_route",
+            "points": 25,
+            "evidence": "No Jupiter route for the full position (direct-DEX exit only)."
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "9434521847771",
+            "hasRoute": false,
+            "outUsd": null,
+            "executablePriceUsd": null,
+            "priceImpactPct": null,
+            "deviationVsCg": null,
+            "safe": false
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "18869043695542",
+            "hasRoute": false,
+            "outUsd": null,
+            "executablePriceUsd": null,
+            "priceImpactPct": null,
+            "deviationVsCg": null,
+            "safe": false
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "37738087391084",
+            "hasRoute": false,
+            "outUsd": null,
+            "executablePriceUsd": null,
+            "priceImpactPct": null,
+            "deviationVsCg": null,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": null,
+        "tranches": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "strategy": "no-safe-exit",
+        "notes": [
+          "No ladder rung sits inside the safety envelope (impact <= 5%, deviation <= 10%); do not force a market exit — re-check later or accept the smallest tested clip only with eyes open."
+        ]
+      },
+      "realizableUsd": 0,
+      "haircutBps": 10000,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $0.0000, paper $102.9916) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 102.99164143054362,
+      "secondOrder": {
+        "candleDays": 1,
+        "latestCloseUsd": 0.00004278304100682043,
+        "peakCloseUsd": 0.00004278304100682043,
+        "peakAt": "2026-09-03T00:00:00.000Z",
+        "drawdownFromPeakPct": 0,
+        "missedExitUsd": 0,
+        "missedExitSentence": "Lucia is at its 1-day peak close — no missed-exit cost in this window.",
+        "trades": null
+      },
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:09.046Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:10.895Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:11.227Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:11.896Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (TcnKFgDZc6RhAz83JHHbWeZ5wLc2at8iHK6FhsxkTLh -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:11.896Z"
+        },
+        "secondOrder": {
+          "source": "coingecko:GET /onchain/networks/solana/pools/{address}/ohlcv/day + coingecko:GET /onchain/networks/solana/pools/{address}/trades",
+          "fetchedAt": "2026-12-12T02:41:39.888Z"
+        }
+      }
+    },
+    {
+      "mint": "TownffxXfWGkJnYwsaA8UASh4bP5jkpcotpLDW2bu1Z",
+      "symbol": "Rocky",
+      "name": "Infinite Rocky",
+      "program": "token-2022",
+      "ata": "2jJuVrZ2i6CtS6vufChYTVyT3Qgno5c2wx7ddZpx4iyU",
+      "amountRaw": "47047011968979",
+      "decimals": 6,
+      "uiAmount": 47047011.968979,
+      "positionUsd": 66.48110595346904,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.000001413078178,
+        "mainPool": {
+          "address": "HrEb7u6qb9eAPUcK2onR6aLth42GvCrWcBpzmvWshGoC",
+          "reserveUsd": 1428.3486
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.0000013396422931504564,
+          "priceImpactPct": 0.051193074526693604
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "WARN",
+        "priceDeviation": 0.05196873463397544,
+        "positionPoolRatio": 0.04654403410586816,
+        "deductions": [
+          {
+            "rule": "price_deviation_high",
+            "points": 15,
+            "evidence": "Jupiter executable price deviates 5.20% from CoinGecko price"
+          },
+          {
+            "rule": "price_impact_high",
+            "points": 10,
+            "evidence": "Jupiter priceImpact=5.12% for the full position"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "11761752992244",
+            "hasRoute": true,
+            "outUsd": 16.397151,
+            "executablePriceUsd": 0.0000013941077499937892,
+            "priceImpactPct": 0.01261770040164153,
+            "deviationVsCg": 0.013424896301958669,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "23523505984489",
+            "hasRoute": true,
+            "outUsd": 32.355643,
+            "executablePriceUsd": 0.0000013754600620049903,
+            "priceImpactPct": 0.02582499879637103,
+            "deviationVsCg": 0.02662139758484731,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "47047011968979",
+            "hasRoute": true,
+            "outUsd": 63.026167,
+            "executablePriceUsd": 0.0000013396422931504564,
+            "priceImpactPct": 0.051193074526693604,
+            "deviationVsCg": 0.05196873463397544,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": 0.5,
+        "tranches": [
+          0.5,
+          0.5
+        ],
+        "strategy": "tranche",
+        "notes": [
+          "Sell in 2 clips of 50% — the largest clip whose price impact and CoinGecko deviation stay inside the safety envelope."
+        ]
+      },
+      "realizableUsd": 63.026167,
+      "haircutBps": 520,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $63.0262, paper $66.4811) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi consumed 57888 of 1238735 compute units",
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1178973 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 167065 of 1345313 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 NaTBAwAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=112494a136790e57|cg=2026-12-12T02:40:59.566Z|hc=520|v=WARN",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 3.454938953469039,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:12.274Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:13.976Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:14.289Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:14.551Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (TownffxXfWGkJnYwsaA8UASh4bP5jkpcotpLDW2bu1Z -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:14.551Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:41:37.919Z"
+        }
+      }
+    },
+    {
+      "mint": "31HzUsjzTt7FBCGnDy68cBnELayVsnd3zYEBtsXXpump",
+      "symbol": "TrumpWars",
+      "name": "Trump Wars",
+      "program": "token-2022",
+      "ata": "FDR3yWWo16fVbwxYnsFWLGNirFbNVM7z2zN7qVeuFAMc",
+      "amountRaw": "103039504286",
+      "decimals": 6,
+      "uiAmount": 103039.504286,
+      "positionUsd": 6.268649733833819,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00006083734367,
+        "mainPool": {
+          "address": "7PpUyh3b5f61zc6JCFJaftwthkwNE1JGWhPdDANLH8Eo",
+          "reserveUsd": 16751.2975
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00006073012524042415,
+          "priceImpactPct": 0
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.0017623785508689303,
+        "positionPoolRatio": 0.0003742187573132063,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "25759876071",
+            "hasRoute": true,
+            "outUsd": 1.565401,
+            "executablePriceUsd": 0.00006076896471417035,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.0011239635346433864,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "51519752143",
+            "hasRoute": true,
+            "outUsd": 3.129921,
+            "executablePriceUsd": 0.00006075186447544397,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.0014050448195058085,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "103039504286",
+            "hasRoute": true,
+            "outUsd": 6.257602,
+            "executablePriceUsd": 0.00006073012524042415,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.0017623785508689303,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 6.257602,
+      "haircutBps": 18,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $6.2576, paper $6.2686) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": {
+        "status": "simulated-ok",
+        "err": null,
+        "trapSignals": [],
+        "logTail": [
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi consumed 54710 of 1298171 compute units",
+          "Program BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 91 of 1241587 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 117868 of 1358730 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 QntfAAAAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success"
+        ],
+        "memo": "LTG1|h=207a9b44d66821e4|cg=2026-12-12T02:40:59.566Z|hc=18|v=ALLOW",
+        "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction"
+      },
+      "listing": {
+        "listed": true,
+        "coinId": "trump-wars"
+      },
+      "trappedUsd": 0.011047733833819073,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:15.248Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:17.035Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:17.394Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:17.648Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (31HzUsjzTt7FBCGnDy68cBnELayVsnd3zYEBtsXXpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:17.648Z"
+        },
+        "sellSimulation": {
+          "source": "jupiter:POST /swap/v1/swap-instructions + solana-rpc:simulateTransaction",
+          "fetchedAt": "2026-12-12T02:41:38.831Z"
+        }
+      }
+    },
+    {
+      "mint": "EK5V53zfai2FY6Y9n2hUQzEFKHHBPzUnxTCgHoovBAGS",
+      "symbol": "GIVE",
+      "name": "Give",
+      "program": "spl-token",
+      "ata": "8KprFGPvcD97AumeSHyBRDRfGGrneTudFx7AePzWk8PW",
+      "amountRaw": "526271259908207",
+      "decimals": 9,
+      "uiAmount": 526271.259908207,
+      "positionUsd": 6.093476189616085,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00001157858438,
+        "mainPool": {
+          "address": "DAqA8rSqdtbBeiqfrSq9n3Andeh3Mdk3sidUtCLqTm3K",
+          "reserveUsd": 7319.6799
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000011319611108991703,
+          "priceImpactPct": 0.022649776487372115
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.022366574575008312,
+        "positionPoolRatio": 0.0008324785062822331,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.24% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "131567814977051",
+            "hasRoute": true,
+            "outUsd": 1.491232,
+            "executablePriceUsd": 0.000011334322153636977,
+            "priceImpactPct": 0.021379605398124946,
+            "deviationVsCg": 0.021096035434603155,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "263135629954103",
+            "hasRoute": true,
+            "outUsd": 2.981106,
+            "executablePriceUsd": 0.00001132916131699829,
+            "priceImpactPct": 0.021825198872473816,
+            "deviationVsCg": 0.021541758026356283,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "526271259908207",
+            "hasRoute": true,
+            "outUsd": 5.957186,
+            "executablePriceUsd": 0.000011319611108991703,
+            "priceImpactPct": 0.022649776487372115,
+            "deviationVsCg": 0.022366574575008312,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 5.957186,
+      "haircutBps": 224,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $5.9572, paper $6.0935) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.1362901896160853,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:18.227Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:20.036Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:20.277Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:20.531Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (EK5V53zfai2FY6Y9n2hUQzEFKHHBPzUnxTCgHoovBAGS -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:20.531Z"
+        }
+      }
+    },
+    {
+      "mint": "5JVfKqoLSpjfBVzuxjXCzKb3RjfTSaQzsDuyPq7zpump",
+      "symbol": "ANSEM",
+      "name": "The Black Scammer",
+      "program": "token-2022",
+      "ata": "CFq2sDdatHLDD8MBNKXtYFCsyqGgNUJc9v4vmNewqNEK",
+      "amountRaw": "7294116710",
+      "decimals": 6,
+      "uiAmount": 7294.11671,
+      "positionUsd": 5.9663556683156616,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0008179682209,
+        "mainPool": {
+          "address": "BrKcUsc972jPNEMz8N5u4QnXWc3oMM3SjmwezBZJqH8q",
+          "reserveUsd": 81032.615
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00026633601808655454,
+          "priceImpactPct": 0
+        }
+      },
+      "result": {
+        "score": 75,
+        "verdict": "BLOCK",
+        "priceDeviation": 0.6743931961152373,
+        "positionPoolRatio": 0.00007362906489338473,
+        "deductions": [
+          {
+            "rule": "price_deviation_severe",
+            "points": 25,
+            "evidence": "Jupiter executable price deviates 67.44% from CoinGecko price"
+          }
+        ],
+        "flags": [
+          "Hard-block rule triggered (see deductions)."
+        ]
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "1823529177",
+            "hasRoute": true,
+            "outUsd": 0.48567,
+            "executablePriceUsd": 0.00026633519557883116,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.674394201664967,
+            "safe": false
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "3647058355",
+            "hasRoute": true,
+            "outUsd": 0.971338,
+            "executablePriceUsd": 0.0002663346471186365,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.6743948721802518,
+            "safe": false
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "7294116710",
+            "hasRoute": true,
+            "outUsd": 1.942686,
+            "executablePriceUsd": 0.00026633601808655454,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.6743931961152373,
+            "safe": false
+          }
+        ],
+        "maxSafeFraction": null,
+        "tranches": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "strategy": "no-safe-exit",
+        "notes": [
+          "No ladder rung sits inside the safety envelope (impact <= 5%, deviation <= 10%); do not force a market exit — re-check later or accept the smallest tested clip only with eyes open."
+        ]
+      },
+      "realizableUsd": 1.942686,
+      "haircutBps": 6744,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $1.9427, paper $5.9664) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 4.023669668315661,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:20.903Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:22.662Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:22.951Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:23.207Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (5JVfKqoLSpjfBVzuxjXCzKb3RjfTSaQzsDuyPq7zpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:23.207Z"
+        }
+      }
+    },
+    {
+      "mint": "4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru",
+      "symbol": "SANTAHAT",
+      "name": "Santa Hat",
+      "program": "token-2022",
+      "ata": "EExGVZNbLFcq65ePCEmscrXCsyWpecGWVnENHbNSvTzu",
+      "amountRaw": "83916640342",
+      "decimals": 6,
+      "uiAmount": 83916.640342,
+      "positionUsd": 3.568232743790516,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00004252115825,
+        "mainPool": {
+          "address": "AYzvYWV6Q2pHWs18JRAesCZUzxRp6JVg8WavWbVmk1Gs",
+          "reserveUsd": 15728.0191
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000041815043901891866,
+          "priceImpactPct": 0.0026318077921561375
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.01660618800542983,
+        "positionPoolRatio": 0.00022687108408906472,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "20979160085",
+            "hasRoute": true,
+            "outUsd": 0.877544,
+            "executablePriceUsd": 0.0000418293199748945,
+            "priceImpactPct": 0.0022912963447479567,
+            "deviationVsCg": 0.016270447550790698,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "41958320171",
+            "hasRoute": true,
+            "outUsd": 1.754879,
+            "executablePriceUsd": 0.000041824338840259526,
+            "priceImpactPct": 0.002410105863582599,
+            "deviationVsCg": 0.016387592399143405,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "83916640342",
+            "hasRoute": true,
+            "outUsd": 3.508978,
+            "executablePriceUsd": 0.000041815043901891866,
+            "priceImpactPct": 0.0026318077921561375,
+            "deviationVsCg": 0.01660618800542983,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 3.508978,
+      "haircutBps": 166,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $3.5090, paper $3.5682) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.059254743790515985,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:23.811Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:25.710Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:26.005Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:26.264Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:26.264Z"
+        }
+      }
+    },
+    {
+      "mint": "CvXQ9qEriGgTbMWyF8L1U7oqn9ev8A49N1dzNE8cpump",
+      "symbol": "CINU",
+      "name": "Cate Inu",
+      "program": "token-2022",
+      "ata": "2pukb7B3qCoNyNbruG5jip1EA3YWnJh3od4ZDCJGqpXu",
+      "amountRaw": "56323149307",
+      "decimals": 6,
+      "uiAmount": 56323.149307,
+      "positionUsd": 2.9285802286490306,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0000519960312,
+        "mainPool": {
+          "address": "YAuaVEoVUE4y2KPFNQht11c5jgwoyYiDqaZeagVgyG4",
+          "reserveUsd": 20339.3633
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000050921797436556826,
+          "priceImpactPct": 0.02743329060375792
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.020659918433220275,
+        "positionPoolRatio": 0.0001439858360093814,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.07% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "14080787326",
+            "hasRoute": true,
+            "outUsd": 0.717158,
+            "executablePriceUsd": 0.00005093166904635912,
+            "priceImpactPct": 0.027244750537515725,
+            "deviationVsCg": 0.0204700652930004,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "28161574653",
+            "hasRoute": true,
+            "outUsd": 1.434223,
+            "executablePriceUsd": 0.00005092836667239468,
+            "priceImpactPct": 0.027307823310698795,
+            "deviationVsCg": 0.020533577332058406,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "56323149307",
+            "hasRoute": true,
+            "outUsd": 2.868076,
+            "executablePriceUsd": 0.000050921797436556826,
+            "priceImpactPct": 0.02743329060375792,
+            "deviationVsCg": 0.020659918433220275,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 2.868076,
+      "haircutBps": 207,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $2.8681, paper $2.9286) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0.06050422864903071,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:26.700Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:28.630Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:28.896Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:29.168Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (CvXQ9qEriGgTbMWyF8L1U7oqn9ev8A49N1dzNE8cpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:29.168Z"
+        }
+      }
+    },
+    {
+      "mint": "zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor",
+      "symbol": "SIDOOR",
+      "name": "SIDOOR",
+      "program": "spl-token",
+      "ata": "YzdFocpodN2uaAwq4CxkjvrmatHttHMnBtKTMFWJKFM",
+      "amountRaw": "100596582014",
+      "decimals": 6,
+      "uiAmount": 100596.582014,
+      "positionUsd": 2.924024086992477,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.00002906683337,
+        "mainPool": {
+          "address": "3peugE6Fm4fpaVvrV2KBFN3nvLbCGEhGoUXDDxAHuscR",
+          "reserveUsd": 11325.3673
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.000028366918068874977,
+          "priceImpactPct": 0.011198327904601254
+        }
+      },
+      "result": {
+        "score": 95,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.024079516754219613,
+        "positionPoolRatio": 0.00025818359877762876,
+        "deductions": [
+          {
+            "rule": "price_deviation_moderate",
+            "points": 5,
+            "evidence": "Jupiter executable price deviates 2.41% from CoinGecko price"
+          }
+        ],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "25149145503",
+            "hasRoute": true,
+            "outUsd": 0.713698,
+            "executablePriceUsd": 0.000028378618268158026,
+            "priceImpactPct": 0.010790487455144009,
+            "deviationVsCg": 0.02367698927094979,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "50298291007",
+            "hasRoute": true,
+            "outUsd": 1.427212,
+            "executablePriceUsd": 0.000028374960091613755,
+            "priceImpactPct": 0.010918002579452215,
+            "deviationVsCg": 0.02380284324677528,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "100596582014",
+            "hasRoute": true,
+            "outUsd": 2.853615,
+            "executablePriceUsd": 0.000028366918068874977,
+            "priceImpactPct": 0.011198327904601254,
+            "deviationVsCg": 0.024079516754219613,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 2.853615,
+      "haircutBps": 241,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $2.8536, paper $2.9240) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "sidoor"
+      },
+      "trappedUsd": 0.07040908699247694,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:29.765Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:31.502Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:31.816Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:32.070Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:32.070Z"
+        }
+      }
+    },
+    {
+      "mint": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+      "symbol": "Slingoor",
+      "name": "The White Bull",
+      "program": "token-2022",
+      "ata": "2acXQvj56hfvNtEgxYRT9mQpNJLp4SFwumJh4ejYPK8N",
+      "amountRaw": "22509527248",
+      "decimals": 6,
+      "uiAmount": 22509.527248,
+      "positionUsd": 2.850504681828781,
+      "deepAudited": true,
+      "evidence": {
+        "cgPriceUsd": 0.0001266354753,
+        "mainPool": {
+          "address": "BrKcUsc972jPNEMz8N5u4QnXWc3oMM3SjmwezBZJqH8q",
+          "reserveUsd": 81032.615
+        },
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": {
+          "transferFeeBps": null,
+          "transferFeeMaxRaw": null,
+          "permanentDelegate": null,
+          "nonTransferable": false,
+          "transferHookProgram": null,
+          "defaultAccountFrozen": false,
+          "mintCloseAuthority": null
+        },
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": {
+          "hasRoute": true,
+          "executablePriceUsd": 0.00012665285985752125,
+          "priceImpactPct": 0
+        }
+      },
+      "result": {
+        "score": 100,
+        "verdict": "ALLOW",
+        "priceDeviation": 0.00013728031169825105,
+        "positionPoolRatio": 0.000035177251552708506,
+        "deductions": [],
+        "flags": []
+      },
+      "exitPlan": {
+        "rungs": [
+          {
+            "fraction": 0.25,
+            "amountRaw": "5627381812",
+            "hasRoute": true,
+            "outUsd": 0.712822,
+            "executablePriceUsd": 0.00012667027470571781,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.00027479981920834764,
+            "safe": true
+          },
+          {
+            "fraction": 0.5,
+            "amountRaw": "11254763624",
+            "hasRoute": true,
+            "outUsd": 1.425538,
+            "executablePriceUsd": 0.00012666085647148906,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.00020042702433046666,
+            "safe": true
+          },
+          {
+            "fraction": 1,
+            "amountRaw": "22509527248",
+            "hasRoute": true,
+            "outUsd": 2.850896,
+            "executablePriceUsd": 0.00012665285985752125,
+            "priceImpactPct": 0,
+            "deviationVsCg": 0.00013728031169825105,
+            "safe": true
+          }
+        ],
+        "maxSafeFraction": 1,
+        "tranches": [
+          1
+        ],
+        "strategy": "single",
+        "notes": [
+          "Full position clears the safety envelope in a single clip."
+        ]
+      },
+      "realizableUsd": 2.850896,
+      "haircutBps": 0,
+      "zombie": {
+        "zombie": false,
+        "reason": "Value (realisable $2.8509, paper $2.8505) is not below the rent threshold $0.0435."
+      },
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        },
+        "mint": {
+          "source": "solana-rpc:getAccountInfo(jsonParsed) via @solana/spl-token getMint",
+          "fetchedAt": "2026-12-12T02:41:32.505Z"
+        },
+        "concentration": {
+          "source": "solana-rpc:getTokenLargestAccounts",
+          "fetchedAt": "2026-12-12T02:41:34.441Z"
+        },
+        "pool": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/{address}/pools",
+          "fetchedAt": "2026-12-12T02:41:34.760Z"
+        },
+        "ladder": {
+          "source": "jupiter:GET /swap/v1/quote x3 (25%/50%/100% of position)",
+          "fetchedAt": "2026-12-12T02:41:35.016Z"
+        },
+        "jupiter": {
+          "source": "jupiter:GET /swap/v1/quote (ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump -> USDC)",
+          "fetchedAt": "2026-12-12T02:41:35.016Z"
+        }
+      }
+    },
+    {
+      "mint": "DNYRJmZuD7cx3rXjaoosQyDx5QBV8ZS3eBWWnUFbpump",
+      "symbol": "SLINGOOR",
+      "name": "The White Scammer",
+      "program": "token-2022",
+      "ata": "Dr9dvL1mTAtYX6qonasFnQqVb4EEVqgw3rVabQQRTCwW",
+      "amountRaw": "260493466023",
+      "decimals": 6,
+      "uiAmount": 260493.466023,
+      "positionUsd": 2.0417480414508833,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000007838000978,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "7Evw4uxTxLGGEFEvXLUNYyc1J7PnFk9EYwTUFagARUX",
+      "symbol": "ACRUX",
+      "name": "Acrux",
+      "program": "spl-token",
+      "ata": "2CdxzsqfUkBUNkgyqpQVR64dLTRxi1w1iD8yCEkz5AyM",
+      "amountRaw": "57985093336",
+      "decimals": 6,
+      "uiAmount": 57985.093336,
+      "positionUsd": 2.0330977426741077,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.0000350624208,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+      "symbol": "ZCAT",
+      "name": "Anonymous Cat",
+      "program": "token-2022",
+      "ata": "5Abpzo6cdLnxPk6DA3xkj63GuWha24QuhzJrD7a4uS38",
+      "amountRaw": "119670466000",
+      "decimals": 9,
+      "uiAmount": 119.670466,
+      "positionUsd": 1.998930454805033,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.01670362389,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "anonymous-cat"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "symbol": "CATE",
+      "name": "Catecoin",
+      "program": "token-2022",
+      "ata": "AaBEsETPkisAHh2oYUae7VhPfTpT4Yrtrk1rALJjA3pv",
+      "amountRaw": "103988283",
+      "decimals": 6,
+      "uiAmount": 103.988283,
+      "positionUsd": 1.9855481628654073,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.01909396045,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
+      "symbol": "Jesus",
+      "name": "So Did Jesus",
+      "program": "token-2022",
+      "ata": "4A7J8ZkxMQZG8Q6uBxHs37XPwPGYvdVe3veoY8S7kCSe",
+      "amountRaw": "24173456871",
+      "decimals": 6,
+      "uiAmount": 24173.456871,
+      "positionUsd": 1.9580812906302096,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00008100129415,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "9CGcXbNM1sLHxbZSbNHaDL58MafBrYBySbTCmWWHMi7V",
+      "symbol": "bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins",
+      "name": "bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin",
+      "program": "token-2022",
+      "ata": "9wbRhoUCSzCJF4mgfyPGfx7pADkHWS37rFrVD7ikfob5",
+      "amountRaw": "13410973506",
+      "decimals": 6,
+      "uiAmount": 13410.973506,
+      "positionUsd": 1.9535326111383455,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.0001456667266,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2",
+      "symbol": "Pistacio",
+      "name": "Pistacio",
+      "program": "token-2022",
+      "ata": "4eBDhXgEnuvAMdLkZSiKif2fsKGfkwFU6P7dnhT9i1z9",
+      "amountRaw": "18693225519",
+      "decimals": 6,
+      "uiAmount": 18693.225519,
+      "positionUsd": 1.9446766132721278,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.0001040310893,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "pistacio"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "7MYpDaZ1Uorg1QtkjWK25X2K4UoNk88854jfopAXxNKs",
+      "symbol": "DOTS",
+      "name": "dots",
+      "program": "token-2022",
+      "ata": "J7ov3iX9y93ibq6tLbRe4iEtVnHJZ9xWXPLmXUMTQuzb",
+      "amountRaw": "158459696527",
+      "decimals": 6,
+      "uiAmount": 158459.696527,
+      "positionUsd": 1.8993744570214475,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00001198648299,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "NTRNDMqQSiwEC2jJs3wJiZS6bpGYQJtMNQJgiX3WyV6",
+      "symbol": "NTRNDM",
+      "name": "notrandom",
+      "program": "token-2022",
+      "ata": "53UvbweAWfoAmzyPERr17EcToyXmgmyQsPjc37NCV8WE",
+      "amountRaw": "26384329427",
+      "decimals": 6,
+      "uiAmount": 26384.329427,
+      "positionUsd": 1.0056380667917577,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00003811497539,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "8Mi9E1V2bdPeAaRkR5yxUsAvpzP6UBUEEUrYmgKNpump",
+      "symbol": "WEALTH",
+      "name": "Wealth Coin",
+      "program": "token-2022",
+      "ata": "AJkqR6JLxNS7wwUrBwJJVPZezcGerkWRS59o41mJwyHE",
+      "amountRaw": "11353526064",
+      "decimals": 6,
+      "uiAmount": 11353.526064,
+      "positionUsd": 1.0011014140646692,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00008817537463,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "wealth-coin"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "5RhTigT5wDBPj6XVMLHwQwB4HYm8DxuMbCmGcAiQpump",
+      "symbol": "BTC",
+      "name": "Big Titty Christmas",
+      "program": "token-2022",
+      "ata": "7q1sTsM7i9g1acQRQJ89GT6n7kNdVYcp1byHRyz1oX9x",
+      "amountRaw": "13141335638",
+      "decimals": 6,
+      "uiAmount": 13141.335638,
+      "positionUsd": 0.9896140546538827,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00007530543941,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump",
+      "symbol": "BTC",
+      "name": "Big Titty Coin",
+      "program": "token-2022",
+      "ata": "bjxiGFzWHtbVsZLXCm3nZ4oVoerhgyjmzxRGU3ufHie",
+      "amountRaw": "594463333",
+      "decimals": 6,
+      "uiAmount": 594.463333,
+      "positionUsd": 0.987598012373741,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.001661327045,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "5EVR9wKxsRH3KGLtJLDZupBXLdTUXNY3EXTuxQK1pump",
+      "symbol": "HOG",
+      "name": "hedgehog",
+      "program": "token-2022",
+      "ata": "DRxCyCseMe3hd9cVnboYhBY79wxhLNdRrPfcnA36cUdN",
+      "amountRaw": "389927052600",
+      "decimals": 6,
+      "uiAmount": 389927.0526,
+      "positionUsd": 0.9859222981333235,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000002528478831,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "symbol": "baton",
+      "name": "baton",
+      "program": "token-2022",
+      "ata": "9NuV2jntdH5cNCbvK52cm1RKHWQMJvWFMWwXzo437nZC",
+      "amountRaw": "284443779",
+      "decimals": 6,
+      "uiAmount": 284.443779,
+      "positionUsd": 0.9857094743823839,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.003465392978,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "baton-3"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "4iJ7xEQrUvVUQH9KVStvw3FaY2PZDd7RtR4L9zx2pump",
+      "symbol": "HOLD",
+      "name": "Hold",
+      "program": "token-2022",
+      "ata": "52gvG3MrKt1Zigya9bd3jK51KrnEets99H41jyj6hdi7",
+      "amountRaw": "110562205224",
+      "decimals": 6,
+      "uiAmount": 110562.205224,
+      "positionUsd": 0.9787725744337092,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000008852686797,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "HUWZbuhu3sa5ff8ss27k8EFxuhYTDzUvT3CSZEzxpump",
+      "symbol": "ECSTASY",
+      "name": "Ecstasy Pill",
+      "program": "token-2022",
+      "ata": "7ffzNGijwVFvi5cX8uVM9YzG4DSRqryCAw1csGqECJhw",
+      "amountRaw": "282041885385",
+      "decimals": 6,
+      "uiAmount": 282041.885385,
+      "positionUsd": 0.9711655751007994,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000003443338119,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "DvdmEnztCmXwBnAbedD48XVGZJSxq31zNvnyftXdpump",
+      "symbol": "pill",
+      "name": "pill",
+      "program": "token-2022",
+      "ata": "2BDAkyDodik9638k63D1p2tYsgWD46SikCU3YFfgV34W",
+      "amountRaw": "3897128983",
+      "decimals": 6,
+      "uiAmount": 3897.128983,
+      "positionUsd": 0.9708270769147235,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.0002491134066,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "E2Nhq71uaipTGRg4NXMNkMVxLCC7D8jmv5GfubnWmjnG",
+      "symbol": "ECSTASY",
+      "name": "Ecstasy Pill",
+      "program": "token-2022",
+      "ata": "JCkzcyavzPEAr6JbvKRwHBFWVT5z2DJqXT7AxrcshWea",
+      "amountRaw": "35001604240",
+      "decimals": 6,
+      "uiAmount": 35001.60424,
+      "positionUsd": 0.848788638207872,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00002424999244,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "BD9zzaJEppfvXc3gbHyvHP9kztd1xZeQrnBQSrNepump",
+      "symbol": "NEWSCUM",
+      "name": "NEWSCUM",
+      "program": "token-2022",
+      "ata": "F7miN7oxSpQYsjkyfAdTC39iQdnYnYbVEcemytZexS8E",
+      "amountRaw": "8888000000",
+      "decimals": 6,
+      "uiAmount": 8888,
+      "positionUsd": 0.021754446053384002,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000002447619943,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "symbol": "STONK",
+      "name": "STONK",
+      "program": "spl-token",
+      "ata": "3CsBWP28iEsUHTFcAJBaekcEa39CLfZrEhSgLDoRkcMj",
+      "amountRaw": "221940981",
+      "decimals": 9,
+      "uiAmount": 0.221940981,
+      "positionUsd": 0.011916409869233646,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.05369179597,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "stonk-3"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+      "symbol": "AVGOx",
+      "name": "Broadcom xStock",
+      "program": "token-2022",
+      "ata": "3EdFbTN6JxkNeH8cZ5hydddn1NetM34wvP7X3uCDcMDo",
+      "amountRaw": "1395",
+      "decimals": 8,
+      "uiAmount": 0.00001403,
+      "positionUsd": 0.004985838641647967,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 355.3698247789,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "broadcom-xstock"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "5BjfgmtfqvNpAWx1CnZynoWLWNMnrwHLhTFzQ81vkEc8",
+      "symbol": "ClapCat",
+      "name": "Clapping Cat",
+      "program": "token-2022",
+      "ata": "2pJSdmJjsohfVXLkdNoBnbeYHQqHYrYuzjAUC3avV36o",
+      "amountRaw": "100000000",
+      "decimals": 6,
+      "uiAmount": 100,
+      "positionUsd": 0.003067112912,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00003067112912,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "clapping-cat"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S",
+      "symbol": "NEURALINK",
+      "name": "Neuralink PreStocks",
+      "program": "token-2022",
+      "ata": "CWiPFAMpLgGveBPczr161WfT8vYq9sHyJLBghgxC9tAb",
+      "amountRaw": "4313",
+      "decimals": 9,
+      "uiAmount": 0.000004313,
+      "positionUsd": 0.0017463613750804579,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 404.906416666,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "neuralink-prestocks"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+      "symbol": "OPENAI",
+      "name": "OpenAI PreStocks",
+      "program": "token-2022",
+      "ata": "6NCunNyHSUCpsoWN21UtNHXm9jEGBPYEgcnTyuKhNAxV",
+      "amountRaw": "698",
+      "decimals": 9,
+      "uiAmount": 0.000001037,
+      "positionUsd": 0.001582272561465622,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 1525.8173206033,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "openai-prestocks-2"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+      "symbol": "neet",
+      "name": "NotInEmploymentEducationTraining",
+      "program": "spl-token",
+      "ata": "Cf8vaRHyCEgyPdgs7aKFvr93vQGxkWzSapquk9NzmJZz",
+      "amountRaw": "49404",
+      "decimals": 6,
+      "uiAmount": 0.049404,
+      "positionUsd": 0.00091666958005992,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.01855456198,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "neet"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump",
+      "symbol": "Snowball",
+      "name": "Snowball",
+      "program": "token-2022",
+      "ata": "49Ug1BuAvjbLEM7jVxv1W3hhRymAp8VM7y5JmVBKber1",
+      "amountRaw": "17071291",
+      "decimals": 6,
+      "uiAmount": 17.071291,
+      "positionUsd": 0.0007275621645760161,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00004261904765,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "snowball-4"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "HJBZZzHnU11X4FdmfDnqAGpcz5cCd3hZnyLpAGxQgT7C",
+      "symbol": "YAYO",
+      "name": "YAYO",
+      "program": "token-2022",
+      "ata": "7boGjrbRSLH98fVUmLEjqMDn2GALLJKqHaYGH19zGUdd",
+      "amountRaw": "285321527",
+      "decimals": 6,
+      "uiAmount": 285.321527,
+      "positionUsd": 0.0004844237586937444,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000001697817069,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "J7odABko9HNMzJ932HHBFnLgizUSeMdjL3iGLB9pm23F",
+      "symbol": "PISSBALL",
+      "name": "Pissball",
+      "program": "token-2022",
+      "ata": "CQXWR2A19UYsfDNPzcTD9vDTtmkTcqSYRadKFsczPTfM",
+      "amountRaw": "204382928",
+      "decimals": 6,
+      "uiAmount": 204.382928,
+      "positionUsd": 0.0003367922548219869,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000001647849251,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "6QFnBdd2JspSjSKDDuCg94RxMuCafGGANRSpcZxWLVJK",
+      "symbol": "RATS",
+      "name": "Snowball Rats",
+      "program": "token-2022",
+      "ata": "3vpZNu1BfB1Hd2Q2SnKPkmJsEvLoeugU2xbuZSgvu4ZD",
+      "amountRaw": "176632604",
+      "decimals": 6,
+      "uiAmount": 176.632604,
+      "positionUsd": 0.0002803475868089044,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000001587179153,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "EFn88CiiFHhihqdr1Y11XBDxbbYarBf1ij92DsrigYwR",
+      "symbol": "RARI",
+      "name": "No Risk No Rari",
+      "program": "token-2022",
+      "ata": "H1mQtdxoy8UWBHViSa1LnpNkBGjJgdjMGTVkysaPaovk",
+      "amountRaw": "3665156",
+      "decimals": 6,
+      "uiAmount": 3.665156,
+      "positionUsd": 0.00023402710692087804,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.00006385188159,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "no-risk-no-rari"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "GTA6ot7gjnojk8WwAoxKrqDkrLtCPtSfzAikk6zu2koH",
+      "symbol": "GTA6",
+      "name": "GTA6",
+      "program": "token-2022",
+      "ata": "8YfSWSdA96YD5vSqZgb1Z5dA3MkYJ3QYRXz9ibjU8J98",
+      "amountRaw": "118",
+      "decimals": 6,
+      "uiAmount": 0.000118,
+      "positionUsd": 0.00011645620919779999,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.9869170271,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "CtnZ7E5UNxVsziX3Qdf1XWqb2VwTk9S5r3kfcpNoNoCy",
+      "symbol": "SCAT",
+      "name": "Snowball Cat",
+      "program": "token-2022",
+      "ata": "GriNxix9uPadY3GLL298seqrAQ14P6ojGqHTQ1QaAhLY",
+      "amountRaw": "70249404",
+      "decimals": 6,
+      "uiAmount": 70.249404,
+      "positionUsd": 0.00010239779021023502,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 0.000001457632156,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
+      "symbol": "stSOL",
+      "name": "Lido Staked SOL",
+      "program": "spl-token",
+      "ata": "APDAHhMCvhh9ogxrffTYBTKjhBtV76Wd59MiwNipWx81",
+      "amountRaw": "4",
+      "decimals": 9,
+      "uiAmount": 4e-9,
+      "positionUsd": 2.565085470176e-7,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": 64.1271367544,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": true,
+        "coinId": "lido-staked-sol"
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "2ULSGFn3imMjsUMJUgtMPnM9cp25L728ieVuRsy8BmQ8",
+      "symbol": "FTR",
+      "name": "Flying Tesla Roadster",
+      "program": "spl-token",
+      "ata": "hjfuoyNog29RpPQjoMJZqW3yFMnHhiNP79u2RpjCYcv",
+      "amountRaw": "4232335039",
+      "decimals": 6,
+      "uiAmount": 4232.335039,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "8pB8GfAZqfzTa1oGUnGYYZYjbn6MeuNUT4C1LcUTk2RV",
+      "symbol": "FTR",
+      "name": "Flying Tesla Roadster",
+      "program": "spl-token",
+      "ata": "43XVKWXZkYuL3oPjbyGdzPp8gTxJD4PPcPB7p4gbJuAr",
+      "amountRaw": "768205943",
+      "decimals": 6,
+      "uiAmount": 768.205943,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "FDRNxr3kEYLCKhXLhrn66wiFuNAmnk6AqEsqM2yscHU4",
+      "symbol": "CLAUDIA",
+      "name": "Claudia",
+      "program": "spl-token",
+      "ata": "5SaBfCr2FXQ7x33dL6T84dJpTGoSBVSKY4MKh6NT4xHG",
+      "amountRaw": "246246406",
+      "decimals": 6,
+      "uiAmount": 246.246406,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "DoyUSXJkZ4BWCK7ZCpPfHQ3qVjr24DTrgPQvvJsDg5Kc",
+      "symbol": "PAID",
+      "name": "Paid",
+      "program": "spl-token",
+      "ata": "5ykqP8KHLEG2YDYM1S44WCMw6WeArDo9tUbtbahdpkq1",
+      "amountRaw": "225496812",
+      "decimals": 6,
+      "uiAmount": 225.496812,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "C9Ho174EAKwQYcU7HAvYoaqDxctxcySx89judQgydx2h",
+      "symbol": "CLAUDIA",
+      "name": "Claudia",
+      "program": "spl-token",
+      "ata": "AbYYCyShbvYrLD5JF4oQ1HCqgqTeURpCasZWisrX332g",
+      "amountRaw": "3605032625",
+      "decimals": 6,
+      "uiAmount": 3605.032625,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "G1WkQKHKWjcbos54CA92FyGd9gUbSaitGDxTaP5HR8Uh",
+      "symbol": "Mimi",
+      "name": "Mimi",
+      "program": "spl-token",
+      "ata": "DaSJrTFKwwfHBeweUETm5S5nmhjpfigFifFvS78bZxoB",
+      "amountRaw": "8535207731",
+      "decimals": 6,
+      "uiAmount": 8535.207731,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "AogX4GB7dtQsw7HPu7BGezjaaQtp4qYCBN4HAxMtpump",
+      "symbol": "fone",
+      "name": "big titty on fone",
+      "program": "token-2022",
+      "ata": "yPFBWfbbdeXvnm3d1CviBLKDLj4Y6cYLtq9SUfVKXDS",
+      "amountRaw": "811311904376678",
+      "decimals": 6,
+      "uiAmount": 811311904.376678,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "5zNDtrvb6tS7wm6oPW74DH4Mvd34Ntn9fB5Txukhpump",
+      "symbol": "SpaceXSI",
+      "name": "SpaceXSI.com",
+      "program": "token-2022",
+      "ata": "6HQfEKrq6LT22jECmC95xJev2Uf7985FAdFreiUQFuTg",
+      "amountRaw": "267467652712",
+      "decimals": 6,
+      "uiAmount": 267467.652712,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    },
+    {
+      "mint": "4PtjTo6q8ew5xQe5nv8j7xkwAuskxqjt9vzYcdmHpump",
+      "symbol": "HOPE",
+      "name": "Hope",
+      "program": "token-2022",
+      "ata": "A7PYMeUiHSZufExj58Lm9WF4FQD9MdQNYaAriGwBar5v",
+      "amountRaw": "463472026",
+      "decimals": 6,
+      "uiAmount": 463.472026,
+      "positionUsd": null,
+      "deepAudited": false,
+      "evidence": {
+        "cgPriceUsd": null,
+        "mainPool": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": null,
+        "top1Share": null,
+        "top10Share": null,
+        "concentrationCaveat": "Largest accounts include liquidity-pool / bonding-curve accounts; shares are upper bounds.",
+        "jupiter": null
+      },
+      "result": null,
+      "exitPlan": null,
+      "realizableUsd": null,
+      "haircutBps": null,
+      "zombie": null,
+      "sellSimulation": null,
+      "listing": {
+        "listed": false,
+        "coinId": null
+      },
+      "trappedUsd": 0,
+      "secondOrder": null,
+      "provenance": {
+        "price": {
+          "source": "coingecko:GET /onchain/networks/solana/tokens/multi",
+          "fetchedAt": "2026-12-12T02:40:59.566Z"
+        }
+      }
+    }
+  ],
+  "emptyAccounts": [
+    {
+      "ata": "5C4LH6evjUWGXsxCFU1S9voxaJL2owq1XncvKWjYuavF",
+      "mint": "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
+      "program": "spl-token"
+    }
+  ],
+  "rescuePlan": {
+    "rentThresholdUsd": 0.04352154129624229,
+    "candidates": [
+      {
+        "ata": "5C4LH6evjUWGXsxCFU1S9voxaJL2owq1XncvKWjYuavF",
+        "mint": "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
+        "program": "spl-token",
+        "kind": "empty",
+        "burnAmountRaw": "0",
+        "reason": "Empty account — close reclaims the locked rent."
+      }
+    ],
+    "transactions": [
+      {
+        "index": 0,
+        "accounts": [
+          "5C4LH6evjUWGXsxCFU1S9voxaJL2owq1XncvKWjYuavF"
+        ],
+        "memo": "LTG1|h=da0b81903ab1b5b0|cg=2026-12-12T02:40:59.566Z|hc=na|v=RESCUE",
+        "txBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQACBOJ/xoWDTrZR69/oDWDX8GMusZ+NaXHnm3365uNAFGsyPkPnj0DQSS48P5szDsNGPpaTRleGPenyMWiV8k8GqEQFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpo1hVjW4FqGlH6E8HUoG5figQcsytZGe1FZUB72s7hDUCAgBCTFRHMXxoPWRhMGI4MTkwM2FiMWI1YjB8Y2c9MjAyNi0xMi0xMlQwMjo0MDo1OS41NjZafGhjPW5hfHY9UkVTQ1VFAwMBAAABCQA=",
+        "byteLength": 308,
+        "simulation": {
+          "ok": true,
+          "err": null,
+          "unitsConsumed": 25047,
+          "logTail": [
+            "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+            "Program log: Memo (len 66): \"LTG1|h=da0b81903ab1b5b0|cg=2026-12-12T02:40:59.566Z|hc=na|v=RESCUE\"",
+            "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 24927 of 400000 compute units",
+            "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 120 of 375073 compute units",
+            "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+          ],
+          "trapSignals": []
+        }
+      }
+    ],
+    "totalRentLamports": 754475,
+    "totalRentSol": 0.000754475
+  },
+  "notes": [
+    "Holdings read from both token programs (solana-rpc:getParsedTokenAccountsByOwner(spl-token); solana-rpc:getParsedTokenAccountsByOwner(token-2022)).",
+    "Deep audit limited to the 12 largest priced positions; the rest are price-only rows.",
+    "Concentration shares are upper bounds (pool accounts included).",
+    "Realizable Exit Value uses the 100% Jupiter ladder rung for deep-audited holdings; price-only rows contribute their paper value (unverified upper bound).",
+    "CoinGecko main-site listing comes from coingecko_coin_id in the tokens/multi batch response (null = DEX-only, no CEX escape route).",
+    "Second-order OHLCV/trades data is fetched for the Top-3 trapped holdings only (trapped = paper - realisable).",
+    "Rescue transactions are assembled unsigned and verified with simulateTransaction only — nothing is signed or sent server-side."
+  ]
+}

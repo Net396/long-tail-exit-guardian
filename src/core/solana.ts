@@ -61,6 +61,10 @@ export class SolanaReader {
     this.connection = new Connection(cfg.solanaRpcUrl, {
       commitment: "confirmed",
       confirmTransactionInitialTimeout: 60_000,
+      // Day 4: web3.js otherwise retries HTTP 429 internally with long
+      // backoff (observed: minutes per deep scan on the public RPC).
+      // We fail closed per-metric instead (concentration -> unknown).
+      disableRetryOnRateLimit: true,
     });
   }
 
@@ -159,12 +163,12 @@ export class SolanaReader {
       // 2026-12-09) — retry with backoff before giving up (fail-closed:
       // shares stay null and scoring simply skips concentration rules).
       let resp: Awaited<ReturnType<Connection["getTokenLargestAccounts"]>> | null = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
           resp = await this.connection.getTokenLargestAccounts(new PublicKey(mintAddress));
           break;
         } catch {
-          if (attempt < 2) await new Promise((r) => setTimeout(r, 2000 * (attempt + 1) ** 2));
+          if (attempt < 1) await new Promise((r) => setTimeout(r, 1500));
         }
       }
       if (!resp) return { top1Share: null, top10Share: null, accountsReturned: 0 };

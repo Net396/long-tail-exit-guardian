@@ -53,11 +53,11 @@ export default function Home() {
   const [built, setBuilt] = useState<{ title: string; txs: BuiltTx[] } | null>(null);
   const [txStatus, setTxStatus] = useState<string | null>(null);
 
-  const loadDemo = useCallback(async () => {
+  const loadDemo = useCallback(async (id = "high-haircut") => {
     setBusy("Loading captured demo audit…");
     setError(null);
     try {
-      const r = await fetch("/api/demo");
+      const r = await fetch(`/api/demo?id=${id}`);
       const d = await r.json();
       if (!r.ok) throw new Error(d.error ?? `HTTP ${r.status}`);
       setReport(d.report);
@@ -267,8 +267,14 @@ export default function Home() {
           <button onClick={runLiveAudit} disabled={!!busy || !walletInput.trim()}>
             Audit wallet (live)
           </button>
-          <button className="secondary" onClick={loadDemo} disabled={!!busy}>
-            Demo wallet (instant)
+          <button className="secondary" onClick={() => loadDemo("healthy")} disabled={!!busy}>
+            🟢 Healthy wallet
+          </button>
+          <button className="secondary" onClick={() => loadDemo("high-haircut")} disabled={!!busy}>
+            🟠 High-haircut long-tail
+          </button>
+          <button className="secondary" onClick={() => loadDemo("zombie-trap")} disabled={!!busy}>
+            🧟 Zombie trap
           </button>
           <button className="secondary" onClick={connectWallet}>
             {connected ? `Phantom ${short(connected)}` : "Connect Phantom"}
@@ -331,6 +337,9 @@ export default function Home() {
                 <div className="small">
                   Verdicts: ALLOW {s.verdictCounts.ALLOW} · WARN {s.verdictCounts.WARN} · BLOCK{" "}
                   {s.verdictCounts.BLOCK} · UNEXITABLE {s.verdictCounts.UNEXITABLE}
+                  {s.trappedUsd !== undefined && (
+                    <> · trapped {usd(s.trappedUsd)} · {s.listedOnCoinGecko ?? 0} listed on CoinGecko main site (CEX escape route)</>
+                  )}
                 </div>
               </div>
             </div>
@@ -470,7 +479,13 @@ export default function Home() {
                     <tr key={h.ata}>
                       <td>
                         <strong>{h.symbol ?? "?"}</strong>{" "}
-                        {h.zombie?.zombie && <span className="chip ZOMBIE">ZOMBIE</span>}
+                        {h.zombie?.zombie && <span className="chip ZOMBIE">ZOMBIE</span>}{" "}
+                        {h.listing?.listed === true && (
+                          <span className="chip ALLOW" title={`CoinGecko main site: ${h.listing.coinId}`}>
+                            CG-listed
+                          </span>
+                        )}
+                        {h.listing?.listed === false && <span className="chip NONE">DEX-only</span>}
                         <div className="small mono">
                           {short(h.mint)} · {h.program}
                         </div>
@@ -495,6 +510,21 @@ export default function Home() {
                                 {h.evidence.freezeAuthority ?? "renounced"} · top-1{" "}
                                 {pct(h.evidence.top1Share)} / top-10 {pct(h.evidence.top10Share)} (upper bounds)
                               </li>
+                              {h.secondOrder && (
+                                <li>
+                                  📉 Top-3 trapped — {h.secondOrder.missedExitSentence}
+                                  {h.secondOrder.trades && (
+                                    <>
+                                      {" "}Recent pool flow: {h.secondOrder.trades.buys} buys ({usd(h.secondOrder.trades.buyVolumeUsd)}) vs{" "}
+                                      {h.secondOrder.trades.sells} sells ({usd(h.secondOrder.trades.sellVolumeUsd)}), imbalance{" "}
+                                      {h.secondOrder.trades.imbalance !== null
+                                        ? h.secondOrder.trades.imbalance.toFixed(2)
+                                        : "—"}
+                                      .
+                                    </>
+                                  )}
+                                </li>
+                              )}
                               {h.sellSimulation && (
                                 <li>
                                   Sell simulation: {h.sellSimulation.status}

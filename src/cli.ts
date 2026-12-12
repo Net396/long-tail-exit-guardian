@@ -30,6 +30,7 @@ async function main() {
   console.log(`Empty accounts:${s.emptyAccounts}  reclaimable rent: ${s.rentReclaimableSol.toFixed(5)} SOL`);
   console.log(`Paper NAV:     $${(s.paperNavUsd ?? 0).toFixed(2)}  ->  Realizable Exit Value: $${(s.realizableExitValueUsd ?? 0).toFixed(2)}  (liquidity haircut ${s.liquidityHaircutBps ?? "n/a"} bps)`);
   console.log(`Zombies:       ${s.zombieAccounts}  Rescue txs built: ${s.rescueTransactions}`);
+  console.log(`Trapped:       $${(s.trappedUsd ?? 0).toFixed(2)}  CG-listed holdings: ${s.listedOnCoinGecko ?? 0}  second-order (Top-3 trapped): ${s.secondOrderHoldings ?? 0}`);
   console.log(`Verdicts:      ALLOW ${s.verdictCounts.ALLOW} · WARN ${s.verdictCounts.WARN} · BLOCK ${s.verdictCounts.BLOCK} · UNEXITABLE ${s.verdictCounts.UNEXITABLE}\n`);
   for (const h of report.holdings) {
     const r = h.result;
@@ -49,6 +50,7 @@ async function main() {
       );
     }
     if (h.zombie?.zombie) console.log(`             ZOMBIE -> rescue candidate (burn + close)`);
+    if (h.secondOrder?.missedExitSentence) console.log(`             📉 ${h.secondOrder.missedExitSentence}`);
     if (h.sellSimulation) {
       console.log(
         `             sell-sim: ${h.sellSimulation.status}` +

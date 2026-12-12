@@ -26,6 +26,12 @@ import {
   type ZombieResult,
 } from "./exit.js";
 import {
+  analyzeSecondOrder,
+  selectTrappedTopN,
+  trappedUsd,
+  type SecondOrder,
+} from "./secondOrder.js";
+import {
   buildRescueTransactions,
   composeSellTransaction,
   simulateTxBase64,
@@ -81,6 +87,13 @@ export interface AuditedHolding {
   zombie: ZombieResult | null;
   /** Day 2: sell-side simulation outcome for top exit candidates. */
   sellSimulation: SellSimulation | null;
+  /** Day 4: CoinGecko main-site listing (CEX escape route). listed=null
+   *  means unknown (token absent from CoinGecko response). */
+  listing: { listed: boolean | null; coinId: string | null };
+  /** Day 4: paper value a full exit cannot realise. */
+  trappedUsd: number;
+  /** Day 4: OHLCV/trades second-order data — Top-3 trapped holdings only. */
+  secondOrder: SecondOrder | null;
   provenance: Record<string, Provenance>;
 }
 
@@ -127,6 +140,12 @@ export interface AuditReport {
     zombieAccounts: number;
     rescueTransactions: number;
     verdictCounts: Record<Verdict, number>;
+    /** Day 4: total paper value a full exit cannot realise. */
+    trappedUsd: number;
+    /** Day 4: holdings listed on CoinGecko main site (CEX escape route). */
+    listedOnCoinGecko: number;
+    /** Day 4: holdings carrying OHLCV/trades second-order data (Top-3 trapped). */
+    secondOrderHoldings: number;
   };
   holdings: AuditedHolding[];
   emptyAccounts: Array<{ ata: string; mint: string; program: string }>;
@@ -206,6 +225,12 @@ export async function auditWallet(
       haircutBps: null,
       zombie: null,
       sellSimulation: null,
+      listing: {
+        listed: t ? t.coingeckoCoinId !== null : null,
+        coinId: t?.coingeckoCoinId ?? null,
+      },
+      trappedUsd: 0,
+      secondOrder: null,
       provenance: { price: { source: priceSource, fetchedAt: priceFetchedAt } },
     };
     if (!detailed.includes(h)) {
@@ -480,6 +505,52 @@ export async function auditWallet(
   const verdictCounts: Record<Verdict, number> = { ALLOW: 0, WARN: 0, BLOCK: 0, UNEXITABLE: 0 };
   for (const a of audited) if (a.result) verdictCounts[a.result.verdict]++;
 
+  // ---- Day 4: trapped value + second-order data for Top-3 trapped -------
+  for (const a of audited) {
+    a.trappedUsd = trappedUsd({
+      positionUsd: a.positionUsd,
+      realizableUsd: a.realizableUsd,
+      verdict: a.result?.verdict ?? null,
+    });
+  }
+  const trappedIdx = selectTrappedTopN(
+    audited.map((a) => ({
+      positionUsd: a.positionUsd,
+      realizableUsd: a.realizableUsd,
+      deepAudited: a.deepAudited,
+      hasMainPool: a.evidence.mainPool !== null,
+      verdict: a.result?.verdict ?? null,
+    })),
+    3,
+  );
+  for (const i of trappedIdx) {
+    const a = audited[i];
+    const pool = a.evidence.mainPool;
+    if (!pool) continue;
+    try {
+      const [ohlcv, trades] = await Promise.all([
+        cg.poolOhlcvDaily("solana", pool.address, 30),
+        cg.poolTrades("solana", pool.address),
+      ]);
+      a.secondOrder = analyzeSecondOrder({
+        candles: ohlcv.candles,
+        trades: trades.trades,
+        uiAmount: a.uiAmount,
+        symbol: a.symbol,
+      });
+      a.provenance.secondOrder = {
+        source: `${ohlcv.source} + ${trades.source}`,
+        fetchedAt: now(),
+      };
+    } catch {
+      // fail-closed: second-order stays null, verdicts unaffected
+      a.provenance.secondOrder = {
+        source: "coingecko:ohlcv/trades (failed — second-order unknown)",
+        fetchedAt: now(),
+      };
+    }
+  }
+
   const paperNavUsd = audited.reduce((s, a) => s + (a.positionUsd ?? 0), 0);
   const realizableExitValueUsd = audited.reduce(
     (s, a) => s + (a.realizableUsd ?? a.positionUsd ?? 0),
@@ -506,6 +577,9 @@ export async function auditWallet(
       zombieAccounts: rescueAccounts.filter((c) => c.kind === "zombie").length,
       rescueTransactions: rescuePlan?.transactions.length ?? 0,
       verdictCounts,
+      trappedUsd: audited.reduce((sum, a) => sum + a.trappedUsd, 0),
+      listedOnCoinGecko: audited.filter((a) => a.listing.listed === true).length,
+      secondOrderHoldings: audited.filter((a) => a.secondOrder !== null).length,
     },
     holdings: audited,
     emptyAccounts: empty.map((h) => ({ ata: h.ata, mint: h.mint, program: h.program })),
@@ -515,6 +589,8 @@ export async function auditWallet(
       `Deep audit limited to the ${maxDetailed} largest priced positions; the rest are price-only rows.`,
       "Concentration shares are upper bounds (pool accounts included).",
       "Realizable Exit Value uses the 100% Jupiter ladder rung for deep-audited holdings; price-only rows contribute their paper value (unverified upper bound).",
+      "CoinGecko main-site listing comes from coingecko_coin_id in the tokens/multi batch response (null = DEX-only, no CEX escape route).",
+      "Second-order OHLCV/trades data is fetched for the Top-3 trapped holdings only (trapped = paper - realisable).",
       "Rescue transactions are assembled unsigned and verified with simulateTransaction only — nothing is signed or sent server-side.",
       ...(rescueAccounts.length > MAX_RESCUE_ACCOUNTS
         ? [`Rescue plan capped at ${MAX_RESCUE_ACCOUNTS} accounts per audit run (${rescueAccounts.length} candidates found).`]

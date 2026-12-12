@@ -131,3 +131,46 @@ tests/               # score 引擎离线单测（fixture 驱动）
 2. Superteam Earn 账号（提交入口）。
 3. 用户本人的 Solana 钱包（连接钱包演示 + Day2 小额验证 + 领奖）——产品审计任意公开地址不需要钱包。
 4. （可能）RPC 免费 Key：仅当公共 RPC 限流实际阻塞时，由用户本人注册。
+
+---
+
+# v3 增补（2026-12-09 晚，GitHub 竞品精读后，详见 research/LEARNINGS.md）
+
+同赛道已有 GeckoGuard、GeckoSentinel 两家公开作品，均为单币/单笔"守卫"视角。我们的差异化收紧为：
+
+1. **钱包级汇总指标**：可退出率 %、被困资金 $、可回收租金 SOL——报告第一屏给钱包级结论，再展开逐币明细。
+2. **仓位感知结论**：verdict 由"该钱包实际持仓量 vs 池深度"决定，同币不同仓位结论不同（竞品用假设金额）。
+3. **Token-2022 陷阱扩展**为一级公民：transfer fee / permanent delegate / non-transferable / freeze 单独成节展示（竞品未提及）。
+4. **行动闭环**：审计 → Exit Plan（按可回收金额排序）→ 用户签名逐项执行（关户回收租金 / 守卫通过的安全退出），每笔先 simulate。
+5. **证据标注**：每个数字带来源端点 + UTC 时间戳（与竞品同为表 stakes，实现自研）。
+
+工程借鉴（只学设计不抄码）：Solana Agent Kit 的工具定义规范（Day 3 工具层）、cyanheads/coingecko-mcp-server 的工具命名与 429 退避、GeckoSentinel 的 bps 阈值梯度（60% 预警线）与 fail-closed 思路、GeckoGuard 的 SUBMISSION_KIT 提交包装（Day 5 产出我们自己的）。
+
+## 评估关卡（用户 2026-12-09 要求：尽可能得奖，Gemini 好好评估）
+1. 设计期评估（2026-12-09 晚进行中）：Gemini 以评委身份按官方五维度打分 + 预估名次 + 三大弱点 + 按优先级排序的补强清单。
+2. 提交前评估（Day 5）：把近成品（仓库+演示）再交 Gemini 复评一轮，按清单补强后再录视频提交。
+两次评估的补强项按"伤害程度"进开发队列，优先于锦上添花功能。
+
+---
+
+# v4（2026-12-09 晚，采纳 Gemini 评委模拟评估 #1，详见 research/GEMINI-EVAL-1.md）
+
+评估结论：v3 预估 36/50、名次 10–25，无缘领奖台。按 P0/P1/P2 补强后预估 ~44.5/50，可冲前 3。以下变更即刻生效：
+
+**叙事与首屏**：命题定为 "Phantom shows your paper balance. We show—and rescue—what you can actually exit." 首屏 = Paper NAV → Realizable Exit Value 流动性折价瀑布图；ALLOW/WARN/BLOCK 退居执行前安全锁，不再做 headline。
+
+**功能增删**：
+- 增：非零僵尸币判定（可变现 USD < 0.002039 SOL 租金且未冻结/非不可转让）→ BurnChecked+CloseAccount 打包（单笔 6–8 户，兼容 SPL/Token-2022），一次签名回收租金。
+- 增：每笔卖出/救灾交易附 SPL Memo 指令（auditHash|cg_ts|haircut_bps|verdict），审计证据上链，Solscan 可见。
+- 增：Jupiter 三档报价阶梯（25%/50%/100% 仓位）→ 最佳单次安全退出比例 + 拆单计划。
+- 增：Agent 规划层——自然语言策略（如"滑点上限 3%、别动 JUP"）→ Agent 自主编排工具产出有序 Exit Plan（含推理链）；核心引擎薄封装 3 工具 MCP（audit_wallet_exit / simulate_exit_route / build_rescue_plan）。
+- 增：CoinGecko 二阶数据——主站收录状态（CEX 退路）全钱包标注；仅 Top 3 被困币拉 OHLCV + /trades，算买卖失衡 + "错失撤退成本"回测句。
+- 删：新池侦察标签页（砍掉，Exit-First 垂直定位；原 Day 4 安排取消）。
+- 增：3 个预置演示钱包一键按钮（健康 / 高折价长尾 / 僵尸陷阱），免连钱包 3 秒出结果。
+
+**修订里程碑**：
+- Day 2（12-10）：Jupiter 守卫 + 三档阶梯 + 卖出模拟 + 僵尸判定与 Burn/Close 交易组装 + Memo 指令；小额真验。
+- Day 3（12-11）：Agent 规划层 + 3 工具 MCP + 面板（瀑布图首屏 + 签名流）。
+- Day 4（12-12）：二阶数据（Top3 OHLCV/trades + 主站收录）+ 预置演示钱包 + 部署 + Analyst Key 切换测试。
+- Day 5（12-13）：README + SUBMISSION_KIT + Gemini 复评关卡 + 演示彩排。（12-14 缓冲）
+- Day 6（12-15）：只修 bug，录视频，提前 ≥4h 提交。
