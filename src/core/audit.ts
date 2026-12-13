@@ -67,7 +67,7 @@ export interface AuditedHolding {
   deepAudited: boolean;
   evidence: {
     cgPriceUsd: number | null;
-    mainPool: { address: string; reserveUsd: number | null } | null;
+    mainPool: { address: string; reserveUsd: number | null; volumeUsd24h: number | null } | null;
     mintAuthority: string | null;
     freezeAuthority: string | null;
     extensions: unknown;
@@ -159,16 +159,24 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const MAX_SELL_SIMULATIONS = 3;
 const MAX_RESCUE_ACCOUNTS = 24;
 
+/** Live-scan progress stages, in UI order. Emitted as each phase starts. */
+export type AuditStage = "holdings" | "ladder" | "telemetry" | "simulation";
+
 export async function auditWallet(
   wallet: string,
-  opts: { maxDetailed?: number } = {},
+  opts: {
+    maxDetailed?: number;
+    onProgress?: (stage: AuditStage, detail: string) => void;
+  } = {},
 ): Promise<AuditReport> {
+  const progress = opts.onProgress ?? (() => {});
   const cfg = loadConfig();
   const cg = new CoinGeckoClient(cfg);
   const sol = new SolanaReader(cfg);
   const jup = new JupiterClient(cfg);
   const maxDetailed = opts.maxDetailed ?? 12;
 
+  progress("holdings", "Reading SPL + Token-2022 accounts via Solana RPC…");
   const { holdings, sources } = await sol.getHoldings(wallet);
   const empty = holdings.filter((h) => h.amountRaw === "0");
   const nonEmpty = holdings.filter((h) => h.amountRaw !== "0");
@@ -192,6 +200,11 @@ export async function auditWallet(
   const rentLamports = await sol.getRentLamportsPerTokenAccount();
   const rentThresholdUsd = solPriceUsd !== null ? (rentLamports / 1e9) * solPriceUsd : null;
 
+  progress(
+    "ladder",
+    `${nonEmpty.length} holdings priced by CoinGecko; deep-auditing top ${detailed.length} ` +
+      `(mint traps, concentration, pool depth, Jupiter 25/50/100% ladder)…`,
+  );
   const audited: AuditedHolding[] = [];
   const rawQuotes = new Map<string, any>(); // ata -> raw Jupiter quote (for swap building)
   for (const h of sorted) {
@@ -254,10 +267,10 @@ export async function auditWallet(
     base.evidence.top10Share = conc.top10Share;
     base.provenance.concentration = { source: "solana-rpc:getTokenLargestAccounts", fetchedAt: now() };
 
-    let mainPool: { address: string; reserveUsd: number | null } | null = null;
+    let mainPool: { address: string; reserveUsd: number | null; volumeUsd24h: number | null } | null = null;
     try {
       const { pools, source } = await cg.tokenPools("solana", h.mint);
-      if (pools.length) mainPool = { address: pools[0].poolAddress, reserveUsd: pools[0].reserveUsd };
+      if (pools.length) mainPool = { address: pools[0].poolAddress, reserveUsd: pools[0].reserveUsd, volumeUsd24h: pools[0].volumeUsd24h };
       base.provenance.pool = { source, fetchedAt: now() };
     } catch {
       base.provenance.pool = { source: "coingecko:tokenPools (failed — treated as unknown)", fetchedAt: now() };
@@ -350,6 +363,7 @@ export async function auditWallet(
     await sleep(200); // be gentle with the public RPC
   }
 
+  progress("simulation", "Simulating sell + rescue transactions (simulateTransaction)…");
   // ---- sell-side simulation: top exitable candidates, largest first --------
   const simCandidates = audited
     .filter(
@@ -505,6 +519,7 @@ export async function auditWallet(
   const verdictCounts: Record<Verdict, number> = { ALLOW: 0, WARN: 0, BLOCK: 0, UNEXITABLE: 0 };
   for (const a of audited) if (a.result) verdictCounts[a.result.verdict]++;
 
+  progress("telemetry", "CoinGecko second-order telemetry for top trapped positions (30d OHLCV + trades)…");
   // ---- Day 4: trapped value + second-order data for Top-3 trapped -------
   for (const a of audited) {
     a.trappedUsd = trappedUsd({

@@ -52,6 +52,7 @@ export default function Home() {
   const [plan, setPlan] = useState<ExitPlanReport | null>(null);
   const [built, setBuilt] = useState<{ title: string; txs: BuiltTx[] } | null>(null);
   const [txStatus, setTxStatus] = useState<string | null>(null);
+  const [scanStages, setScanStages] = useState<Record<string, string>>({});
 
   const loadDemo = useCallback(async (id = "high-haircut") => {
     setBusy("Loading captured demo audit…");
@@ -78,23 +79,45 @@ export default function Home() {
   async function runLiveAudit() {
     const wallet = walletInput.trim();
     if (!wallet) return;
-    setBusy(
-      "Live audit running — reading both token programs, CoinGecko prices, Jupiter ladder… " +
-        "(keyless fallback mode can take several minutes)",
-    );
+    setBusy("Live audit running…");
+    setScanStages({});
     setError(null);
     try {
       const r = await fetch("/api/audit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ wallet, limit: 8 }),
+        body: JSON.stringify({ wallet, limit: 8, stream: true }),
       });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error ?? `HTTP ${r.status}`);
-      setReport(d.report);
-      setCapturedLabel(null);
-      setPlan(null);
-      setBuilt(null);
+      if (!r.ok || !r.body) {
+        const d = await r.json().catch(() => ({}));
+        throw new Error(d.error ?? `HTTP ${r.status}`);
+      }
+      // NDJSON progress: holdings -> ladder -> telemetry -> simulation.
+      const reader = r.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      let done = false;
+      while (!done) {
+        const chunk = await reader.read();
+        done = chunk.done;
+        buf += decoder.decode(chunk.value ?? new Uint8Array(), { stream: !done });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === "progress") {
+            setScanStages((prev) => ({ ...prev, [ev.stage]: ev.detail }));
+          } else if (ev.type === "result") {
+            setReport(ev.report);
+            setCapturedLabel(ev.cached ? "📸 Served from the 10-minute wallet cache." : null);
+            setPlan(null);
+            setBuilt(null);
+          } else if (ev.type === "error") {
+            throw new Error(ev.error);
+          }
+        }
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -281,6 +304,23 @@ export default function Home() {
           </button>
         </div>
         {busy && <p className="small">⏳ {busy}</p>}
+        {Object.keys(scanStages).length > 0 && (
+          <ol className="small" style={{ margin: "4px 0 8px 18px", padding: 0 }}>
+            {(
+              [
+                ["holdings", "RPC holdings (SPL + Token-2022)"],
+                ["ladder", "Jupiter 25/50/100% exit ladder"],
+                ["telemetry", "CoinGecko telemetry (30d OHLCV + trades)"],
+                ["simulation", "Safety simulation (simulateTransaction)"],
+              ] as const
+            ).map(([key, label]) => (
+              <li key={key}>
+                {scanStages[key] ? "✅" : "⬜"} {label}
+                {scanStages[key] ? <span> — {scanStages[key]}</span> : null}
+              </li>
+            ))}
+          </ol>
+        )}
         {error && <p className="small error">⚠️ {error}</p>}
         {capturedLabel && report && <p className="small">📸 {capturedLabel}</p>}
         {report && (
@@ -375,6 +415,10 @@ export default function Home() {
                       {step.order}. {step.kind === "rescue" ? "🧟 Rent rescue" : `Sell ${step.symbol ?? ""}`}{" "}
                     </strong>
                     {step.verdict && <span className={`chip ${step.verdict === "RESCUE" ? "ZOMBIE" : step.verdict}`}>{step.verdict}</span>}{" "}
+                    {step.priority === "URGENT_DECAY" && <span className="chip BLOCK">🚨 URGENT_DECAY</span>}{" "}
+                    {step.cgRules?.map((r) => (
+                      <span key={r} className="chip WARN">CoinGecko: {r}</span>
+                    ))}{" "}
                     <span className="small">
                       {step.kind === "sell"
                         ? `clips [${step.tranches.map((t) => `${(t * 100).toFixed(0)}%`).join(", ")}] · expected ${usd(step.expectedUsd)}`

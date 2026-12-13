@@ -27,6 +27,9 @@ const DEMOS: Record<string, { file: string; label: string }> = {
   },
 };
 
+/** Parsed snapshots held in memory: preset demos answer in <0.5s. */
+const snapshotCache = new Map<string, any>();
+
 export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get("id") ?? "high-haircut";
   const demo = DEMOS[id];
@@ -36,12 +39,17 @@ export async function GET(req: Request) {
       { status: 400 },
     );
   }
-  let path = resolve(process.cwd(), "samples", demo.file);
-  if (!existsSync(path)) path = resolve(process.cwd(), "samples", "sample-audit-day2.json");
-  const report = JSON.parse(readFileSync(path, "utf8"));
+  let report = snapshotCache.get(id);
+  if (!report) {
+    let path = resolve(process.cwd(), "samples", demo.file);
+    if (!existsSync(path)) path = resolve(process.cwd(), "samples", "sample-audit-day2.json");
+    report = JSON.parse(readFileSync(path, "utf8"));
+    snapshotCache.set(id, report);
+  }
   return NextResponse.json({
     report,
     captured: true,
+    capturedAt: report.generatedAt ?? null,
     label: `${demo.label} Wallet ${report.wallet?.slice(0, 4)}…${report.wallet?.slice(-4)}, captured ${report.generatedAt?.slice(0, 10)} (${report.dataMode}). Run a live scan for fresh numbers.`,
-  });
+  }, { headers: { "cache-control": "public, max-age=300" } });
 }

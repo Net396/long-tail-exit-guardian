@@ -1,0 +1,21 @@
+# Render Blueprint — Long-Tail Exit & Wallet Guardian (free tier).
+# Deploy: render.com -> New -> Blueprint -> connect the GitHub repo.
+# Secrets are entered in the Render dashboard (sync: false), never here.
+services:
+  - type: web
+    name: long-tail-exit-guardian
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false # Analyst key — paste in dashboard only
+      - key: COINGECKO_KEY_TYPE
+        value: pro
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com
+      - key: JUPITER_API_BASE
+        value: https://lite-api.jup.ag/swap/v1
+      - key: CACHE_TTL_SECONDS
+        value: "45"

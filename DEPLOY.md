@@ -1,39 +1,47 @@
-# DEPLOY.md — 部署准备（Day 4，2026-12-12）
+# DEPLOY.md — Render 免费层部署（Day 6，2026-12-13）
 
-状态：**可部署包已备好，尚未上线**。本机没有已登录的免费部署账号
-（无 Vercel/Railway/Fly 登录态），按约束不擅自注册第三方账号、不付费。
-用户本人任选一条免费路线登录后，几分钟即可上线；或直接用本地
-`npm run build && npm run start` 录演示视频（评委看仓库 + 视频也成立）。
+状态：**部署包就绪，等用户本人登录 Render 上线**（用户 2026-12-13 拍板
+三项补强全做，含公开 Demo；账号注册/登录只能本人完成）。
 
-## 路线 A：Vercel（推荐，免费档）
-1. 用户本人登录 vercel.com（GitHub 账号 Net396 即可），Import 本仓库。
-2. Framework 自动识别 Next.js（`vercel.json` 已设函数超时：
-   `/api/audit` 300s、tx 组装 60s；免费档实际 cap 以平台为准）。
-3. 环境变量（Settings → Environment Variables，只填这几个）：
-   - `COINGECKO_API_KEY` = Analyst key（从本地 `.env` 复制，绝不进仓库）
-   - `COINGECKO_KEY_TYPE` = `pro`
-   - `SOLANA_RPC_URL` = `https://api.mainnet-beta.solana.com`（或自有免费 RPC）
-   - `JUPITER_API_BASE` = `https://lite-api.jup.ag/swap/v1`
-4. Deploy。首屏三个演示钱包是打包的真实捕获报告（`samples/demo-*.json`），
-   秒开、不依赖函数超时；真扫任意钱包走 `/api/audit`。
+为什么 Render 而不是 Vercel Hobby：常驻 Node 容器，真扫 40 秒不会撞
+Serverless 10 秒超时；三个预置钱包是打包的真实捕获快照，内存缓存秒开
+（<0.5s，带捕获时间戳）；真扫走 4 步进度流（RPC 持仓 → Jupiter 阶梯 →
+CoinGecko 遥测 → 安全模拟）；后端 IP 限流（真扫 6 次/10 分钟/IP）+
+10 分钟钱包级缓存，保护 Analyst key 配额。
 
-## 路线 B：Docker（任意免费容器平台 / 本地）
-```bash
-docker build -t longtail-guardian .
-docker run -p 3000:3000 --env-file .env longtail-guardian
-```
-`.dockerignore` 已排除 `.env`，密钥只从运行时环境注入，绝不进镜像。
+## 用户上线步骤（约 5 分钟）
+1. 打开 render.com，用 GitHub 账号登录（免费档，不用绑卡）。
+2. New → Blueprint → 选仓库 `Net396/long-tail-exit-guardian`
+   （仓库根目录已有 `render.yaml`，服务名 long-tail-exit-guardian，
+   Docker 运行时，免费档，健康检查 `/api/health`）。
+3. 在环境变量里填（**只填值，变量名已由 render.yaml 预置**）：
+   - `COINGECKO_API_KEY` = Analyst key（从本地 `.env` 复制粘贴，
+     绝不进仓库/聊天）
+   - 其余已预置：`COINGECKO_KEY_TYPE=pro`、`SOLANA_RPC_URL`、
+     `JUPITER_API_BASE`、`CACHE_TTL_SECONDS=45`
+4. Apply / Deploy，等构建完成，拿到 `https://long-tail-exit-guardian.onrender.com`
+   形式的公开链接，发回给唯填进 README 与提交表单。
 
-## 路线 C：本地直跑（录视频 / 彩排）
+## ⚠️ 免费层休眠与保活
+Render 免费 Web Service 闲置约 15 分钟后休眠，冷启动约 30–60 秒。
+评审期（提交后到 2026-12-22 公布）需保活：部署上线后，唯在 VM 上建
+定时任务每 10 分钟 ping 一次 `GET /api/health`（任务等拿到公开链接
+后再建，本文件先注明）。演示视频里预置钱包秒开不受休眠影响
+（录制走本地或已唤醒的实例）。
+
+## 本地 / Docker 自跑（彩排、录视频）
 ```bash
 npm ci && npm run build && npm run start   # http://localhost:3000
+docker build -t longtail-guardian .
+docker run -p 3000:3000 --env-file .env longtail-guardian
 npm run mcp                                 # MCP stdio 工具层
 npm run scan -- <wallet> --limit 12         # CLI 审计
 ```
+`.dockerignore` 已排除 `.env` / `.burner.json`，密钥只从运行时环境注入。
 
 ## 已知约束
-- 公共 Solana RPC 对 `getTokenLargestAccounts` 限流（429），深扫一个钱包
-  实测约 2–3 分钟（Analyst 批量端点已把 CoinGecko 拉价压到秒级，瓶颈在
-  RPC 集中度查询）。演示靠预置捕获报告保证秒出；真扫界面已明示耗时。
-- 无密钥时自动回退 GeckoTerminal 公共 API（同一数据集），提交版以
-  CoinGecko Analyst key 为准（`dataMode: "pro"`）。
+- 公共 Solana RPC 对 `getTokenLargestAccounts` 限流（429），真扫一个
+  钱包约 40 秒（Analyst 批量端点已把 CoinGecko 拉价压到秒级）。
+  预置快照保证评委第一眼秒出；真扫有进度流 + 钱包缓存。
+- 无密钥时自动回退 GeckoTerminal 公共 API（同一数据集）；公开 Demo
+  以 CoinGecko Analyst key 为准（`dataMode: "pro"`）。

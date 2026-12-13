@@ -11,7 +11,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "mcp": "tsx src/mcp.ts"
+    "mcp": "tsx src/mcp.ts",
+    "burner": "tsx scripts/burner-rescue.ts"
   },
   "dependencies": {
     "@solana/spl-token": "^0.4.9",

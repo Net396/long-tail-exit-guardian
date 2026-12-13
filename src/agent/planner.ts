@@ -110,7 +110,70 @@ export interface PlanStep {
   expectedUsd: number | null;
   /** SOL rent reclaimed (rescue step only). */
   expectedSol: number | null;
+  /** CoinGecko-driven urgency: URGENT_DECAY steps are planned first. */
+  priority: "URGENT_DECAY" | "normal";
+  /** Machine-readable CoinGecko decision rules that fired for this step. */
+  cgRules: string[];
   reasoning: string[];
+}
+
+/**
+ * CoinGecko decision rules (Day 6 hardening): second-order CoinGecko
+ * telemetry is a HARD INPUT to the plan, not decoration. Removing the
+ * CoinGecko data changes tranche sizing and step order:
+ *  - URGENT_DECAY: 30d buy/sell volume ratio < 0.5 AND DEX-only (no
+ *    CoinGecko main-site listing / CEX escape) -> planned first, clips
+ *    capped at 25% of the position (forced >= 4 tranches).
+ *  - CG_VOLUME_CAP: a single clip may not exceed 5% of the main pool's
+ *    CoinGecko 24h volume; clip fraction is cut until it fits.
+ *  - CG_DRAWDOWN: >50% below the 30d peak close with a positive
+ *    missed-exit cost -> cited in the reasoning chain.
+ * Missing CoinGecko data fires nothing (fail-closed, never invented).
+ */
+export const CG_RULE_THRESHOLDS = {
+  urgentBuySellRatio: 0.5,
+  urgentMaxClipFraction: 0.25,
+  volumeClipShare: 0.05,
+  drawdownPct: -0.5,
+  maxTranches: 10,
+} as const;
+
+export interface CgDecisionSignals {
+  /** buyVolumeUsd / sellVolumeUsd from CoinGecko pool trades (30d sample). */
+  buySellRatio: number | null;
+  imbalance: number | null;
+  /** listing.listed === false: no CoinGecko main-site page, DEX-only. */
+  dexOnly: boolean;
+  /** Main-pool 24h volume USD from CoinGecko Onchain. */
+  volumeUsd24h: number | null;
+  drawdownFromPeakPct: number | null;
+  missedExitUsd: number | null;
+}
+
+export function cgSignalsOf(h: AuditedHolding): CgDecisionSignals {
+  const trades = h.secondOrder?.trades ?? null;
+  const buySellRatio =
+    trades && trades.sellVolumeUsd > 0 ? trades.buyVolumeUsd / trades.sellVolumeUsd : null;
+  return {
+    buySellRatio,
+    imbalance: trades?.imbalance ?? null,
+    dexOnly: h.listing?.listed === false,
+    volumeUsd24h: h.evidence.mainPool?.volumeUsd24h ?? null,
+    drawdownFromPeakPct: h.secondOrder?.drawdownFromPeakPct ?? null,
+    missedExitUsd: h.secondOrder?.missedExitUsd ?? null,
+  };
+}
+
+function tranchesFor(clipFraction: number): number[] {
+  if (clipFraction >= 1) return [1];
+  const n = Math.min(
+    CG_RULE_THRESHOLDS.maxTranches,
+    Math.max(1, Math.ceil(1 / clipFraction - 1e-9)),
+  );
+  const clip = 1 / n;
+  return Array.from({ length: n }, (_: unknown, i: number) =>
+    i === n - 1 ? 1 - clip * (n - 1) : clip,
+  );
 }
 
 export interface SkippedHolding {
@@ -177,6 +240,8 @@ export function buildExitPlanReport(
       tranches: [],
       expectedUsd: null,
       expectedSol: rp.totalRentSol,
+      priority: "normal",
+      cgRules: [],
       reasoning: [
         `${rp.candidates.length} account(s) (${rp.candidates.filter((c) => c.kind === "zombie").length} zombie burn+close, ` +
           `${rp.candidates.filter((c) => c.kind === "empty").length} empty close) in ${rp.transactions.length} unsigned transaction(s).`,
@@ -238,13 +303,54 @@ export function buildExitPlanReport(
       continue;
     }
     const maxFit = Math.max(...fitting.map((r) => r.fraction));
-    const nClips = Math.round(1 / maxFit);
-    const tranches: number[] =
-      maxFit >= 1
-        ? [1]
-        : Array.from({ length: nClips }, (_: unknown, i: number) =>
-            i === nClips - 1 ? 1 - maxFit * (nClips - 1) : maxFit,
-          );
+    // ---- CoinGecko hard constraints on clip sizing / priority ----------
+    const cg = cgSignalsOf(h);
+    const cgRules: string[] = [];
+    const cgReasoning: string[] = [];
+    let priority: PlanStep["priority"] = "normal";
+    let clip = maxFit;
+    if (
+      cg.buySellRatio !== null &&
+      cg.buySellRatio < CG_RULE_THRESHOLDS.urgentBuySellRatio &&
+      cg.dexOnly
+    ) {
+      priority = "URGENT_DECAY";
+      cgRules.push("URGENT_DECAY");
+      clip = Math.min(clip, CG_RULE_THRESHOLDS.urgentMaxClipFraction);
+      cgReasoning.push(
+        `CoinGecko rule URGENT_DECAY: cg_buy_sell_ratio ${cg.buySellRatio.toFixed(2)} ` +
+          `(< ${CG_RULE_THRESHOLDS.urgentBuySellRatio}) and DEX-only (no CoinGecko main-site listing, ` +
+          `no CEX escape) -> planned first, clips capped at ` +
+          `${CG_RULE_THRESHOLDS.urgentMaxClipFraction * 100}% (forced tranches).`,
+      );
+    }
+    if (cg.volumeUsd24h !== null && cg.volumeUsd24h > 0 && (h.positionUsd ?? 0) > 0) {
+      const capUsd = CG_RULE_THRESHOLDS.volumeClipShare * cg.volumeUsd24h;
+      const clipUsd = clip * (h.positionUsd ?? 0);
+      if (clipUsd > capUsd) {
+        cgRules.push("CG_VOLUME_CAP");
+        const floor = 1 / CG_RULE_THRESHOLDS.maxTranches;
+        clip = Math.max(floor, Math.min(clip, capUsd / (h.positionUsd ?? 1)));
+        cgReasoning.push(
+          `CoinGecko rule CG_VOLUME_CAP: one clip ($${clipUsd.toFixed(2)}) would exceed ` +
+            `${CG_RULE_THRESHOLDS.volumeClipShare * 100}% of the main pool's CoinGecko 24h volume ` +
+            `($${cg.volumeUsd24h.toFixed(2)}) -> clip fraction cut to ${(clip * 100).toFixed(0)}%` +
+            `${clip === floor ? ` (floor: pool volume is so thin even a ${floor * 100}% clip exceeds the cap)` : ""}.`,
+        );
+      }
+    }
+    if (
+      cg.drawdownFromPeakPct !== null &&
+      cg.drawdownFromPeakPct < CG_RULE_THRESHOLDS.drawdownPct &&
+      (cg.missedExitUsd ?? 0) > 0
+    ) {
+      cgRules.push("CG_DRAWDOWN");
+      cgReasoning.push(
+        `CoinGecko rule CG_DRAWDOWN: ${(Math.abs(cg.drawdownFromPeakPct) * 100).toFixed(1)}% below the ` +
+          `30d peak close; missed-exit cost $${(cg.missedExitUsd ?? 0).toFixed(2)} — waiting has been expensive.`,
+      );
+    }
+    const tranches = tranchesFor(clip);
     sellCandidates.push({
       order: 0,
       kind: "sell",
@@ -255,19 +361,34 @@ export function buildExitPlanReport(
       tranches,
       expectedUsd: h.realizableUsd,
       expectedSol: null,
+      priority,
+      cgRules,
       reasoning: [
         `Verdict ${verdict} (score ${h.result?.score ?? "n/a"}/100); paper $${(h.positionUsd ?? 0).toFixed(2)} -> ` +
           `realizable $${h.realizableUsd != null ? h.realizableUsd.toFixed(2) : "unknown"} (haircut ${h.haircutBps ?? "n/a"} bps).`,
         tranches.length === 1
           ? `Full position clears the ${(strategy.maxPriceImpact * 100).toFixed(1)}% impact cap in one clip.`
-          : `Split into ${tranches.length} clips of ${(maxFit * 100).toFixed(0)}% — the largest rung inside the impact cap.`,
+          : `Split into ${tranches.length} clips of ~${(100 / tranches.length).toFixed(0)}% ` +
+            `(ladder rung inside the impact cap: ${(maxFit * 100).toFixed(0)}%` +
+            `${clip < maxFit ? `, cut to ${(clip * 100).toFixed(1)}% by CoinGecko rules` : ""}).`,
+        ...cgReasoning,
         h.sellSimulation
           ? `Sell-side simulation in audit: ${h.sellSimulation.status}.`
           : "No sell-side simulation in audit — the signing flow re-simulates before returning the unsigned transaction.",
       ],
     });
   }
-  sellCandidates.sort((a, b) => (b.expectedUsd ?? 0) - (a.expectedUsd ?? 0));
+  sellCandidates.sort((a, b) => {
+    const rank = (x: PlanStep) => (x.priority === "URGENT_DECAY" ? 0 : 1);
+    return rank(a) - rank(b) || (b.expectedUsd ?? 0) - (a.expectedUsd ?? 0);
+  });
+  const urgent = sellCandidates.filter((x) => x.priority === "URGENT_DECAY");
+  if (urgent.length) {
+    reasoningChain.push(
+      `CoinGecko URGENT_DECAY first: ${urgent.map((x) => x.symbol ?? x.mint?.slice(0, 4)).join(", ")} ` +
+        `(buy/sell ratio < ${CG_RULE_THRESHOLDS.urgentBuySellRatio} and DEX-only) — decay risk outranks size.`,
+    );
+  }
   steps.push(...sellCandidates);
   steps.forEach((s, i) => (s.order = i + 1));
 

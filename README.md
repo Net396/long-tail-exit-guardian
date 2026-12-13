@@ -8,6 +8,51 @@ Built for the Superteam Earn × CoinGecko Hackathon — *Long Tail: AI Agents wi
 CoinGecko Data*. Entry owner: a real person (the author). AI tools assisted
 development, as the hackathon rules allow.
 
+
+## Verify in 30 seconds
+
+**[▶ Live demo (no wallet, instant presets)](TODO_DEMO_URL)** ·
+**[🎬 3-minute demo video](TODO_VIDEO_URL)** ·
+**[⛓ Mainnet rescue proof (Solscan)](TODO_SOLSCAN_URL)**
+
+> **Mainnet rescue proof:** `TODO_SOLSCAN_URL` — one real mainnet transaction:
+> BurnChecked + CloseAccount ×3 (classic SPL dust, Token-2022 transfer-fee
+> dust with withheld fees withdrawn first, 1 empty account) + SPL Memo audit
+> hash, rent reclaimed to the wallet. Script: `scripts/burner-rescue.ts`.
+
+Three preset **real public wallets** (captured live audits, CoinGecko Analyst
+`pro` mode, 2026-12-12; instant in the demo, re-scannable live):
+
+| Wallet | Paper NAV → Realizable | Haircut | BLOCK traps | Rescue rent | CG missed-exit cost | DEX-only (deep-audited) |
+|---|---|---|---|---|---|---|
+| 🟢 Healthy | $18,527.67 → $18,421.85 | 57 bps | 7 | 0.002263 SOL | $6,602.66 | 7/8 |
+| 🟠 High-haircut | $1,316.76 → $1,160.26 | 1188 bps | 3 | 0.000754 SOL | $124.77 | 9/12 |
+| 🧟 Zombie-trap | $67.16 → $66.20 | 143 bps | 3 | 0.018107 SOL (24 accounts) | $0.00 | 11/12 |
+
+CoinGecko telemetry **drives** the agent plan (hard rules, not decoration):
+`URGENT_DECAY` (30d buy/sell ratio < 0.5 + DEX-only → planned first, clips
+≤25%), `CG_VOLUME_CAP` (one clip ≤ 5% of the pool's CoinGecko 24h volume),
+`CG_DRAWDOWN` (>50% below 30d peak). Real MCP trace, live data
+(full file: `samples/mcp-trace.txt`):
+
+```text
+# Real MCP trace — 2026-12-13T04:56:11.789Z — wallet GFA9…kADF (public demo wallet, live data)
+audit_wallet_exit -> paper $1230.61 -> realizable $1041.27 (haircut 1539 bps), verdicts ALLOW 2/WARN 3/BLOCK 3, dataMode pro
+  plan 1. rescue [RESCUE] reclaims 0.002263 SOL
+  plan 2. sell 🔪 [WARN] URGENT_DECAY cgRules=URGENT_DECAY+CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $144.36
+    CoinGecko rule URGENT_DECAY: cg_buy_sell_ratio 0.11 (< 0.5) and DEX-only (no CoinGecko main-site listing, no CEX escape) -> planned first, clips capped at 25% (forced tranches).
+  plan 3. sell POINTLESS [ALLOW] clips=[50%,50%] expected $79.02
+  plan 4. sell Rocky [WARN] cgRules=CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $64.07
+    CoinGecko rule CG_VOLUME_CAP: one clip ($33.82) would exceed 5% of the main pool's CoinGecko 24h volume ($3.85) -> clip fraction cut to 10% (floor: pool volume is so thin even a 10% clip exceeds the cap).
+  plan 5. sell BTC [ALLOW] clips=[100%] expected $13.48
+simulate_exit_route(Glow, token-2022) -> REFUSED: Refusing to build a sell transaction for a BLOCK holding (safety lock).
+  BLOCK deductions: position_notable_vs_pool, price_deviation_severe, price_impact_high
+build_rescue_plan(3 candidates) -> 1 unsigned tx(s), simulation ok, memo LTG1|h=db8678ea1c292985|cg=2026-12-13T04:56:42.163Z|hc=na|v=RESCUE
+```
+
+Typecheck: 0 errors · Tests: 50/50 passed · Clean-room CLI mainnet scan
+verified (CoinGecko Analyst Pro) · Powered by CoinGecko API
+
 ---
 
 ## The problem
@@ -88,7 +133,7 @@ Requires Node ≥ 20 (developed on Node 24 / npm 10).
 ```bash
 npm install
 cp .env.example .env        # add your CoinGecko API key (see below)
-npm test                    # 44 offline tests, no network, no key needed
+npm test                    # 50 offline tests, no network, no key needed
 npm run typecheck
 
 # Web panel (waterfall, audit table, agent plan, Phantom signing flows)
@@ -162,7 +207,7 @@ src/mcp.ts   MCP stdio server (hand-rolled JSON-RPC, zero extra deps)
 app/         Next.js panel: NAV->realizable waterfall, audit table, verdict
              cards, agent plan, Phantom signing flows (unsigned txs only)
 samples/     real captured audit reports (incl. the 3 demo wallets)
-tests/       offline tests (fixtures, no network) — 44/44
+tests/       offline tests (fixtures, no network) — 50/50
 ```
 
 Amounts are computed with BigInt + on-chain decimals; floats are used only for
@@ -202,5 +247,9 @@ number comes from deterministic code with provenance.
   (incl. the `tokens/multi` path-style fix); 44/44 tests.
 - Day 5 (2026-12-13): this README + submission kit + from-scratch reproduction
   check + judge-simulation re-review + demo rehearsal.
-- Day 6 (2026-12-14): bug fixes + 3-minute demo video + submission package
-  ready; deadline 2026-12-16 07:59 CST (2026-12-15 23:59 UTC).
+- Day 6 prep (2026-12-13): CoinGecko hard rules in the agent decision chain
+  (URGENT_DECAY / CG_VOLUME_CAP / CG_DRAWDOWN, 50/50 tests), Render deploy
+  package (preset snapshots instant, 4-step live-scan progress, IP rate
+  limit + wallet cache), mainnet burner rescue script ready, public repo.
+- Day 6 (2026-12-14): mainnet rescue proof + live demo URL + 3-minute video
+  + submission package; deadline 2026-12-16 07:59 CST (2026-12-15 23:59 UTC).
