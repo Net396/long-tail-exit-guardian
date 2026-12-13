@@ -1,142 +1,206 @@
 # Long-Tail Exit & Wallet Guardian
 
-**An agent that audits whether you can actually get OUT of your Solana long-tail positions — before you try.**
+**Phantom shows your paper balance. We show — and rescue — what you can actually exit.**
 
 *Powered by CoinGecko API*
 
-Built for the Superteam Earn × CoinGecko Hackathon — *Long Tail: AI Agents with CoinGecko Data*.
-Entry owner: a real person (the author). AI tools assisted development, as the hackathon rules allow.
+Built for the Superteam Earn × CoinGecko Hackathon — *Long Tail: AI Agents with
+CoinGecko Data*. Entry owner: a real person (the author). AI tools assisted
+development, as the hackathon rules allow.
 
 ---
 
 ## The problem
 
-On Solana, buying a long-tail token takes one click. **Exiting** is where people get hurt:
-the pool is too thin to absorb your position, the aggregator price is 8% below the
-chart price, the mint authority was never renounced, a Token-2022 extension lets a
-delegate move your tokens — or there is simply **no route out at all**. Charts show
-you a price; nobody shows you your *exit*.
+On Solana, buying a long-tail token takes one click. **Exiting** is where people
+get hurt: the pool is too thin to absorb your position, the aggregator's
+executable price is 8% below the chart price, the mint authority was never
+renounced, a Token-2022 extension lets a delegate move your tokens, your wallet
+is full of dead "zombie" positions whose rent is worth more than the tokens —
+or there is simply **no route out at all**. Charts show you a price; nobody
+shows you your *exit*.
 
 ## What the Guardian does
 
-Give it any Solana wallet address. For every SPL / Token-2022 holding it runs a
-deterministic, fully-traceable exit audit:
+Give it any Solana wallet address. The first screen is the wallet-level truth:
+
+> **Paper NAV → Realizable Exit Value** — a liquidity-haircut waterfall that
+> prices every position at what Jupiter can actually pay for *your full size*,
+> cross-checked against the CoinGecko fair price. The gap is your trapped money.
+
+Then, per holding (SPL + Token-2022), a deterministic, fully traceable audit:
 
 | Check | How |
 |---|---|
 | **Pool capacity** | Your position's USD value vs. the main pool's reserves (CoinGecko Onchain) |
-| **Executable price** | Jupiter quote for your *full* position, cross-checked against the CoinGecko fair price → deviation % |
+| **Executable price** | Jupiter quote for your *full* position vs. CoinGecko fair price → deviation %; plus a 25% / 50% / 100% exit ladder → best single-shot exit fraction + tranche plan |
 | **Authority traps** | `mintAuthority` / `freezeAuthority` read straight from the mint account |
-| **Token-2022 traps** | transferFee, permanentDelegate, nonTransferable, transferHook, defaultAccountState — parsed from mint extensions |
-| **Holder concentration** | Top-1 / Top-10 share of supply via `getTokenLargestAccounts` (labelled as an upper bound — pool accounts included) |
-| **Rent recovery** | Empty token accounts in your wallet and the SOL locked in them |
+| **Token-2022 traps** | transferFee (with rate), permanentDelegate, nonTransferable, transferHook, defaultAccountState — parsed from mint extensions |
+| **Holder concentration** | Top-1 / Top-10 share via `getTokenLargestAccounts` (labelled an upper bound — pool accounts included) |
+| **CoinGecko listing** | Every holding labelled CG-listed (has a main-site coin page / CEX off-ramp) or DEX-only, from the batch response's `coingecko_coin_id` |
+| **Second-order evidence** | For the top-3 trapped positions: 30-day OHLCV drawdown + **missed-exit cost** (your size × peak-to-now), and recent-trades buy/sell imbalance |
+| **Zombie & rent rescue** | Empty ATAs + non-zero zombie positions (realizable value below the rent locked in the account) → batched BurnChecked + CloseAccount rescue |
 
 Every holding gets an **Exit Safety Score (0–100)** and a verdict —
-`ALLOW` / `WARN` / `BLOCK` / `UNEXITABLE` — with a deduction list where **every
-number traces back to its source endpoint / RPC method and timestamp**.
-No pool and no route? The verdict is `UNEXITABLE`, not a guess (**fail-closed**).
+`ALLOW` / `WARN` / `BLOCK` / `UNEXITABLE` — as the execution safety lock, with
+a deduction list where **every number traces to its source endpoint / RPC
+method and timestamp**. No pool and no route? The verdict is `UNEXITABLE`, not
+a guess (**fail-closed** everywhere: missing data ⇒ `unknown` + conservative
+verdict, never a crash, never an invented number).
 
-From the web app, two actions can follow the audit — both are built
-server-side as *unsigned* transactions and **signed in your browser by your own
-wallet** (the server never sees a private key):
+### Action loop (your wallet signs, the server never sees a key)
 
-1. **Safe Exit** — Jupiter swap for a holding, always preceded by `simulateTransaction`.
-2. **Reclaim Rent** — close your empty token accounts and recover the SOL.
+1. **Safe Exit** — Jupiter swap assembled server-side as an *unsigned*
+   transaction, always preceded by `simulateTransaction` (honeypot / frozen /
+   hook traps surface before you sign), then signed in your browser by Phantom.
+2. **Rescue** — batched burn/close of zombie + empty accounts (6–8 accounts per
+   transaction, SPL + Token-2022), rent back to your wallet.
+3. **On-chain evidence** — every sell/rescue transaction carries an SPL Memo:
+   `auditHash|cg_ts|haircut_bps|verdict`, so the audit that justified the trade
+   is visible on Solscan forever.
 
-An **agent planning layer** turns a plain-language strategy ("slippage cap 3%,
-don't touch JUP, rescue the zombies") into an ordered Exit Plan with a reasoning
-chain — deterministically, numbers copied only from the audit report. The same
-engine is exposed as three MCP tools (`audit_wallet_exit`, `simulate_exit_route`,
-`build_rescue_plan`) via `npm run mcp`.
+### Agent layer
 
-## Quickstart (CLI — available now)
+A planning layer turns a plain-language strategy ("slippage cap 3%, don't touch
+JUP, rescue the zombies") into an ordered Exit Plan with a reasoning chain —
+deterministically; numbers are copied only from the audit report, never
+generated. The same engine is exposed as three MCP tools
+(`audit_wallet_exit`, `simulate_exit_route`, `build_rescue_plan`) via
+`npm run mcp`, so other agents can call the Guardian.
+
+## Try it in 10 seconds (no wallet needed)
+
+Three preset demo wallets — **real public addresses, each scan-verified with
+this project's own CLI on 2026-12-12** (traits recorded in
+`src/core/demoWallets.ts`, captured reports in `samples/demo-*.json`) — load
+instantly in the panel; any of them (or any wallet) can also be re-scanned live:
+
+| Preset | Wallet | Verified story (2026-12-12 capture) |
+|---|---|---|
+| 🟢 Healthy | `3EKX2bfqj6hKNeM4yMxEDMZB4vGB9RmQcdovgQZb7GGQ` | Paper $18,527.67 → Realizable $18,421.85 (57 bps haircut); SOL position ALLOW 100/100 |
+| 🟠 High-haircut | `GFA9Qgi6GWzN1aXUFoa28TLF6gqFVUrWwjLVtZRYkADF` | Paper $1,316.76 → $1,160.26 (1188 bps), $156.50 trapped; Glow (Token-2022) BLOCK, $123.28 missed-exit cost |
+| 🧟 Zombie-trap | `HuAThhGVYLiPX8bNqvnC2crW9S5xkBW9DQQ9xxWC4Zrr` | 102 accounts, 85 empty ATAs locking 0.06413 SOL; rescue = 4 unsigned transactions, simulate-verified |
+
+## Quickstart
+
+Requires Node ≥ 20 (developed on Node 24 / npm 10).
 
 ```bash
 npm install
 cp .env.example .env        # add your CoinGecko API key (see below)
-npm run scan -- <WALLET_ADDRESS> --limit 6
-# -> console summary + full JSON report in output/
-npm test                    # offline scoring-engine tests
+npm test                    # 44 offline tests, no network, no key needed
+npm run typecheck
+
+# Web panel (waterfall, audit table, agent plan, Phantom signing flows)
+npm run build && npm run start        # http://localhost:3000
+# …or for development: npm run dev
+
+# CLI audit of any wallet (console summary + full JSON report in output/)
+npm run scan -- GFA9Qgi6GWzN1aXUFoa28TLF6gqFVUrWwjLVtZRYkADF --limit 6
+
+# MCP server (stdio) for other agents
+npm run mcp
 ```
 
-No key yet? Leave `COINGECKO_API_KEY` empty: the client falls back to the public
-GeckoTerminal API (CoinGecko's own DEX product, same dataset) so you can try the
-full flow. The shipped product runs on the CoinGecko API with a key.
-
-**Try it without any wallet:** the built-in demo wallet
-`GFA9Qgi6GWzN1aXUFoa28TLF6gqFVUrWwjLVtZRYkADF` is a real, scan-verified active
-long-tail trader wallet (43 micro-cap positions, 4 empty accounts, a WARN-flagged
-Token-2022 position). A captured report lives in `samples/sample-audit-1.json`.
+**Keys.** Set `COINGECKO_API_KEY` + `COINGECKO_KEY_TYPE=pro` (Analyst/Pro) or
+`=demo` in `.env`. No key? Leave it empty: the client falls back to the public
+GeckoTerminal API (CoinGecko's own DEX product, same dataset) so the full flow
+still runs; the shipped product runs on the CoinGecko API with a key.
+`SOLANA_RPC_URL` defaults to public mainnet RPC (works, but slow/rate-limited —
+a live deep scan takes ~40 s; any provider URL can be dropped in).
+Secrets live only in `.env` (git-ignored) — never in code, logs, or this README.
 
 ## How CoinGecko API is used
 
-CoinGecko data is the discovery layer and half of the scoring evidence — this
-product does not exist without it. Client: `src/core/coingecko.ts`
-(dual-mode: Demo key → `api.coingecko.com` + `x-cg-demo-api-key`;
-Analyst/Pro key → `pro-api.coingecko.com` + `x-cg-pro-api-key`;
-30–60 s cache, 429 backoff).
+CoinGecko is the discovery layer and half the scoring evidence — this product
+does not exist without it. Client: `src/core/coingecko.ts` (dual-mode: Demo key
+→ `api.coingecko.com` + `x-cg-demo-api-key`; Analyst/Pro key →
+`pro-api.coingecko.com` + `x-cg-pro-api-key`; 30–60 s cache, 429 backoff).
+All endpoints below were live-verified with an Analyst key on 2026-12-12.
 
 Onchain endpoints (network = `solana`):
 
 | Endpoint | Used for |
 |---|---|
-| `GET /onchain/networks/solana/tokens/multi` | Batch token info + USD fair price for every holding |
+| `GET /onchain/networks/solana/tokens/multi/{addresses}` | Batch token info + USD fair price + `coingecko_coin_id` (main-site listing) for every holding — path-style, verified live (the query-style form 404s on the Pro domain) |
 | `GET /onchain/networks/solana/tokens/{address}` | Per-token info (keyless fallback path) |
-| `GET /onchain/networks/solana/tokens/{address}/pools` | Main pool selection + reserve depth → pool-capacity ratio |
-| `GET /onchain/networks/solana/pools/{address}/ohlcv` | Trapped-position exit-cost backtest (Day 4) |
-| `GET /onchain/networks/solana/pools/{address}/trades` | Buy/sell imbalance on trapped positions (Day 4) |
+| `GET /onchain/networks/solana/tokens/{address}/pools` | Main-pool selection + reserve depth → pool-capacity ratio |
+| `GET /onchain/networks/solana/pools/{address}/ohlcv/day` | Top-3 trapped positions: 30-day drawdown + missed-exit cost |
+| `GET /onchain/networks/solana/pools/{address}/trades` | Top-3 trapped positions: buy/sell count + volume imbalance |
 
 Solana JSON-RPC (read-only in the audit): `getParsedTokenAccountsByOwner`
-(both token programs), `getAccountInfo` (mint + extensions, via `@solana/spl-token`),
-`getTokenLargestAccounts`, `getMinimumBalanceForRentExemption`.
-Jupiter public lite API (`/swap/v1/quote`) provides executable prices.
+(both token programs), `getAccountInfo` (mint + Token-2022 extensions via
+`@solana/spl-token`), `getTokenLargestAccounts`,
+`getMinimumBalanceForRentExemption`, `simulateTransaction`.
+Jupiter public lite API (`lite-api.jup.ag/swap/v1`, quote + swap-instructions)
+provides executable prices and unsigned swap assembly.
 
 *Powered by CoinGecko API.*
 
 ## Scoring (transparent rules)
 
 Score starts at 100; deductions (each emitted with evidence):
-mint authority active −20 · freeze authority active −15 · permanent delegate −25
-(hard BLOCK) · transfer hook −10 · transfer fee >10% −20 / >1% −10 ·
-Top-1 >35% −10 · Top-10 >60% −10 · position/pool >50% −30 / >20% −20 / >5% −10 ·
-Jupiter-vs-CoinGecko deviation >10% −25 (hard BLOCK) / >5% −15 / >2% −5 ·
-price impact >15% −20 (hard BLOCK) / >5% −10 · no Jupiter route −25 (hard BLOCK) ·
-fair price unknown −10.
+mint authority active −20 · freeze authority active −15 · permanent delegate
+−25 (hard BLOCK) · transfer hook −10 · transfer fee >10% −20 / >1% −10 ·
+Top-1 >35% −10 · Top-10 >60% −10 · position/pool >50% −30 / >20% −20 / >5%
+−10 · Jupiter-vs-CoinGecko deviation >10% −25 (hard BLOCK) / >5% −15 / >2%
+−5 · price impact >15% −20 (hard BLOCK) / >5% −10 · no Jupiter route −25
+(hard BLOCK) · fair price unknown −10.
 `UNEXITABLE` overrides everything: nonTransferable extension, frozen account,
-or no pool **and** no route.
+or no pool **and** no route. Full rule table: `src/core/score.ts`, covered by
+offline fixture tests in `tests/`.
 
 ## Architecture
 
 ```
-src/core/   framework-free deterministic engine (shared by CLI + web app)
-  config.ts · coingecko.ts · solana.ts · jupiter.ts · score.ts · audit.ts · demoWallets.ts
-src/cli.ts  Day-1 CLI entry (scan -> JSON report)
-src/agent/  planning layer (strategy -> Exit Plan), 3-tool layer, unsigned-tx flows
-src/mcp.ts  MCP stdio server (hand-rolled JSON-RPC, zero extra deps)
-app/        Next.js panel: NAV->realizable waterfall, audit table, verdict cards,
-            agent plan, Phantom signing flows (unsigned txs only)
-tests/      offline scoring tests (fixtures, no network)
-samples/    real captured audit reports
+src/core/    framework-free deterministic engine (shared by CLI + web + MCP)
+  config.ts · coingecko.ts · solana.ts · jupiter.ts · score.ts · exit.ts
+  secondOrder.ts · txbuild.ts · audit.ts · demoWallets.ts
+src/agent/   planning layer (strategy -> Exit Plan), 3-tool layer, unsigned-tx flows
+src/cli.ts   CLI entry (scan -> JSON report)
+src/mcp.ts   MCP stdio server (hand-rolled JSON-RPC, zero extra deps)
+app/         Next.js panel: NAV->realizable waterfall, audit table, verdict
+             cards, agent plan, Phantom signing flows (unsigned txs only)
+samples/     real captured audit reports (incl. the 3 demo wallets)
+tests/       offline tests (fixtures, no network) — 44/44
 ```
 
 Amounts are computed with BigInt + on-chain decimals; floats are used only for
-display ratios. All secrets come from `.env` (git-ignored), never from code.
+display ratios. The LLM/agent layer only orchestrates and explains — every
+number comes from deterministic code with provenance.
+
+## Safety model
+
+- The server **only builds unsigned transactions**; signing happens in the
+  user's browser wallet. No private key ever touches this codebase.
+- Every sell/rescue is `simulateTransaction`-checked before signing is offered.
+- Fail-closed: missing/rate-limited data ⇒ `unknown` + conservative verdict.
+- Read-only audit of any public address needs no wallet connection at all.
+
+## Known limitations (honest list)
+
+- Public Solana RPC rate-limits `getTokenLargestAccounts` (HTTP 429) — the
+  client retries briefly, then marks concentration `unknown` (fail-closed).
+  Set `SOLANA_RPC_URL` to any provider endpoint to remove this.
+- Live deep scans take ~40 s on public RPC (hundreds of accounts); the preset
+  demo reports are instant.
+- Holder concentration includes pool/curve accounts — labelled in-product as
+  an upper-bound estimate.
+- Realizable value uses Jupiter's quote at audit time; it is an executable
+  estimate, not a guarantee — which is exactly why simulation precedes signing.
 
 ## Status
 
-Day 1 (2026-12-09): design locked, core engine + CLI end-to-end on real wallets.
-Day 2 (2026-12-10): Jupiter ladder + sell simulation + zombie burn/close rescue
-+ SPL Memo evidence, live-verified (25/25 tests).
-Day 3 (2026-12-11): agent planning layer + 3-tool MCP server + Next.js panel
-(waterfall, audit table, verdict cards, signing flows), 38/38 tests, production
-build verified, sell/rescue assembly simulate-verified live. Next: second-order
-CoinGecko data + demo-wallet finalisation + deployment + Analyst key switch
-(Day 4), README/submission kit + rehearsal (Day 5), video + early submit (Day 6).
-
-Run the panel: `npm run build && npm run start` — the demo wallet audit loads
-instantly; any wallet can be scanned live.
-
-Known limitation: the public Solana RPC rate-limits `getTokenLargestAccounts`
-(HTTP 429) — the client retries with backoff and treats concentration as
-"unknown" (fail-closed) when unavailable. Any RPC endpoint can be configured
-via `SOLANA_RPC_URL`.
+- Day 1 (2026-12-09): design locked (v4 after judge-simulation review), core
+  engine + CLI end-to-end on real wallets.
+- Day 2 (2026-12-10): Jupiter guard + 25/50/100 ladder + sell simulation +
+  zombie burn/close rescue + SPL Memo evidence, live-verified.
+- Day 3 (2026-12-11): agent planning layer + 3-tool MCP + Next.js panel
+  (waterfall, verdict cards, signing flows); 38/38 tests; production build.
+- Day 4 (2026-12-12): second-order CoinGecko data (Top-3 OHLCV/trades +
+  main-site listing), 3 scan-verified demo wallets, Analyst key live-verified
+  (incl. the `tokens/multi` path-style fix); 44/44 tests.
+- Day 5 (2026-12-13): this README + submission kit + from-scratch reproduction
+  check + judge-simulation re-review + demo rehearsal.
+- Day 6 (2026-12-14): bug fixes + 3-minute demo video + submission package
+  ready; deadline 2026-12-16 07:59 CST (2026-12-15 23:59 UTC).
