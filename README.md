@@ -244,7 +244,7 @@ number comes from deterministic code with provenance.
   (waterfall, verdict cards, signing flows); 38/38 tests; production build.
 - Day 4 (2026-12-12): second-order CoinGecko data (Top-3 OHLCV/trades +
   main-site listing), 3 scan-verified demo wallets, Analyst key live-verified
-  (incl. the `tokens/multi` path-style fix); 44/44 tests.
+  (incl. the `tokens/multi` path-style fix); 50/50 tests.
 - Day 5 (2026-12-13): this README + submission kit + from-scratch reproduction
   check + judge-simulation re-review + demo rehearsal.
 - Day 6 prep (2026-12-13): CoinGecko hard rules in the agent decision chain

@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:12,000
+Phantom shows your paper balance. We show, and rescue, what you can actually exit. This is Long-Tail Exit and Wallet Guardian, powered by the CoinGecko API.
+
+2
+00:00:12,000 --> 00:00:26,000
+A real high-haircut wallet: 1,317 dollars on paper, only 1,160 realizable. 156 dollars is trapped by thin pools and price impact.
+
+3
+00:00:26,000 --> 00:00:40,000
+Every holding is quoted at full size on Jupiter, cross-checked against CoinGecko fair price, pool depth, mint authority and Token-2022 traps, with a deterministic verdict and evidence for every deduction.
+
+4
+00:00:40,000 --> 00:00:58,000
+Tell the agent your strategy in plain language. CoinGecko data is a hard constraint: a decaying, DEX-only position is forced into tranches first, and clip size is capped by the pool's CoinGecko 24-hour volume. BLOCK holdings never become sells.
+
+5
+00:00:58,000 --> 00:01:18,000
+Zombie positions and empty accounts lock rent. The agent builds unsigned burn-and-close rescue transactions, simulation-verified, stamped with an SPL Memo audit proof. Your own wallet signs. The server never sees a key.
+
+6
+00:01:18,000 --> 00:01:33,000
+A healthy wallet, by contrast, exits with a 57 basis point haircut. Same engine, position-aware verdicts.
+
+7
+00:01:33,000 --> 00:02:13,000
+Other agents can call the same engine over MCP. This is a live run from today: audit, a plan driven by CoinGecko rules, a BLOCK sell refused by the safety lock, and the rescue plan, all against real CoinGecko Analyst data.
+
+8
+00:02:13,000 --> 00:02:35,000
+50 of 50 offline tests, typecheck and production build verified. Phantom shows your paper balance. We show, and rescue, what you can actually exit.

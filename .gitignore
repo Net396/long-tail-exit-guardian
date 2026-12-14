@@ -11,3 +11,6 @@ node_modules/
 .burner.json
 .burner-state.json
 research/
+video/raw/
+video/parts/
+video/record-panel.mjs

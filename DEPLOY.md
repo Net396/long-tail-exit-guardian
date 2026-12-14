@@ -9,18 +9,21 @@ Serverless 10 秒超时；三个预置钱包是打包的真实捕获快照，内
 CoinGecko 遥测 → 安全模拟）；后端 IP 限流（真扫 6 次/10 分钟/IP）+
 10 分钟钱包级缓存，保护 Analyst key 配额。
 
-## 用户上线步骤（约 5 分钟）
-1. 打开 render.com，用 GitHub 账号登录（免费档，不用绑卡）。
+## 上线步骤（约 5 分钟，用户只做登录）
+1. 用户本人用 GitHub 账号登录 render.com（免费档，不用绑卡）——
+   优先在助手的云端浏览器里接管登录，登完交还，剩下由助手配置；
+   用户也可以在自己设备上登录后按下面步骤自助完成。
 2. New → Blueprint → 选仓库 `Net396/long-tail-exit-guardian`
    （仓库根目录已有 `render.yaml`，服务名 long-tail-exit-guardian，
    Docker 运行时，免费档，健康检查 `/api/health`）。
 3. 在环境变量里填（**只填值，变量名已由 render.yaml 预置**）：
-   - `COINGECKO_API_KEY` = Analyst key（从本地 `.env` 复制粘贴，
-     绝不进仓库/聊天）
+   - `COINGECKO_API_KEY` = Analyst key。云端浏览器路线由助手从
+     项目 `.env` 直接填入面板（不经聊天、不展示、不进日志/仓库）；
+     自助路线由用户从自己邮箱里的原始钥匙邮件复制粘贴。
    - 其余已预置：`COINGECKO_KEY_TYPE=pro`、`SOLANA_RPC_URL`、
      `JUPITER_API_BASE`、`CACHE_TTL_SECONDS=45`
 4. Apply / Deploy，等构建完成，拿到 `https://long-tail-exit-guardian.onrender.com`
-   形式的公开链接，发回给唯填进 README 与提交表单。
+   形式的公开链接，填进 README 与提交表单。
 
 ## ⚠️ 免费层休眠与保活
 Render 免费 Web Service 闲置约 15 分钟后休眠，冷启动约 30–60 秒。

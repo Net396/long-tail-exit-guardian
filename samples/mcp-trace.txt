@@ -1,12 +1,11 @@
-# Real MCP trace — 2026-12-13T04:56:11.789Z — wallet GFA9…kADF (public demo wallet, live data)
-audit_wallet_exit -> paper $1230.61 -> realizable $1041.27 (haircut 1539 bps), verdicts ALLOW 2/WARN 3/BLOCK 3, dataMode pro
-  plan 1. rescue [RESCUE] reclaims 0.002263 SOL
-  plan 2. sell 🔪 [WARN] URGENT_DECAY cgRules=URGENT_DECAY+CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $144.36
-    CoinGecko rule URGENT_DECAY: cg_buy_sell_ratio 0.11 (< 0.5) and DEX-only (no CoinGecko main-site listing, no CEX escape) -> planned first, clips capped at 25% (forced tranches).
-  plan 3. sell POINTLESS [ALLOW] clips=[50%,50%] expected $79.02
-  plan 4. sell Rocky [WARN] cgRules=CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $64.07
-    CoinGecko rule CG_VOLUME_CAP: one clip ($33.82) would exceed 5% of the main pool's CoinGecko 24h volume ($3.85) -> clip fraction cut to 10% (floor: pool volume is so thin even a 10% clip exceeds the cap).
-  plan 5. sell BTC [ALLOW] clips=[100%] expected $13.48
+# Real MCP trace — 2026-12-14T02:34:12.911Z — wallet GFA9…kADF (public demo wallet, live data)
+audit_wallet_exit -> paper $1187.17 -> realizable $994.52 (haircut 1623 bps), verdicts ALLOW 4/WARN 2/BLOCK 2, dataMode pro
+  plan 1. sell 🔪 [ALLOW] cgRules=CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $144.37
+    CoinGecko rule CG_VOLUME_CAP: one clip ($76.02) would exceed 5% of the main pool's CoinGecko 24h volume ($4.90) -> clip fraction cut to 10% (floor: pool volume is so thin even a 10% clip exceeds the cap).
+  plan 2. sell BTC [ALLOW] clips=[100%] expected $105.26
+  plan 3. sell Rocky [WARN] cgRules=CG_VOLUME_CAP clips=[10%,10%,10%,10%,10%,10%,10%,10%,10%,10%] expected $64.63
+    CoinGecko rule CG_VOLUME_CAP: one clip ($34.13) would exceed 5% of the main pool's CoinGecko 24h volume ($4.65) -> clip fraction cut to 10% (floor: pool volume is so thin even a 10% clip exceeds the cap).
+  plan 4. sell WOT [ALLOW] clips=[100%] expected $44.28
 simulate_exit_route(Glow, token-2022) -> REFUSED: Refusing to build a sell transaction for a BLOCK holding (safety lock).
   BLOCK deductions: position_notable_vs_pool, price_deviation_severe, price_impact_high
-build_rescue_plan(3 candidates) -> 1 unsigned tx(s), simulation ok, memo LTG1|h=db8678ea1c292985|cg=2026-12-13T04:56:42.163Z|hc=na|v=RESCUE
+build_rescue_plan -> no rescue candidates in this wallet right now (honest empty).
