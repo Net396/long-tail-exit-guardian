@@ -65,7 +65,7 @@ CoinGecko Onchain API (Analyst) · MCP
 
 **Links（提交时填）**
 - Repo: https://github.com/Net396/long-tail-exit-guardian
-- Demo video (3 min): `video/long-tail-exit-guardian-demo.mp4`（约2:31，含 2026-12-14 真实 MCP 调用段；提交时上传后把公开链接填到表单与 README）
+- Demo video (3 min): https://youtu.be/k74NzJNyRq4（约2:31，含 2026-12-14 真实 MCP 调用段；源文件 `video/long-tail-exit-guardian-demo.mp4`）
 - Live demo: Render 公开链接待填（部署包就绪，作者 2026-12-15 登录 Render
   上线后填，预期 https://long-tail-exit-guardian.onrender.com）；本地亦可
   `npm install && npm run build && npm run start`，3 个预置钱包免连钱包秒开。
