@@ -66,11 +66,12 @@ CoinGecko Onchain API (Analyst) · MCP
 **Links（提交时填）**
 - Repo: https://github.com/Net396/long-tail-exit-guardian
 - Demo video (3 min): https://youtu.be/k74NzJNyRq4（约2:31，含 2026-12-14 真实 MCP 调用段；源文件 `video/long-tail-exit-guardian-demo.mp4`）
-- Live demo: Render 公开链接待填（部署包就绪，作者 2026-12-15 登录 Render
-  上线后填，预期 https://long-tail-exit-guardian.onrender.com）；本地亦可
-  `npm install && npm run build && npm run start`，3 个预置钱包免连钱包秒开。
-- Mainnet rescue proof (Solscan): 待填（作者 2026-12-15 往测试钱包充约
-  0.05 SOL 后真发一笔救援交易，Solscan 链接填此处与 README）。
+- Live demo / Demo link: 填仓库链接 https://github.com/Net396/long-tail-exit-guardian
+  （本地一键运行 `npm install && npm run build && npm run start`，
+  3 个预置钱包免连钱包秒开；无线上部署）。
+- Rescue proof: simulate 验证（`samples/mcp-trace.txt` 真实 MCP 调用：
+  build_rescue_plan 生成未签名交易、simulation ok、Memo 存证）；
+  未发送主网交易，不填 Solscan 链接。
 
 ## 3. 证据清单（评委 30 秒能核到的）
 
@@ -117,9 +118,8 @@ CoinGecko Onchain API (Analyst) · MCP
 
 ## 6. 已知短板与口径（被问到时如实答）
 
-- 线上 Demo / 主网救援收据：2026-12-13 已拍板都做，部署包与救援脚本就绪；
-  作者登录 Render + 充约 0.05 SOL 后（计划 2026-12-15）填入公开链接与
-  Solscan 链接。填入前如实标注待填，不冒充已上线/已成交。
+- 无线上 Demo、无主网救援收据：作者决定不部署、不发送主网交易；
+  Demo 为本地一键运行+预置钱包，救援为 simulate 验证，如实表述。
 - 公共 RPC 慢（真扫 ~40 秒）且集中度接口限流：已 fail-closed 标 unknown，
   `SOLANA_RPC_URL` 可换任意 RPC。
 - Realizable 是审计时刻 Jupiter 可执行报价估计，非成交保证——所以签名前必 simulate。

@@ -11,14 +11,16 @@ development, as the hackathon rules allow.
 
 ## Verify in 30 seconds
 
-**[▶ Live demo (no wallet, instant presets)](TODO_DEMO_URL)** ·
 **[🎬 3-minute demo video](https://youtu.be/k74NzJNyRq4)** ·
-**[⛓ Mainnet rescue proof (Solscan)](TODO_SOLSCAN_URL)**
+**Run it locally in one command** (below) — three preset wallets load instantly,
+no wallet connection needed.
 
-> **Mainnet rescue proof:** `TODO_SOLSCAN_URL` — one real mainnet transaction:
-> BurnChecked + CloseAccount ×3 (classic SPL dust, Token-2022 transfer-fee
-> dust with withheld fees withdrawn first, 1 empty account) + SPL Memo audit
-> hash, rent reclaimed to the wallet. Script: `scripts/burner-rescue.ts`.
+> **Rescue transactions are simulate-verified, not sent:** rescue plans are
+> assembled as unsigned transactions and checked with Solana
+> `simulateTransaction` before any signing (see the real MCP trace in
+> `samples/mcp-trace.txt`: `build_rescue_plan -> 1 unsigned tx(s), simulation
+> ok`, with SPL Memo audit hash). Signing happens in the user's own Phantom
+> wallet; the server never sees a private key.
 
 Three preset **real public wallets** (captured live audits, CoinGecko Analyst
 `pro` mode, 2026-12-12; instant in the demo, re-scannable live):
@@ -251,5 +253,6 @@ number comes from deterministic code with provenance.
   (URGENT_DECAY / CG_VOLUME_CAP / CG_DRAWDOWN, 50/50 tests), Render deploy
   package (preset snapshots instant, 4-step live-scan progress, IP rate
   limit + wallet cache), mainnet burner rescue script ready, public repo.
-- Day 6 (2026-12-14): mainnet rescue proof + live demo URL + 3-minute video
-  + submission package; deadline 2026-12-16 07:59 CST (2026-12-15 23:59 UTC).
+- Day 6 (2026-12-14): real MCP trace + 3-minute demo video + submission
+  package; rescue flow simulate-verified; deadline 2026-12-16 07:59 CST
+  (2026-12-15 23:59 UTC).
