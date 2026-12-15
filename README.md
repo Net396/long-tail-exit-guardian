@@ -12,7 +12,7 @@ development, as the hackathon rules allow.
 ## Verify in 30 seconds
 
 **[▶ Live demo (no wallet, instant presets)](TODO_DEMO_URL)** ·
-**[🎬 3-minute demo video](https://github.com/Net396/long-tail-exit-guardian/blob/master/video/long-tail-exit-guardian-demo.mp4)** ·
+**[🎬 3-minute demo video](https://youtu.be/k74NzJNyRq4)** ·
 **[⛓ Mainnet rescue proof (Solscan)](TODO_SOLSCAN_URL)**
 
 > **Mainnet rescue proof:** `TODO_SOLSCAN_URL` — one real mainnet transaction:
